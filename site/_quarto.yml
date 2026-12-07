@@ -1,0 +1,96 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "cadeias/*.qmd"
+    - "!_modelos/"
+    - "!cooperativas.qmd"
+    - "!estudos.qmd"
+    - "!paineis.qmd"
+  resources:
+    - "imagens/*.pdf"
+    - "imagens/*.docx"
+    - "imagens/*.svg"
+    - "imagens/og-portfolio.jpg"
+    - "dados/*.csv"
+    - "dados/*.json"
+    - "dados/*.geojson"
+    - "territorio.js"
+    - "historia.js"
+
+lang: pt-BR
+
+website:
+  title: "Adepe · Cadeias Produtivas"
+  description: "Economia regional, cadeias produtivas e dados públicos de Pernambuco"
+  site-url: "https://repositorioadepe.github.io/cadeias-produtivas"
+  favicon: imagens/favicon.svg
+  # miniatura que aparece ao compartilhar o link (WhatsApp, LinkedIn, X)
+  image: imagens/og-portfolio.jpg
+  image-alt: "Mapa de Pernambuco com a cadeia produtiva dominante em cada município"
+  open-graph:
+    locale: pt_BR
+    site-name: "Adepe · Cadeias Produtivas"
+  twitter-card:
+    card-style: summary_large_image
+  page-navigation: true
+  navbar:
+    background: "#023473"
+    left:
+      - text: "Início"
+        href: index.qmd
+      - text: "Panorama"
+        href: panorama.qmd
+      - text: "Cadeias e nichos"
+        menu:
+          - text: "Todas as cadeias e nichos"
+            href: cadeias/index.qmd
+          - text: "Encadeamentos (insumo-produto)"
+            href: encadeamentos.qmd
+      - text: "Território"
+        menu:
+          - text: "Municípios"
+            href: municipios.qmd
+          - text: "Regiões de Desenvolvimento"
+            href: regioes.qmd
+          - text: "Vocações por cadeia"
+            href: vocacoes-cadeias.qmd
+          - text: "Vocações (todas as atividades)"
+            href: vocacoes.qmd
+      - text: "História"
+        href: historia.qmd
+      - text: "Sobre os dados"
+        menu:
+          - text: "Metodologia"
+            href: metodologia.qmd
+          - text: "Lacunas"
+            href: lacunas.qmd
+          - text: "O que mudou"
+            href: mudancas.qmd
+    right:
+      - icon: globe
+        href: https://www.adepe.pe.gov.br
+      - icon: github
+        href: https://github.com/repositorioadepe/cadeias-produtivas
+  page-footer:
+    left: "Agência de Desenvolvimento Econômico de Pernambuco (Adepe) · Elaboração: José Roberto Verçosa, economista"
+    right: "Dados públicos: RAIS, CAGED, CNPJ, INEP, SICONFI, ComexStat, IBGE e Banco Central · via Base dos Dados, SIDRA e SGS"
+
+format:
+  html:
+    theme: [cosmo, estilo.scss]
+    toc: true
+    toc-title: "Nesta página"
+    code-fold: true
+    code-tools: false
+    echo: false
+    warning: false
+    message: false
+    fig-responsive: true
+    page-layout: full
+    grid:
+      body-width: 1000px
+
+execute:
+  freeze: false

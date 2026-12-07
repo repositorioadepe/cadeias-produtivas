@@ -1,0 +1,271 @@
+/*-- scss:defaults --*/
+$primary: #023473;
+$link-color: #023473;
+$font-family-sans-serif: "Inter", "Segoe UI", system-ui, sans-serif;
+$body-color: #2C3E50;
+
+/*-- scss:rules --*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.01em; }
+h2 { border-bottom: none; margin-top: 2.2rem; }
+
+.hero { padding: 2.5rem 0 1.5rem 0; }
+.hero h1 { font-size: 2.4rem; margin-bottom: .3rem; }
+.hero .subtitulo { font-size: 1.15rem; color: #5D6D7E; max-width: 720px; }
+
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 1.2rem 0 1.6rem 0; }
+.cartao { background: #F5F8FB; border-radius: 10px; padding: 16px 18px; border-left: 4px solid #023473; }
+.cartao-valor { font-size: 1.55rem; font-weight: 700; color: #023473; line-height: 1.2; }
+.cartao-rotulo { font-size: .88rem; color: #5D6D7E; margin-top: 4px; }
+.cartao-nota { font-size: .78rem; color: #95A5A6; margin-top: 2px; }
+
+ul.destaques { list-style: none; padding-left: 0; }
+ul.destaques li { padding: 10px 14px; margin-bottom: 8px; background: #FDF6EE; border-left: 4px solid #D9822B; border-radius: 6px; }
+
+ul.lacunas li { margin-bottom: 6px; }
+
+.aviso { background: #FEF9E7; border-left: 4px solid #B7950B; padding: 12px 16px; border-radius: 6px; font-size: .92rem; }
+.fonte { font-size: .8rem; color: #7F8C8D; margin-top: -0.4rem; }
+
+.quarto-grid-item .card-title { font-weight: 700; color: #023473; }
+.quarto-grid-item { border-radius: 10px; }
+
+// mapas sem camada de fundo: só os municípios sobre branco
+.leaflet-container { background: #ffffff; }
+
+// Raio-X dos municípios
+.rx-topo { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: .6rem; }
+.rx-nome { margin: 0; font-size: 2rem; color: #023473; }
+.rx-sub { color: #5D6D7E; margin: .2rem 0; font-size: .92rem; }
+.rx-sub code { font-size: .78rem; }
+.rx-duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; }
+.rx-duas h4 { font-size: 1rem; color: #023473; margin-top: .4rem; }
+.rx-tab { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.rx-tab td, .rx-tab th { padding: 6px 8px; border-bottom: 1px solid #E5EAF0; text-align: right; }
+.rx-tab td:first-child, .rx-tab th:first-child { text-align: left; }
+.rx-tab th { color: #5D6D7E; font-weight: 600; }
+.rx-cad tr.rx-esp td { background: #FDF6EE; }
+.rx-cad tr.rx-esp td:first-child { border-left: 4px solid #E07A1F; font-weight: 600; }
+form.oi-3a86ea, .observablehq form { max-width: 420px; }
+
+// cartões de cadeia no Raio-X
+.rx-ccs { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; margin-top: 1rem; }
+.rx-cc { background: #fff; border: 1px solid #E5EAF0; border-radius: 10px; padding: 14px 16px; border-top: 4px solid #B8C4CF; }
+.rx-cc-esp { border-top-color: #E07A1F; background: #FFFCF8; }
+.rx-cc-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.rx-cc-nome { font-weight: 700; font-size: 1.05rem; color: #023473; text-decoration: none; }
+.rx-cc-nome:hover { text-decoration: underline; }
+.rx-ql { font-size: .75rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: #EAF0F6; color: #023473; white-space: nowrap; }
+.rx-cc-esp .rx-ql { background: #E07A1F; color: #fff; }
+.rx-cc-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 10px 0 4px 0; }
+.rx-cc-nums b { display: block; font-size: 1.15rem; color: #023473; line-height: 1.2; }
+.rx-cc-nums span { font-size: .76rem; color: #5D6D7E; }
+.rx-cc-bloco { margin-top: 10px; }
+.rx-cc-bloco h5 { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #5D6D7E; margin: 0 0 4px 0; }
+.rx-cc-bloco p { font-size: .85rem; margin: 0; }
+.rx-cc .rx-tab { font-size: .84rem; }
+.rx-cc .rx-tab td { padding: 4px 6px; }
+.rx-ccs { align-items: start; }
+.rx-tab td:not(:first-child) { white-space: nowrap; }
+form[class^="oi-"] input[type=text] { font-size: 1.05rem; padding: 8px 12px; border: 1px solid #B8C4CF; border-radius: 8px; }
+
+// Página inicial
+.home-hero { position: relative; overflow: hidden; background: #023473; color: #fff; border-radius: 14px; padding: 3rem 2.6rem; margin: 1.2rem 0 1.6rem 0; }
+.home-tri { position: absolute; right: 0; top: 0; height: 100%; width: 60%; }
+.home-hero-txt { position: relative; max-width: 640px; }
+.home-kicker { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 600; color: #F2B279; margin: 0 0 .5rem 0; }
+.home-hero h1 { color: #fff; font-size: 2.3rem; line-height: 1.15; margin: 0 0 .8rem 0; }
+.home-lead { font-size: 1.08rem; color: #DCE6F0; margin-bottom: 1.4rem; }
+.home-busca { display: flex; align-items: center; background: #fff; border-radius: 10px; padding: 4px 4px 4px 14px; max-width: 520px; gap: 8px; }
+.home-busca i { color: #5D6D7E; }
+.home-busca input { flex: 1; border: none; outline: none; font-size: 1rem; padding: 8px 4px; min-width: 0; color: #2C3E50; }
+.home-busca button { border: none; background: #E07A1F; color: #fff; font-weight: 600; border-radius: 8px; padding: 9px 16px; white-space: nowrap; }
+.home-busca button:hover { background: #C9661A; }
+.home-ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1rem; }
+.home-btn { display: inline-block; padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: .92rem; text-decoration: none; }
+.home-btn-1, .home-btn-2 { color: #fff; border: 1px solid rgba(255,255,255,.55); }
+.home-btn:hover { background: rgba(255,255,255,.12); color: #fff; }
+@media (max-width: 760px) { .home-hero { padding: 2rem 1.3rem; } .home-hero h1 { font-size: 1.7rem; } .home-tri { opacity: .35; width: 100%; } }
+
+.home-achados { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.home-achado { background: #FDF6EE; border-radius: 12px; padding: 18px 20px; border-top: 4px solid #E07A1F; }
+.home-achado-ic { font-size: 1.4rem; color: #E07A1F; }
+.home-achado h4 { color: #023473; font-size: 1.12rem; margin: .3rem 0 .4rem 0; }
+.home-achado p { font-size: .92rem; margin-bottom: .5rem; }
+.home-achado a { font-weight: 600; font-size: .9rem; text-decoration: none; }
+
+.home-secoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 900px) { .home-secoes { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
+.home-secao { display: block; background: #F5F8FB; border-radius: 12px; padding: 18px 20px; text-decoration: none; color: #2C3E50; border: 1px solid transparent; transition: border-color .15s, transform .15s; }
+.home-secao:hover { border-color: #023473; transform: translateY(-2px); color: #2C3E50; }
+.home-secao i { font-size: 1.5rem; color: #023473; }
+.home-secao h4 { color: #023473; font-size: 1.05rem; margin: .4rem 0 .3rem 0; }
+.home-secao p { font-size: .88rem; color: #5D6D7E; margin: 0; }
+
+.home-cads { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: 1rem; }
+.home-cad { display: block; border: 1px solid #E5EAF0; border-radius: 10px; padding: 12px 14px; text-decoration: none; color: #2C3E50; }
+.home-cad:hover { border-color: #023473; color: #2C3E50; }
+.home-cad-nome { font-weight: 600; color: #023473; font-size: .95rem; min-height: 2.4em; }
+.home-cad-num { font-size: 1.35rem; font-weight: 700; color: #2C3E50; }
+.home-cad-num span { font-size: .78rem; font-weight: 400; color: #5D6D7E; }
+.home-cad-rodape { display: flex; justify-content: space-between; align-items: center; font-size: .78rem; margin-top: 4px; gap: 6px; }
+.home-pos { color: #2E7D32; font-weight: 600; }
+.home-neg { color: #C0392B; font-weight: 600; }
+.home-pos-ne { background: #EAF0F6; color: #023473; border-radius: 10px; padding: 1px 8px; font-weight: 600; white-space: nowrap; }
+.home-pos-1 { background: #E07A1F; color: #fff; }
+.home-sobre { background: #F5F8FB; border-radius: 12px; padding: 18px 22px; max-width: 900px; }
+.home-achado h4, .home-secao h4 { font-weight: 700; }
+.home-cad-extra { font-size: .74rem; color: #5D6D7E; margin-top: 6px; line-height: 1.3; display: flex; gap: 5px; }
+.home-cad-extra i { color: #023473; }
+
+// ---------------------------------------------------------------------------
+// Página inicial em atos (narrativa)
+// ---------------------------------------------------------------------------
+$papel: #F3EEE6; $tinta: #1E2B38; $linha: #D9CFC1; $mono: "IBM Plex Mono", ui-monospace, monospace;
+.rotulo { font-family: $mono; font-size: .82rem; letter-spacing: .06em; color: $tinta; margin: 0 0 1.2rem 0; }
+.rotulo-sub { margin-top: 2rem; color: #7A6F62; }
+.ato { padding: 4.5rem 0 3.5rem 0; border-top: 1px solid $linha; }
+.ato-titulo { font-size: clamp(1.6rem, 3.2vw, 2.6rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; max-width: 980px; margin: 0 0 1.8rem 0; color: $tinta; }
+.ato-link { font-family: $mono; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: $tinta; text-decoration: none; border-bottom: 1px solid $tinta; margin-right: 1.4rem; display: inline-block; margin-top: 1.4rem; }
+.ato-link:hover { color: #E07A1F; border-color: #E07A1F; }
+.prosa { font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.45; max-width: 980px; color: $tinta; margin-bottom: 2.4rem; }
+.ato-texto .prosa { font-weight: 500; }
+// abertura: palavra gigante com guias, como a anatomia de uma letra, só que de um gráfico
+.ato-hero { position: relative; height: min(78vh, 720px); border-top: none; padding: 0; overflow: hidden; }
+.hero-palavra { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); font-size: clamp(56px, 13.5vw, 210px);
+  font-weight: 900; letter-spacing: -0.05em; color: $tinta; white-space: nowrap; line-height: 1; }
+.hero-guias .guia { position: absolute; left: 0; right: 0; border-top: 1px solid #B9AE9F; }
+.hero-guias .guia span { position: absolute; left: 0; top: -1.35rem; font-family: $mono; font-size: .72rem; color: #8C8174; letter-spacing: .05em; }
+.hero-canto { position: absolute; font-family: $mono; font-size: .8rem; letter-spacing: .06em; color: $tinta; }
+.hero-tl { top: 1.4rem; left: 0; } .hero-tr { top: 1.4rem; right: 0; } .hero-bl { bottom: 1.2rem; left: 0; } .hero-br { bottom: 1.2rem; right: 0; }
+.ato-abertura { padding-top: 3rem; }
+.ab-nome { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em; margin: 0; color: $tinta; }
+.ab-tag { font-size: clamp(1.1rem, 2vw, 1.5rem); color: #4A4F57; margin: .6rem 0 1.6rem 0; }
+.ato-abertura .home-busca { border: 1px solid $linha; box-shadow: none; }
+// palavras sublinhadas com número no hover
+a.dica { position: relative; color: $tinta; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: #E07A1F; }
+a.dica:hover { color: #E07A1F; }
+.dica-card { display: none; position: absolute; left: 0; bottom: 130%; z-index: 20; background: $tinta; color: #fff; border-radius: 10px;
+  padding: 12px 16px; min-width: 230px; box-shadow: 0 12px 30px rgba(0,0,0,.25); font-size: .9rem; line-height: 1.3; }
+.dica-card b { display: block; font-size: 1.6rem; color: #F2B279; font-weight: 800; }
+a.dica:hover .dica-card, a.dica:focus .dica-card { display: block; }
+.dica-aviso { font-family: $mono; font-size: .75rem; letter-spacing: .06em; color: #8C8174; }
+// regiões
+.rd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.rd-card { display: block; background: #fff; border: 1px solid $linha; border-radius: 12px; padding: 16px 18px; text-decoration: none; color: $tinta; }
+.rd-card:hover { border-color: $tinta; color: $tinta; }
+.rd-nome { font-weight: 800; font-size: 1.05rem; }
+.rd-num { font-size: 1.5rem; font-weight: 800; color: #023473; margin-top: 4px; }
+.rd-num span { font-size: .8rem; font-weight: 400; color: #5D6D7E; }
+.rd-meta { font-size: .8rem; color: #5D6D7E; }
+.rd-cad { font-size: .82rem; margin-top: 8px; color: $tinta; }
+// método
+.passos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-top: 1px solid $linha; }
+.passo { padding: 1.4rem 1.2rem 1rem 0; border-right: 1px solid $linha; margin-right: 1.2rem; }
+.passo:last-child { border-right: none; }
+.passo span { font-family: $mono; font-size: .8rem; color: #8C8174; }
+.passo h4 { font-weight: 800; font-size: 1.25rem; margin: .4rem 0 .4rem 0; }
+.passo p { font-size: .9rem; color: #4A4F57; }
+@media (max-width: 900px) { .passos { grid-template-columns: 1fr 1fr; } .passo { border-right: none; } }
+.ato-cortina { padding-bottom: 5rem; }
+.cortina-titulo { font-size: clamp(2.2rem, 6vw, 4.6rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.02; color: $tinta; margin-bottom: 1.6rem; }
+.cortina-links a { font-family: $mono; font-size: .9rem; margin-right: 1.6rem; color: $tinta; }
+.home-nichos .home-cad { background: #FFFCF8; }
+.ato .home-cad, .ato .home-achado { background: #fff; }
+.rx-nicho { font-size: .66rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; background: #EEF5EC; color: #3F6E3E; padding: 1px 6px; border-radius: 8px; vertical-align: middle; }
+ul.rx-emp { list-style: none; padding: 0; margin: 0; font-size: .84rem; }
+ul.rx-emp li { padding: 5px 0; border-bottom: 1px solid #E5EAF0; line-height: 1.25; }
+ul.rx-emp li b { font-weight: 600; color: #1E2B38; }
+ul.rx-emp li span { display: block; font-size: .72rem; color: #7F8C8D; margin-top: 2px; }
+.rx-chips { display: flex; flex-wrap: wrap; gap: 6px; max-width: 520px; margin-top: .6rem; }
+.rx-chips a { font-size: .78rem; background: #EEF2F6; border-radius: 10px; padding: 2px 9px; text-decoration: none; color: #023473; }
+.rx-chips a:hover { background: #023473; color: #fff; }
+.hero-serie { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: .9; }
+.hero-palavra { z-index: 2; mix-blend-mode: multiply; }
+.rx-infra td { text-align: left !important; } .rx-infra td:first-child { width: 110px; }
+
+// ---------------------------------------------------------------------------
+// Página inicial como boletim de economia regional
+// ---------------------------------------------------------------------------
+$azul: #023473; $lar: #E07A1F; $cinza: #5D6D7E; $fio: #DCE3EA;
+.bol-mast { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-family: $mono; font-size: .74rem;
+  letter-spacing: .05em; text-transform: uppercase; color: $cinza; border-top: 3px solid $azul; border-bottom: 1px solid $fio;
+  padding: .55rem 0; margin-top: 1.2rem; }
+.bol-mast-c { color: $azul; }
+.bol-capa { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; padding: 2.8rem 0 2.2rem 0; align-items: start; }
+@media (max-width: 900px) { .bol-capa { grid-template-columns: 1fr; gap: 1.6rem; } }
+.bol-kicker { font-family: $mono; font-size: .8rem; color: $lar; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .8rem; }
+.bol-titulo { font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.025em; color: #1E2B38; margin: 0 0 1.2rem 0; }
+.bol-lead { font-size: 1.12rem; line-height: 1.55; color: #34495E; margin-bottom: 1.6rem; }
+.bol-fig { font-size: .86rem; color: #34495E; margin: .2rem 0 .4rem 0; }
+.bol-fig-nota { font-size: .95rem; color: #1E2B38; border-left: 3px solid $lar; padding-left: .8rem; margin: .6rem 0; }
+.cap-graf { width: 100%; height: auto; display: block; }
+.cap-graf .g { stroke: $fio; stroke-width: 1; } .cap-graf .g100 { stroke: #9AA7B4; stroke-dasharray: 3 3; }
+.cap-graf line { stroke: $fio; } .cap-graf line.g100 { stroke: #9AA7B4; stroke-dasharray: 3 3; }
+.cap-graf .ey, .cap-graf .ex { font-family: $mono; font-size: 11px; fill: #7F8C8D; text-anchor: end; }
+.cap-graf .ex { text-anchor: middle; }
+.cap-graf .l { fill: none; stroke-width: 2; stroke-linejoin: round; } .cap-graf .l-pe { stroke-width: 3.2; }
+.cap-graf .rl { font-family: "Inter", sans-serif; font-size: 12px; font-weight: 700; }
+.bol-sumario { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; border-top: 1px solid $fio; border-bottom: 1px solid $fio; padding: .8rem 0; margin-bottom: 1rem; }
+.bol-sumario a { text-decoration: none; color: #1E2B38; font-weight: 600; font-size: .95rem; }
+.bol-sumario a span { font-family: $mono; color: $lar; margin-right: .45rem; }
+.bol-sumario a:hover { color: $azul; }
+.bol-cap { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: 1.4rem; row-gap: 0; padding: 3.2rem 0 2.6rem 0; border-top: 1px solid $fio; }
+/* tudo o que não é o número vai para a coluna do texto, mesmo se o Pandoc quebrar o bloco em vários filhos */
+.bol-cap > :not(.bol-cap-num) { grid-column: 2; min-width: 0; }
+.bol-cap > .bol-cap-num { grid-column: 1; grid-row: 1 / span 40; }
+.bol-cap-corpo { min-width: 0; }
+@media (max-width: 700px) { .bol-cap { grid-template-columns: 1fr; } .bol-cap > :not(.bol-cap-num), .bol-cap > .bol-cap-num { grid-column: 1; grid-row: auto; } .bol-cap-num { margin-bottom: .4rem; } }
+.bol-cap-num { font-family: $mono; font-size: 2.6rem; font-weight: 500; color: $lar; line-height: 1; }
+.bol-cap-tit { font-size: 1rem; font-family: $mono; text-transform: uppercase; letter-spacing: .06em; color: $cinza; margin: 0 0 .9rem 0; }
+.bol-tese { font-size: clamp(1.3rem, 2.4vw, 1.85rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; color: #1E2B38; max-width: 900px; margin-bottom: 1.6rem; }
+.bol-sub { font-family: $mono; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: $cinza; margin: 1.6rem 0 .2rem 0; }
+.bol-link { display: inline-block; margin: 1rem 1.6rem 0 0; font-weight: 600; color: $azul; text-decoration: none; border-bottom: 2px solid $lar; }
+.bol-barras { max-width: 860px; margin-bottom: 1rem; }
+.bol-barra { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 4rem 8rem; gap: .8rem; align-items: center; padding: .45rem 0; border-bottom: 1px solid #EEF2F5; font-size: .95rem; }
+.bol-barra-nome { font-weight: 600; color: #1E2B38; }
+.bol-barra-trilho { background: #EEF2F5; height: 12px; border-radius: 2px; }
+.bol-barra-fill { display: block; height: 12px; background: $azul; border-radius: 2px; }
+.bol-barra-val { font-variant-numeric: tabular-nums; text-align: right; font-weight: 700; }
+.bol-barra-var { font-size: .85rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) { .bol-barra { grid-template-columns: 6.5rem minmax(0, 1fr) 3.4rem; } .bol-barra-var { grid-column: 2 / 4; } }
+.bol-lista { max-width: 860px; padding-left: 1.2rem; } .bol-lista li { padding: .3rem 0; } .bol-lista li span { color: $cinza; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.bol-passos { max-width: 900px; padding-left: 1.2rem; } .bol-passos li { margin-bottom: .6rem; line-height: 1.5; }
+.bol-contato { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; background: $azul; color: #fff; padding: 2.4rem 2rem; margin: 2rem 0 1rem 0; border-radius: 4px; }
+.bol-contato h2 { color: #fff; font-size: 1.4rem; margin: 0 0 .6rem 0; } .bol-contato p { max-width: 640px; margin: 0; color: #DCE6F0; }
+.bol-contato .cortina-links a { color: #fff; margin-left: 1.2rem; font-weight: 600; }
+
+/* QL por vários indicadores */
+.rx-cc-qls { display: flex; flex-wrap: wrap; gap: 6px; margin: .4rem 0 .6rem 0; font-size: .8rem; }
+.rx-cc-qls span { background: #F2F5F8; border-radius: 10px; padding: 2px 9px; color: #34495E; }
+.rx-cc-qls span.rx-ql-alto { background: #E3F2E8; color: #1E6B3A; }
+.rx-ql-va { margin-bottom: .8rem; }
+
+/* vocações */
+.retrato img, img.retrato { width: 100%; height: auto; border: 1px solid #E3E9EF; border-radius: 6px; }
+.voc-tab { max-height: 560px; overflow-y: auto; margin-bottom: .6rem; }
+.voc-tab td:nth-child(n+2):not(:last-child), .voc-tab th:nth-child(n+2):not(:last-child) { text-align: right; white-space: nowrap; }
+.voc-cod { font-size: .72rem; color: #7F8C8D; font-family: $mono; }
+.voc-cad { display: inline-block; font-size: .74rem; background: #EAF1F8; color: #023471; border-radius: 10px; padding: 0 8px; margin: 1px 3px 1px 0; text-decoration: none; }
+
+// ---- cadeia ou nicho, vocações por cadeia e histórico
+.recorte { background: #F5F8FB; border-left: 4px solid #9FB3C8; padding: 10px 14px; border-radius: 6px; font-size: .9rem; color: #2C3E50; margin: 0 0 1.4rem 0; }
+.voc-mat { width: auto; border-collapse: separate; border-spacing: 2px; font-size: .8rem; }
+.voc-mat th, .voc-mat td { border: 0 !important; box-shadow: none !important; }
+.voc-mat th { font-weight: 600; color: #5D6D7E; text-align: left; padding: 3px 6px; white-space: nowrap; background: transparent !important; }
+.voc-mat th.cad { font-weight: 500; min-width: 215px; }
+.voc-mat th.rd { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; vertical-align: bottom; height: 175px; padding: 4px 2px; }
+.voc-mat td { width: 38px; height: 24px; padding: 0; text-align: center; border-radius: 3px; color: #fff; font-size: .72rem; font-weight: 600; }
+.voc-mat td.vazio { background: #F2F4F6 !important; }
+.voc-mat tr.setor th { padding-top: 12px; color: #2C3E50 !important; text-transform: uppercase; font-size: .7rem; letter-spacing: .06em; }
+.voc-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .82rem; color: #5D6D7E; margin: .4rem 0 1rem 0; }
+.voc-leg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.voc-est { display: inline-block; font-size: .74rem; font-weight: 600; border-radius: 10px; padding: 0 8px; color: #fff; }
+.mud-sobe { color: #1E8449; font-weight: 600; } .mud-desce { color: #B03A2E; font-weight: 600; } .mud-igual { color: #95A5A6; }
+
+/* cadeia dominante e lista recolhida das cadeias de presença menor */
+.rx-dom { font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 10px; background: #2C3E50; color: #fff; white-space: nowrap; }
+details.rx-mais { margin-top: .8rem; }
+details.rx-mais > summary { cursor: pointer; font-weight: 600; color: #5D6D7E; padding: .4rem 0; }
+details.rx-mais[open] > summary { margin-bottom: .6rem; }

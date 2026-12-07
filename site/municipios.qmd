@@ -1,0 +1,405 @@
+---
+title: "Raio-X dos municípios"
+description: "Produção, emprego, cadeias produtivas e comércio exterior de cada um dos 185 municípios de Pernambuco, com dados públicos."
+toc: false
+---
+
+```{ojs}
+//| echo: false
+dados = FileAttachment("dados/raiox_municipios.json").json()
+PROD = FileAttachment("dados/producao.json").json()
+tabProd = (linhas, n = 15, total = null) => {
+  if (!linhas || !linhas.length) return html`<p>Sem produção agropecuária registrada pelo IBGE.</p>`;
+  const PR = PROD.produtos;
+  const t = linhas.map(([p, v, q, ql]) => ({p, nome: PR.nome[p], grupo: PR.grupo[p], v, q, ql, un: PR.unidade[p], part: PR.valor[p] ? v / PR.valor[p] : null}))
+    .filter(d => d.v > 0).sort((a, b) => b.v - a.v);
+  const tot = d3.sum(t, d => d.v);
+  return html`<p>Valor da produção agropecuária e da aquicultura: <b>${reaisMil(tot)}</b>${total ? html`, ${(100 * tot / total).toLocaleString("pt-BR", {maximumFractionDigits: 1})}% do estado` : ""} (IBGE ${PROD.anos[PROD.anos.length - 1]}).</p>
+  <table class="rx-tab"><thead><tr><th>Produto</th><th>Valor</th><th>Quantidade</th><th>QL do valor</th><th>% de PE</th></tr></thead><tbody>
+  ${t.slice(0, n).map(d => html`<tr class="${d.ql >= 1 ? "rx-esp" : ""}"><td>${d.nome} <span class="voc-cod">${d.grupo}</span></td><td>${reaisMil(d.v)}</td>
+    <td>${d.q ? d.q.toLocaleString("pt-BR") + " " + (d.un ?? "").toLowerCase() : "–"}</td><td>${d.ql == null ? "–" : d.ql.toLocaleString("pt-BR", {maximumFractionDigits: 1, minimumFractionDigits: 1})}</td>
+    <td>${d.part == null ? "–" : (100 * d.part).toLocaleString("pt-BR", {maximumFractionDigits: 1}) + "%"}</td></tr>`)}</tbody></table>`;
+}
+reaisMil = v => v == null ? "–" : v >= 1e6 ? "R$ " + (v / 1e6).toLocaleString("pt-BR", {maximumFractionDigits: 2}) + " bi" : v >= 1e3 ? "R$ " + (v / 1e3).toLocaleString("pt-BR", {maximumFractionDigits: 1}) + " mi" : "R$ " + v.toLocaleString("pt-BR") + " mil"
+geo0 = FileAttachment("dados/malha_pe.geojson").json()
+// o d3 espera anéis no sentido horário; inverte os que vierem ao contrário
+geo = ({type: "FeatureCollection", features: geo0.features.map(f => {
+  if (d3.geoArea(f) <= 2 * Math.PI) return f;
+  const g = f.geometry;
+  const rev = poly => poly.map(r => r.slice().reverse());
+  const coords = g.type === "Polygon" ? rev(g.coordinates) : g.coordinates.map(rev);
+  return {...f, geometry: {...g, coordinates: coords}};
+})})
+nomes = dados.map(d => d.nome).sort((a, b) => a.localeCompare(b, "pt-BR"))
+semAcento = t => (t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim()
+inicial = {
+  const q = semAcento(new URLSearchParams(window.location.search).get("m"));
+  const alvo = q ? (dados.find(d => d.id === q || semAcento(d.nome) === q) ?? dados.find(d => semAcento(d.nome).startsWith(q)) ?? dados.find(d => semAcento(d.nome).includes(q))) : null;
+  return alvo ? alvo.nome : "Recife";
+}
+viewof busca = Inputs.text({label: "Buscar município", placeholder: "Digite o nome (ex.: Caruaru)", datalist: nomes, value: inicial, submit: false, width: 420})
+achado = {
+  const q = semAcento(busca);
+  if (!q) return null;
+  return dados.find(d => semAcento(d.nome) === q) ?? dados.find(d => semAcento(d.nome).startsWith(q)) ?? dados.find(d => semAcento(d.nome).includes(q)) ?? null;
+}
+m = {
+  if (achado) { try { history.replaceState(null, "", "?m=" + achado.id); } catch (e) {} }
+  return achado ?? dados.find(d => d.nome === inicial);
+}
+aviso_busca = (achado || !semAcento(busca)) ? html`` : html`<p class="aviso">Nenhum município encontrado para “${busca}”. Mostrando ${m.nome}.</p>`
+
+// formatação
+nf = (x, d = 0) => x == null || isNaN(x) ? "–" : x.toLocaleString("pt-BR", {maximumFractionDigits: d, minimumFractionDigits: d})
+pct = (x, d = 1) => x == null || isNaN(x) ? "–" : (x > 0 ? "+" : "") + (100 * x).toLocaleString("pt-BR", {maximumFractionDigits: d, minimumFractionDigits: d}) + "%"
+reais = x => x == null ? "–" : x >= 1e9 ? "R$ " + nf(x / 1e9, 2) + " bi" : x >= 1e6 ? "R$ " + nf(x / 1e6, 1) + " mi" : "R$ " + nf(x / 1e3, 0) + " mil"
+usd = x => x == null || x === 0 ? "–" : x >= 1e9 ? "US$ " + nf(x / 1e9, 2) + " bi" : x >= 1e6 ? "US$ " + nf(x / 1e6, 1) + " mi" : "US$ " + nf(x / 1e3, 0) + " mil"
+AZUL = "#023473"; LAR = "#E07A1F"; CINZA = "#B8C4CF"
+terr = FileAttachment("dados/territorio_municipios.json").json()
+regs = FileAttachment("dados/regioes.json").json()
+import {blocoEmpresas, blocoQualif, blocoEducacao, blocoIcms, blocoAgro, blocoInfra, listaMaiores, listaCursos, blocoAssociativas, blocoTerritorio} from "./territorio.js"
+t = terr.find(d => d.id === m.id) ?? {}
+nichos = new Set(regs.flatMap(r => (r.cadeias ?? []).filter(c => c.grupo === "nicho").map(c => c.cadeia_id)))
+rdDe = regs.find(r => r.municipios.some(x => x.id === m.id))
+cartao = (rotulo, valor, nota = "") => html`<div class="cartao"><div class="cartao-valor">${valor}</div><div class="cartao-rotulo">${rotulo}</div>${nota ? html`<div class="cartao-nota">${nota}</div>` : ""}</div>`
+```
+
+```{ojs}
+//| echo: false
+html`<div class="rx-topo">
+  <div>
+    <h2 class="rx-nome">${m.nome}</h2>
+    <p class="rx-sub">Região de Desenvolvimento <a href="regioes.html?r=${encodeURIComponent(m.rd ?? "")}">${m.rd ?? "–"}</a> · ${nf(m.pop)} habitantes (${m.ano_pop})</p>
+    <p class="rx-sub">Link direto: <code>${location.origin + location.pathname}?m=${m.id}</code></p>
+  </div>
+  <div class="rx-mapa">${Plot.plot({
+    width: 440, height: 175, margin: 2,
+    projection: {type: "mercator", domain: geo, inset: 4},
+    marks: [
+      Plot.geo(geo.features, {fill: d => d.properties.id_municipio === m.id ? LAR : "#DCE6F0", stroke: "white", strokeWidth: 0.3})
+    ]})}</div>
+</div>`
+```
+
+```{ojs}
+//| echo: false
+html`<div class="cartoes">
+  ${cartao("PIB em " + m.pib.ano, reais(m.pib.valor), nf(100 * m.pib.part_estado, 2) + "% do PIB de PE")}
+  ${cartao("PIB per capita", "R$ " + nf(m.pib.pc), m.pib.rank_pc + "º de 185 · PE: R$ " + nf(m.pib.pc_estado))}
+  ${cartao("Empregos formais em " + m.emprego.ano, nf(m.emprego.total), pct(m.emprego.var.a10) + " em 10 anos")}
+  ${cartao("Remuneração média formal", "R$ " + nf(m.emprego.remuneracao), "Média de PE: R$ " + nf(m.emprego.rem_estado))}
+  ${cartao("Saldo de empregos em 12 meses", (m.caged.saldo_12m > 0 ? "+" : "") + nf(m.caged.saldo_12m), "Novo CAGED, até " + m.caged.ate)}
+  ${cartao("Exportações em " + m.comex.ano, usd((m.comex.serie.find(d => d.ano === m.comex.ano) ?? {})["Exportação"]), "ComexStat")}
+</div>`
+```
+
+## Produção
+
+```{ojs}
+//| echo: false
+va = [
+  {setor: "Agropecuária", v: m.pib.va.agro},
+  {setor: "Indústria", v: m.pib.va.ind},
+  {setor: "Serviços", v: m.pib.va.serv},
+  {setor: "Administração pública", v: m.pib.va.adm}
+]
+vatot = d3.sum(va, d => d.v)
+html`${m.pib.ql_va ? html`<div class="rx-cc-qls rx-ql-va" title="Quociente locacional do valor adicionado: peso do setor no município dividido pelo peso em Pernambuco">
+  ${[["Agropecuária", m.pib.ql_va.agro], ["Indústria", m.pib.ql_va.ind], ["Serviços", m.pib.ql_va.serv], ["Administração pública", m.pib.ql_va.adm]]
+    .map(q => html`<span class="${q[1] >= 1 ? "rx-ql-alto" : ""}">QL ${q[0]} <b>${nf(q[1], 2)}</b></span>`)}</div>` : ""}
+<p>Composição do valor adicionado de ${m.nome} em ${m.pib.ano_va}${m.pib.ano_va < m.pib.ano ? html` (o IBGE ainda não divulgou a divisão por setor dos anos seguintes; o PIB total e o PIB per capita, que existem para os 185 municípios, vão até ${m.pib.ano})` : ""}. Corrigido pelo IPCA, o PIB até ${m.pib.ano} variou <b>${pct(m.pib.var_real.a10)}</b> em 10 anos, <b>${pct(m.pib.var_real.a5)}</b> em 5 anos e <b>${pct(m.pib.var_real.a2)}</b> em 2 anos.</p>`
+```
+
+::: {.panel-tabset}
+
+### Composição do PIB
+
+```{ojs}
+//| echo: false
+{
+  let acc = 0;
+  const seg = va.map(d => { const x1 = acc; acc += d.v / vatot; return {...d, x1, x2: acc, p: d.v / vatot}; });
+  return Plot.plot({
+    height: 110, marginLeft: 10, marginRight: 10, y: {axis: null}, x: {domain: [0, 1], label: "% do valor adicionado", tickFormat: d => nf(100 * d) + "%"},
+    color: {domain: va.map(d => d.setor), range: ["#7FA66B", "#023473", "#6C8EB2", "#B8C4CF"], legend: true},
+    marks: [
+      Plot.barX(seg, {x1: "x1", x2: "x2", y: () => "PIB", fill: "setor", insetRight: 1, title: d => `${d.setor}: ${nf(100 * d.p, 1)}%`}),
+      Plot.text(seg, {x: d => (d.x1 + d.x2) / 2, y: () => "PIB", text: d => d.p > 0.07 ? nf(100 * d.p, 0) + "%" : "", fill: "white", fontWeight: "bold", fontSize: 13})
+    ]
+  });
+}
+```
+
+### PIB por setor no tempo
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  height: 300, marginLeft: 60, y: {label: "R$ milhões (correntes)", grid: true, tickFormat: d => nf(d / 1e6)}, x: {label: null, tickFormat: d => String(d)},
+  color: {domain: ["Agropecuária", "Indústria", "Serviços", "Administração pública"], range: ["#7FA66B", "#023473", "#6C8EB2", "#B8C4CF"], legend: true},
+  marks: [
+    Plot.barY(m.pib.serie.flatMap(d => [
+      {ano: d.ano, setor: "Agropecuária", v: d.agro}, {ano: d.ano, setor: "Indústria", v: d.ind},
+      {ano: d.ano, setor: "Serviços", v: d.serv}, {ano: d.ano, setor: "Administração pública", v: d.adm}]),
+      {x: "ano", y: "v", fill: "setor", title: d => `${d.setor} ${d.ano}: ${reais(d.v)}`})
+  ]
+})
+```
+
+### Lavouras
+
+```{ojs}
+//| echo: false
+m.agro.lavouras.length === 0 ? html`<p>Sem lavouras registradas na PAM em ${m.agro.ano_pam}.</p>` :
+html`<p>Valor da produção agrícola em ${m.agro.ano_pam}: <b>${reais(1000 * m.agro.pam_total)}</b>. Principais lavouras:</p>
+${Plot.plot({
+  height: 40 + 34 * m.agro.lavouras.length, marginLeft: 190, marginRight: 90, y: {label: null}, x: {label: "R$ mil", grid: true, tickFormat: d => nf(d)},
+  marks: [
+    Plot.barX(m.agro.lavouras, {y: "produto", x: "valor_mil", fill: AZUL, sort: {y: "-x"}, title: d => `${d.produto}: ${reais(1000 * d.valor_mil)} · ${nf(d.qtd_t)} t`}),
+    Plot.text(m.agro.lavouras, {y: "produto", x: "valor_mil", text: d => reais(1000 * d.valor_mil), dx: 6, textAnchor: "start"})
+  ]})}`
+```
+
+### Especialização agropecuária
+
+```{ojs}
+//| echo: false
+tabProd((PROD.municipios ?? {})[m.id], 20, d3.sum(PROD.produtos.valor))
+```
+
+<p class="fonte">Fonte: IBGE, Produção Agrícola Municipal, Pesquisa da Pecuária Municipal e produção da aquicultura, via SIDRA. QL do valor: peso do produto no valor agropecuário do território dividido pelo peso no estado; só com R$ 50 mil ou mais. Rebanhos aparecem em cabeças, sem valor nem QL.</p>
+
+### Pecuária e aquicultura
+
+```{ojs}
+//| echo: false
+html`<div class="rx-duas">
+<div><h4>Rebanhos em ${m.agro.ano_ppm} (cabeças)</h4>
+${m.agro.rebanhos.length ? Plot.plot({
+  height: 40 + 30 * m.agro.rebanhos.length, marginLeft: 110, y: {label: null}, x: {label: null, grid: true, tickFormat: d => nf(d / 1e3) + " mil"},
+  marks: [Plot.barX(m.agro.rebanhos, {y: "produto", x: "cabecas", fill: AZUL, sort: {y: "-x"}, title: d => `${d.produto}: ${nf(d.cabecas)}`})]
+}) : html`<p>Sem registro.</p>`}</div>
+<div><h4>Produção de origem animal e aquicultura (valor)</h4>
+<table class="rx-tab"><tbody>
+${m.agro.animal.map(d => html`<tr><td>${d.produto}</td><td>${reais(1000 * d.valor_mil)}</td></tr>`)}
+<tr><td>Aquicultura</td><td>${m.agro.aquicultura > 0 ? reais(1000 * m.agro.aquicultura) : "–"}</td></tr>
+</tbody></table></div></div>`
+```
+
+:::
+
+<p class="fonte">Fonte: IBGE (PIB dos Municípios, PAM e PPM), via Base dos Dados e SIDRA. O IBGE não publica o crescimento real do PIB por município; a correção pelo IPCA é uma aproximação. A produção industrial não é publicada por município: a indústria local aparece no valor adicionado e no emprego formal.</p>
+
+## Cadeias produtivas no município
+
+```{ojs}
+//| echo: false
+det = m.cadeias_det ?? {}
+um = u => ({"Toneladas": "t", "Cabeças": "cabeças", "Mil litros": "mil litros", "Mil dúzias": "mil dúzias", "Quilogramas": "kg", "Milheiros": "milheiros"}[u] ?? u ?? "")
+cardCadeia = d => {
+  const x = det[d.cadeia_id] ?? {elos: [], producao: [], destinos: []};
+  const qlN = d.ql_nucleo ?? d.ql;
+  const esp = qlN >= 1;
+  return html`<div class="rx-cc ${esp ? "rx-cc-esp" : ""}">
+    <div class="rx-cc-topo">
+      <a class="rx-cc-nome" href="cadeias/${d.cadeia_id}.html">${d.cadeia}${nichos.has(d.cadeia_id) ? html` <span class="rx-nicho">nicho</span>` : ""}</a>
+      ${m.dominante === d.cadeia_id ? html`<span class="rx-dom" title="A cadeia que mais pesa no município: a especializada com maior emprego excedente">dominante</span>` : ""}
+      ${qlN != null ? html`<span class="rx-ql" title="Quociente locacional do núcleo produtivo (sem os elos de comércio): peso da cadeia no emprego do município dividido pelo peso no estado">QL ${nf(qlN, 2)}</span>` : ""}
+    </div>
+    <div class="rx-cc-nums">
+      <div><b>${nf(d.emprego)}</b><span>empregos formais</span></div>
+      <div><b>${pct(d.var10, 0)}</b><span>em 10 anos</span></div>
+      ${d.vp_mil ? html`<div><b>${reais(1000 * d.vp_mil)}</b><span>valor da produção</span></div>` : ""}
+      ${d.ex_usd ? html`<div><b>${usd(d.ex_usd)}</b><span>exportado em ${m.comex.ano}</span></div>` : ""}
+    </div>
+    ${[d.ql_empresas, d.ql_exportacoes, d.ql_producao].some(v => v != null) ? html`<div class="rx-cc-qls" title="Quociente locacional medido de quatro jeitos: emprego formal, empresas ativas com MEI, exportações e valor da produção do IBGE">
+      ${[["emprego", qlN], ["empresas", d.ql_empresas], ["exportações", d.ql_exportacoes], ["produção", d.ql_producao]].filter(q => q[1] != null)
+        .map(q => html`<span class="${q[1] >= 1 ? "rx-ql-alto" : ""}">QL ${q[0]} <b>${nf(q[1], 2)}</b></span>`)}
+      ${d.pct_mei != null && d.empresas ? html`<span>${nf(d.empresas)} empresas, ${nf(100 * d.pct_mei, 0)}% MEI</span>` : ""}</div>` : ""}
+    ${x.producao.length ? html`<div class="rx-cc-bloco"><h5>Produção (IBGE)</h5><table class="rx-tab"><tbody>
+      ${x.producao.slice(0, 6).map(p => html`<tr><td>${p.produto.replace("*", "")}</td><td>${p.qtd ? nf(p.qtd) + " " + um(p.unidade) : "–"}</td><td>${p.valor_mil ? reais(1000 * p.valor_mil) : ""}</td></tr>`)}
+    </tbody></table></div>` : ""}
+    ${x.elos.length ? html`<div class="rx-cc-bloco"><h5>Elos com emprego formal</h5><table class="rx-tab"><tbody>
+      ${x.elos.map(e => html`<tr><td>${e.elo}</td><td>${nf(e.emprego)}</td><td>QL ${nf(e.ql, 2)}</td></tr>`)}
+    </tbody></table></div>` : ""}
+    ${listaMaiores((t.maiores ?? {})[d.cadeia_id], {html})}
+    ${x.destinos.length ? html`<div class="rx-cc-bloco"><h5>Principais destinos</h5><p>${x.destinos.map(p => `${p.pais} (${usd(p.v)})`).join(" · ")}</p></div>` : ""}
+  </div>`;
+}
+ordemCad = {
+  // principais: especializadas em alguma medida (QL >= 1 no núcleo do emprego, nas exportações ou na produção);
+  // cadeias antes dos nichos (decisão de 24/11); dentro de cada grupo, pelo emprego excedente
+  // (tamanho e especialização juntos), depois pelo valor da produção
+  const espec = d => ((d.ql_nucleo ?? d.ql) >= 1 && (d.emprego_nucleo ?? d.emprego) >= 10) || (d.ql_exportacoes >= 1 && d.ex_usd > 0) || (d.ql_producao >= 1 && d.vp_mil > 0);
+  const grupo = d => nichos.has(d.cadeia_id) ? 1 : 0;
+  const princ = m.cadeias.filter(espec).sort((a, b) => grupo(a) - grupo(b) || (b.excedente ?? 0) - (a.excedente ?? 0) || (b.vp_mil ?? 0) - (a.vp_mil ?? 0) || (b.emprego ?? 0) - (a.emprego ?? 0));
+  const resto = m.cadeias.filter(d => !espec(d)).sort((a, b) => grupo(a) - grupo(b) || (b.emprego ?? 0) - (a.emprego ?? 0) || (b.vp_mil ?? 0) - (a.vp_mil ?? 0));
+  if (!princ.length) return {princ: resto.slice(0, 3), resto: resto.slice(3), semEsp: true};
+  return {princ, resto, semEsp: false};
+}
+m.cadeias.length === 0 ? html`<p>Nenhuma das cadeias e nichos acompanhados tem emprego formal ou produção registrada aqui.</p>` :
+html`<p>${ordemCad.semEsp ? html`${m.nome} não é especializado em nenhuma das cadeias e nichos acompanhados; abaixo, as três com mais emprego formal.` :
+  html`Em destaque, ${ordemCad.princ.length === 1 ? "a única cadeia" : "as " + ordemCad.princ.length + " cadeias e nichos"} em que ${m.nome} é especializado (QL maior ou igual a 1 no emprego do núcleo produtivo, nas exportações ou na produção). As cadeias vêm antes dos nichos e, em cada grupo, da que mais pesa para a que menos pesa no município: primeiro pelo emprego excedente, o que o município tem a mais do que a média do estado. ${m.dominante ? html`A <b>dominante</b> é a cadeia com maior emprego excedente.` : ""}`}
+Cada cartão junta emprego formal por elo, produção do IBGE, exportações e as maiores empresas ativas, com o QL medido de até quatro jeitos; em verde, os que passam de 1. O nome leva à página da cadeia.</p>
+<div class="rx-ccs">${ordemCad.princ.map(cardCadeia)}</div>
+${ordemCad.resto.length ? html`<details class="rx-mais"><summary>Ver as outras ${ordemCad.resto.length} cadeias e nichos com presença menor aqui</summary>
+<div class="rx-ccs">${ordemCad.resto.map(cardCadeia)}</div></details>` : ""}`
+```
+
+<p class="fonte">Fonte: RAIS (emprego e QL), IBGE (PAM e PPM) e ComexStat, via Base dos Dados e SIDRA.</p>
+
+## Emprego formal
+
+```{ojs}
+//| echo: false
+html`<p>${nf(m.emprego.total)} vínculos formais em ${m.emprego.ano} (${nf(m.emprego.por_mil, 0)} por mil habitantes). Variação de <b>${pct(m.emprego.var.a10)}</b> em 10 anos, <b>${pct(m.emprego.var.a5)}</b> em 5 anos e <b>${pct(m.emprego.var.a2)}</b> em 2 anos. Índice de especialização de Krugman: ${nf(m.emprego.krugman, 2)} (0 = estrutura igual à do estado).</p>`
+```
+
+::: {.panel-tabset}
+
+### Por grande setor
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  height: 40 + 26 * m.emprego.setores.length, marginLeft: 330, marginRight: 60, y: {label: null}, x: {label: "Vínculos", grid: true, tickFormat: d => nf(d)},
+  marks: [
+    Plot.barX(m.emprego.setores, {y: "setor", x: "emprego", fill: AZUL, sort: {y: "-x"}, title: d => `${d.setor}: ${nf(d.emprego)}`}),
+    Plot.text(m.emprego.setores, {y: "setor", x: "emprego", text: d => nf(d.emprego), dx: 6, textAnchor: "start"})
+  ]
+})
+```
+
+### Últimos 10 anos
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  height: 300, marginLeft: 60, y: {label: "Vínculos em 31/12", grid: true, zero: true, tickFormat: d => nf(d)}, x: {label: null, tickFormat: d => String(d)},
+  marks: [
+    Plot.lineY(m.emprego.serie, {x: "ano", y: "emprego", stroke: AZUL, strokeWidth: 3}),
+    Plot.dot(m.emprego.serie, {x: "ano", y: "emprego", fill: AZUL, r: 4, title: d => `${d.ano}: ${nf(d.emprego)}`})
+  ]
+})
+```
+
+### Dinâmica recente (CAGED)
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  height: 280, marginLeft: 50, y: {label: "Saldo mensal de empregos", grid: true, tickFormat: d => nf(d)}, x: {label: null, tickRotate: -45},
+  marks: [
+    Plot.ruleY([0]),
+    Plot.barY(m.caged.serie, {x: "data", y: "saldo", fill: d => d.saldo >= 0 ? AZUL : LAR, title: d => `${d.data}: ${nf(d.saldo)}`})
+  ]
+})
+```
+
+:::
+
+<p class="fonte">Fonte: RAIS e Novo CAGED (MTE), via Base dos Dados.</p>
+
+## Comércio exterior
+
+```{ojs}
+//| echo: false
+cx = m.comex.serie.flatMap(d => [{ano: d.ano, fluxo: "Exportação", v: d["Exportação"] ?? 0}, {ano: d.ano, fluxo: "Importação", v: d["Importação"] ?? 0}])
+d3.sum(cx, d => d.v) === 0 ? html`<p>Sem exportações ou importações registradas para empresas sediadas em ${m.nome}.</p>` :
+html`<div class="rx-duas"><div>${Plot.plot({
+  height: 280, marginLeft: 60, y: {label: "US$ milhões FOB", grid: true, tickFormat: d => nf(d / 1e6, 1)},
+  x: {axis: null, domain: ["Exportação", "Importação"]}, fx: {label: null, tickFormat: d => String(d).slice(2)},
+  color: {domain: ["Exportação", "Importação"], range: [AZUL, LAR], legend: true},
+  marks: [Plot.barY(cx, {fx: "ano", x: "fluxo", y: "v", fill: "fluxo", title: d => `${d.fluxo} ${d.ano}: ${usd(d.v)}`})]
+})}</div><div>
+<h4>Principais produtos exportados em ${m.comex.ano}</h4>
+${m.comex.top.length ? html`<table class="rx-tab"><tbody>${m.comex.top.map(d => html`<tr><td title="${d.produto}">${d.produto.length > 70 ? d.produto.slice(0, 68) + "…" : d.produto}</td><td style="white-space:nowrap">${usd(d.v)}</td></tr>`)}</tbody></table>` : html`<p>Sem exportações no ano.</p>`}
+</div></div>`
+```
+
+<p class="fonte">Fonte: ComexStat (MDIC), via Base dos Dados. O registro segue o domicílio fiscal da empresa, não o local de produção.</p>
+
+## Empresas
+
+```{ojs}
+//| echo: false
+blocoEmpresas(t.empresas, {Plot, html})
+```
+
+<p class="fonte">Fonte: Cadastro Nacional da Pessoa Jurídica (Receita Federal), via Base dos Dados. Estabelecimentos pela atividade principal e pelo município do endereço. Baixas pela data da situação cadastral. As listas de empresas nas cadeias excluem MEI e empresário individual.</p>
+
+## Qualificação e educação
+
+::: {.panel-tabset}
+
+### Quem trabalha
+
+```{ojs}
+//| echo: false
+blocoQualif(t.qualificacao, {Plot, html})
+```
+
+### Ensino superior e técnico
+
+```{ojs}
+//| echo: false
+blocoEducacao(t.educacao, {Plot, html})
+```
+
+### Cursos oferecidos
+
+```{ojs}
+//| echo: false
+listaCursos(t.formacao, {html})
+```
+
+<p class="fonte">Cursos superiores (presenciais e a distância) pelo Censo da Educação Superior e cursos técnicos pelas turmas do Censo Escolar (INEP), via Base dos Dados; cursos novos, que começaram depois do último Censo publicado, entram por config/cursos_novos.csv, com a fonte. Nos cursos a distância, as matrículas são de alunos ligados a polos aqui. A ligação com as cadeias é feita por palavras do nome do curso e é aproximada.</p>
+
+:::
+
+<p class="fonte">Fonte: RAIS (escolaridade e ocupação dos vínculos ativos em 31/12), Censo da Educação Superior e Censo Escolar (INEP), via Base dos Dados. Matrículas por área e instituições: só cursos presenciais, no município de oferta.</p>
+
+## Território
+
+```{ojs}
+//| echo: false
+blocoTerritorio(t.territorio, {html})
+```
+
+<p class="fonte">Fontes: semiárido, delimitação da SUDENE (lista do IBGE, 2022); tipo de município, classificação rural-urbana do IBGE (2017); rede de cidades, REGIC 2018 (IBGE); acesso aos centros, acessibilidade geográfica do IBGE (2018); água, Atlas Águas 2021 (ANA). Mapas do estado no <a href="panorama.html#territorio">Panorama</a>.</p>
+
+## Cooperativas e associações
+
+```{ojs}
+//| echo: false
+blocoAssociativas(t.associativas, {html})
+```
+
+<p class="fonte">Fonte: Cadastro Nacional da Pessoa Jurídica (Receita Federal), via Base dos Dados. Estabelecimentos ativos com natureza jurídica de cooperativa, associação privada ou entidade sindical, sem organizações religiosas, condomínios e partidos. A lista mostra cooperativas e associações ligadas à produção: pela atividade principal, quando ela está numa cadeia, ou pelo nome (produtores, agricultores, apicultores, artesãos e outros), ligação marcada como "pelo nome" e aproximada.</p>
+
+## ICMS
+
+```{ojs}
+//| echo: false
+blocoIcms(t.icms, {Plot, html})
+```
+
+<p class="fonte">Fonte: SICONFI (Tesouro Nacional), via Base dos Dados. Cota-parte do ICMS que o estado repassa ao município (25% da arrecadação, distribuída pelo índice de participação). Valores nominais.</p>
+
+## Agricultura familiar e crédito rural
+
+```{ojs}
+//| echo: false
+blocoAgro(t.agro, {Plot, html})
+```
+
+<p class="fonte">Fonte: Censo Agropecuário 2017 (IBGE, tabelas 6753 e 6898), pela Lei 11.326; crédito do PRONAF pela Matriz de Dados do Crédito Rural (Banco Central, SICOR), via Base dos Dados.</p>
+
+## Infraestrutura
+
+```{ojs}
+//| echo: false
+blocoInfra(t.infra, {html})
+```
+
+<p class="fonte">Lista curada de portos, aeroportos, polos e ferrovias (config/infraestrutura.csv). Localização aproximada.</p>

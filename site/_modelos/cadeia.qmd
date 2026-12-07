@@ -1,0 +1,718 @@
+---
+title: "{{nome}}"
+description: "{{descricao}}"
+categories: ["{{macrossetor}}"]
+---
+
+```{r}
+#| include: false
+source("../_setup.R")
+CADEIA <- "{{id}}"
+carregar("cad_mun", "locais_cadeia", "locais_elo", "serie_comp", "caged_cad", "comex_cad",
+         "sidra_cad", "perfil_cad", "perfil_estado", "shift_share_cad", "mip", "mip_cadeia",
+         "lacunas", "destaques", "concentracao", "cmp_ne", "janelas_cad", "fontes_datas")
+meta <- cad$meta %>% filter(cadeia_id == CADEIA)
+elos <- cad$elos %>% filter(cadeia_id == CADEIA)
+d    <- cad_mun %>% filter(cadeia_id == CADEIA)
+ult  <- max(d$ano, na.rm = TRUE)
+# gráficos mostram os últimos 10 anos (o histórico completo está nos CSVs)
+ini  <- max(min(d$ano, na.rm = TRUE), ult - max(CORTES_PADRAO$janelas))
+d    <- d %>% filter(ano >= ini)
+tot  <- d %>% group_by(ano) %>% summarise(emprego = sum(emprego), estab = sum(estabelecimentos), .groups = "drop")
+pf   <- perfil_cad %>% filter(cadeia_id == CADEIA, ano == ult)
+cx   <- comex_cad %>% filter(cadeia_id == CADEIA)
+cx   <- cx %>% filter(ano >= max(c(ano, 0)) - max(CORTES_PADRAO$janelas))
+sc   <- sidra_cad %>% filter(cadeia_id == CADEIA)
+sc   <- sc %>% filter(ano >= max(c(ano, 0)) - max(CORTES_PADRAO$janelas))
+cg   <- caged_cad %>% filter(cadeia_id == CADEIA)
+# CAGED por elo, estoque mensal estimado e núcleo produtivo (saem do pipeline; se faltarem, a página segue sem eles)
+caged_elo <- tryCatch(ler_base("caged_elo", ""), error = function(e) NULL)
+estoque   <- tryCatch(ler_base("estoque", ""), error = function(e) NULL)
+ce <- if (NROW(caged_elo)) caged_elo %>% filter(cadeia_id == CADEIA) else tibble()
+es <- if (!is.null(estoque)) estoque$cadeia %>% filter(cadeia_id == CADEIA) else tibble()
+if (!"nucleo" %in% names(elos)) elos$nucleo <- TRUE
+elos_fora <- unique(elos$elo[!elos$nucleo])
+tem_fora  <- length(elos_fora) > 0
+fora_txt  <- paste(tolower(elos_fora), collapse = " e ")
+# Pesquisas conjunturais do IBGE (PIM-PF, PMC, PMS) ligadas à cadeia (campos pim, pmc e pms em cadeias.yml)
+conj_c <- tryCatch(ler_base("conj_cadeias", ""), error = function(e) NULL)
+conj_s <- tryCatch(ler_base("conj_setores", ""), error = function(e) NULL)
+ps <- if (NROW(conj_c) && NROW(conj_s)) conj_s %>% filter(codigo %in% conj_c$codigo[conj_c$cadeia_id == CADEIA]) else tibble()
+ps <- ps %>% filter(codigo %in% ps$codigo[ps$recorte == "Pernambuco"])
+tem_pim_cad <- nrow(ps) > 0
+```
+
+```{r}
+e_ult <- tot$emprego[tot$ano == ult]; e_ini <- tot$emprego[tot$ano == ini]
+itens <- list(
+  list(rotulo = paste("Empregos formais em", ult), valor = fmt_num(e_ult)),
+  list(rotulo = paste0("Variação em ", ult - ini, " anos (", ini, "-", ult, ")"), valor = sinal_pct(div0(e_ult, e_ini) - 1)),
+  list(rotulo = "Estabelecimentos com vínculo", valor = fmt_num(tot$estab[tot$ano == ult])),
+  list(rotulo = "Municípios com emprego formal",
+       valor = fmt_num(n_distinct(d$id_municipio[d$ano == ult & d$emprego > 0])))
+)
+if (nrow(pf) == 1) itens <- c(itens, list(list(rotulo = "Remuneração média", valor = paste0("R$ ", fmt_num(pf$remuneracao_media)),
+                                             nota = paste0(fmt_pct(pf$pct_mulheres), " mulheres · ", fmt_pct(pf$pct_superior), " com nível superior"))))
+if (nrow(cx) > 0) {
+  ucx <- max(cx$ano)
+  itens <- c(itens, list(list(rotulo = paste("Exportações em", ucx),
+                              valor = fmt_usd(sum(cx$valor_fob[cx$ano == ucx & cx$fluxo == "Exportação"])))))
+}
+cartoes(itens)
+```
+
+```{r}
+# Aviso de recorte: diz se a página é cadeia ou nicho e com quem divide códigos da CNAE
+viz <- sobreposicao_cadeias(cad$elos) %>% filter(cadeia_id == CADEIA) %>% left_join(cad$meta %>% select(com = cadeia_id, nome = cadeia, grupo_com = grupo), by = "com")
+elo_link <- function(id, nome) sprintf('<a href="%s.html">%s</a>', id, nome)
+links <- function(v) if (nrow(v)) paste(elo_link(v$com, v$nome), collapse = ", ") else ""
+pai <- if ("contido_em" %in% names(meta) && !is.na(meta$contido_em)) cad$meta %>% filter(cadeia_id == meta$contido_em) else NULL
+txt <- if (NROW(pai)) {
+  paste0("<b>Nicho dentro de uma cadeia.</b> ", meta$cadeia, " é um recorte de ", elo_link(pai$cadeia_id, pai$cadeia),
+         ": os empregos, as empresas e as exportações desta página já estão contados lá. Tem página própria porque seus polos e seu mercado se perdem na média da cadeia.")
+} else if (meta$grupo == "nicho" && grepl("transversa", meta$macrossetor)) {
+  paste0("<b>Nicho transversal.</b> Reúne atividades de vários setores em torno de um tema", if (nrow(viz)) paste0(" e repete códigos de ", links(viz)) else "",
+         ". Serve para ler o tema inteiro e não deve ser somado às cadeias.")
+} else if (meta$grupo == "nicho") {
+  paste0("<b>Nicho produtivo.</b> Atividade específica, com poucos códigos da CNAE e polos bem localizados", if (nrow(viz)) paste0(". Divide códigos com ", links(viz), ", então os números não devem ser somados") else "", ".")
+} else if (nrow(viz)) {
+  paste0("<b>Cadeia.</b> Parte destas atividades também aparece em ", links(viz), ", que usam alguns dos mesmos códigos da CNAE.")
+} else ""
+if (nzchar(txt)) htmltools::div(class = "recorte", htmltools::HTML(txt), htmltools::HTML(' <a href="index.html#cadeia-ou-nicho">Como ler cadeias e nichos</a>.'))
+```
+
+## O que os dados já mostram
+
+```{r}
+lista_html(destaques[[CADEIA]])
+```
+
+## Comparação no tempo
+
+```{r}
+tabela_janelas(janelas_cad %>% filter(cadeia_id == CADEIA))
+```
+
+<p class="fonte">Cortes de `r paste(CORTES_PADRAO$janelas, collapse = ", ")` anos e desde `r CORTES_PADRAO$desde`, contados a partir do último ano disponível de cada fonte. Valores em reais corrigidos pelo IPCA para preços do último ano; exportações em dólares correntes e só anos completos.</p>
+
+## Evolução do emprego formal por elo
+
+```{r}
+serie_elo <- d %>% group_by(ano, elo_ordem, elo) %>% summarise(emprego = sum(emprego), .groups = "drop") %>%
+  arrange(elo_ordem) %>% mutate(elo = factor(elo, levels = unique(elo)))
+grafico_area_empilhada(serie_elo, "ano", "emprego", "elo", "Vínculos ativos em 31/12")
+rodape_fonte(paste0("RAIS ", ini, "-", ult))
+```
+
+Códigos CNAE considerados em cada elo (classe ou subclasse):
+
+```{r}
+elos %>% arrange(elo_ordem) %>% group_by(elo_ordem, Elo = elo) %>%
+  summarise(`Códigos CNAE 2.0` = paste(fmt_cnae(codigo), collapse = ", "), .groups = "drop") %>%
+  select(-elo_ordem) %>% knitr::kable()
+```
+
+## Onde a cadeia está
+
+::: {.panel-tabset}
+
+### Especialização (QL)
+
+```{r}
+lc <- locais_cadeia %>% filter(atividade == CADEIA, ano == ult, emprego > 0)
+mapa_municipios(malha, lc %>% mutate(ql = ifelse(emprego >= par$indicadores$emprego_minimo, ql, NA)),
+                "ql", "QL", municipios, quebras = c(0, 0.5, 1, 2, 5, Inf), paleta = "YlGnBu")
+rodape_fonte(paste0("RAIS ", ult, ". Municípios com menos de ", par$indicadores$emprego_minimo, " vínculos ficam sem cor"))
+```
+
+### Emprego
+
+```{r}
+mapa_municipios(malha, lc, "emprego", "Vínculos", municipios, formato = function(x) fmt_num(x), paleta = "Blues")
+```
+
+### Ranking
+
+```{r}
+rd_tab <- tryCatch(ler_base("rd", ""), error = function(e) NULL)
+rd_de <- function(id) if (is.null(rd_tab)) NA_character_ else rd_tab$rd[match(id, as.character(rd_tab$id_municipio))]
+lc %>% arrange(desc(emprego)) %>%
+  transmute(Município = nome_mun(id_municipio), RD = rd_de(id_municipio), Vínculos = emprego, Estabelecimentos = estabelecimentos,
+            QL = round(ql, 2), `% do estado` = round(100 * pr, 1),
+            `Peso no município (%)` = round(100 * pl, 2)) %>%
+  tabela()
+```
+
+
+```{r}
+qm <- tryCatch(ler_base("ql_mult", ""), error = function(e) NULL)
+qm <- if (!is.null(qm)) qm %>% filter(cadeia_id == CADEIA) else NULL
+tem <- function(k) !is.null(qm) && k %in% names(qm) && any(!is.na(qm[[k]]))
+mapa_ql <- function(k, rot) mapa_municipios(malha, qm %>% select(id_municipio, v = all_of(k)), "v", rot, municipios,
+                                            quebras = c(0, 0.5, 1, 2, 5, Inf), paleta = "YlGnBu")
+```
+
+```{r}
+#| results: asis
+if (tem("ql_empresas")) cat("### QL das empresas (CNPJ)\n\n")
+```
+
+```{r}
+if (tem("ql_empresas")) htmltools::tagList(mapa_ql("ql_empresas", "QL empresas"),
+  rodape_fonte("Receita Federal, CNPJ: estabelecimentos ativos nos códigos CNAE da cadeia, contando MEI. Municípios com menos de 5 empresas ficam sem cor"))
+```
+
+```{r}
+#| results: asis
+if (tem("ql_exportacoes")) cat("### QL das exportações\n\n")
+```
+
+```{r}
+if (tem("ql_exportacoes")) htmltools::tagList(mapa_ql("ql_exportacoes", "QL exportações"),
+  rodape_fonte(paste0("ComexStat ", max(qm$ano_exportacoes, na.rm = TRUE), ", pelo município do exportador. Ficam sem cor os municípios que exportam menos de US$ 1 milhão no total ou menos de US$ 100 mil na cadeia")))
+```
+
+```{r}
+#| results: asis
+if (tem("ql_producao")) cat("### QL da produção (IBGE)\n\n")
+```
+
+```{r}
+if (tem("ql_producao")) htmltools::tagList(mapa_ql("ql_producao", "QL produção"),
+  rodape_fonte(paste0("IBGE (PAM, PPM e PEVS) ", max(qm$ano_producao, na.rm = TRUE), ": valor da produção dos produtos da cadeia sobre o valor de toda a produção agropecuária do município. Ficam sem cor os municípios com menos de R$ 100 mil na cadeia")))
+```
+
+```{r}
+#| results: asis
+if (!is.null(qm) && nrow(qm)) cat("### Todos os indicadores\n\n")
+```
+
+```{r}
+if (!is.null(qm) && nrow(qm)) {
+  t <- qm %>% filter(n_ql_medidos > 0) %>% arrange(desc(n_ql_acima_1), desc(coalesce(ql_emprego, 0))) %>%
+    transmute(Município = nome_mun(id_municipio), `QL emprego` = round(ql_emprego, 2),
+              `QL empresas` = if (tem("ql_empresas")) round(ql_empresas, 2) else NULL,
+              `% MEI` = if (tem("pct_mei")) round(100 * pct_mei) else NULL,
+              `QL exportações` = if (tem("ql_exportacoes")) round(ql_exportacoes, 2) else NULL,
+              `QL produção` = if (tem("ql_producao")) round(ql_producao, 2) else NULL,
+              `Indicadores com QL ≥ 1` = paste(n_ql_acima_1, "de", n_ql_medidos))
+  htmltools::tagList(tabela(t), htmltools::p(class = "fonte", "Cada QL compara o peso da cadeia no município com o peso dela em Pernambuco, medido de um jeito diferente: emprego formal (RAIS), empresas ativas com MEI (CNPJ), exportações (ComexStat) e valor da produção (IBGE, só cadeias do campo). Quando vários apontam acima de 1, a especialização é mais robusta; quando só o de empresas aponta, é sinal de atividade pequena ou informal."))
+}
+```
+
+:::
+
+```{r}
+cc <- concentracao %>% filter(atividade == CADEIA) %>% arrange(ano)
+```
+
+Concentração espacial (HHI): `r fmt_num(cc$hhi[cc$ano == ini], 3)` em `r ini` e `r fmt_num(cc$hhi[cc$ano == ult], 3)` em `r ult`. Municípios especializados (QL ≥ `r par$indicadores$ql_minimo` e ao menos `r par$indicadores$emprego_minimo` vínculos): `r cc$n_especializados[cc$ano == ult]`.
+
+## Arranjo produtivo
+
+```{r}
+arr <- tryCatch(ler_base("arranjo", ""), error = function(e) NULL)
+am <- if (!is.null(arr)) arr$municipio %>% filter(cadeia_id == CADEIA) else tibble()
+mc <- if (!is.null(arr) && NROW(arr$manchas)) arr$manchas %>% filter(cadeia_id == CADEIA) else tibble()
+CORES_ARR <- c("Polo do arranjo" = "#023473", "Parte de mancha" = "#7FB2DE", "Aglomeração isolada" = "#E07A1F")
+```
+
+```{r}
+#| results: asis
+if (!nrow(am)) {
+  cat(if (is.null(arr)) '<p class="aviso">O arranjo produtivo ainda não foi calculado nesta atualização.</p>\n'
+      else paste0('<p>A cadeia tem pouco emprego formal no núcleo produtivo (menos de ', arr$emprego_minimo, ' vínculos no estado) para medir arranjo pelo emprego.</p>\n'))
+} else {
+  np <- sum(am$classe == "Polo do arranjo", na.rm = TRUE); ni <- sum(am$classe == "Aglomeração isolada", na.rm = TRUE)
+  txt <- if (nrow(mc)) {
+    m1 <- mc %>% arrange(desc(emprego)) %>% slice(1)
+    paste0("O núcleo produtivo da cadeia forma **", nrow(mc), if (nrow(mc) == 1) " mancha" else " manchas", "** de municípios vizinhos especializados. ",
+           if (nrow(mc) == 1) "Ela reúne " else "A maior reúne ", m1$n_municipios, if (m1$n_municipios == 1) " município" else " municípios", " (", m1$municipios, "), com ",
+           fmt_num(m1$emprego), " empregos e ", m1$elos_presentes, " dos ", m1$elos_nucleo, " elos do núcleo",
+           if (nzchar(m1$polos)) paste0("; os polos são ", m1$polos) else "", ". ")
+  } else "O núcleo produtivo não forma manchas de municípios vizinhos especializados: a especialização, onde existe, é isolada. "
+  cat(paste0(txt, if (ni) paste0("Há ainda ", ni, if (ni == 1) " aglomeração isolada" else " aglomerações isoladas", " (especializada, mas sem vizinhos especializados).") else "", "\n"))
+}
+```
+
+```{r}
+if (nrow(am)) {
+  m <- malha %>% mutate(id_municipio = as.character(id_municipio)) %>% left_join(am, by = "id_municipio")
+  cor <- ifelse(is.na(m$classe), "#F2F3F4", CORES_ARR[m$classe])
+  rot <- sprintf("<strong>%s</strong><br/>%s<br/>%s empregos no núcleo · QL %s · ICN %s<br/>%s de %s elos do núcleo",
+                 m$name_muni, ifelse(is.na(m$classe), "Fora do arranjo", m$classe), fmt_num(coalesce(m$emprego, 0)),
+                 fmt_num(coalesce(m$ql, 0), 1), ifelse(is.na(m$icn), "–", fmt_num(m$icn, 0)),
+                 coalesce(m$elos_presentes, 0), coalesce(m$elos_nucleo, max(am$elos_nucleo, na.rm = TRUE))) %>% lapply(htmltools::HTML)
+  bb <- tryCatch(as.numeric(sf::st_bbox(m[m$id_municipio != "2605459", ])), error = function(e) NULL)
+  mp <- leaflet::leaflet(m, options = leaflet::leafletOptions(zoomSnap = 0.25))
+  if (length(bb) == 4) mp <- mp %>% leaflet::fitBounds(bb[1], bb[2], bb[3], bb[4])
+  mp %>% leaflet::addPolygons(fillColor = cor, weight = 0.6, color = "white", fillOpacity = 0.9, label = rot,
+                              highlightOptions = leaflet::highlightOptions(weight = 2, color = "#2C3E50", bringToFront = TRUE)) %>%
+    leaflet::addLegend("bottomright", colors = c(unname(CORES_ARR), "#F2F3F4"), labels = c(names(CORES_ARR), "Fora do arranjo"), opacity = 1)
+}
+```
+
+```{r}
+if (nrow(mc)) {
+  tabela(mc %>% arrange(desc(emprego)) %>% transmute(`Mancha` = row_number(), `Municípios` = municipios, Polos = ifelse(nzchar(polos), polos, "–"),
+                                                     `Empregos no núcleo` = emprego, `Elos do núcleo presentes` = paste(elos_presentes, "de", elos_nucleo), `Regiões` = rds))
+}
+```
+
+```{r}
+if (nrow(am)) {
+  top <- am %>% filter(!is.na(classe)) %>% arrange(match(classe, names(CORES_ARR)), desc(icn)) %>% head(25)
+  if (nrow(top)) tabela(top %>% transmute(`Município` = municipio, `Região` = rd, Classe = classe, `Empregos no núcleo` = emprego,
+                                          QL = round(ql, 1), `ICN (0 a 100)` = round(icn), Vizinhança = lisa,
+                                          `Elos presentes` = paste(elos_presentes, "de", elos_nucleo)))
+}
+```
+
+<p class="fonte">ICN: Índice de Concentração Normalizado (Crocco et al., 2006), que junta QL, IHH modificado e participação no emprego da cadeia, com pesos por componentes principais; 100 é o município mais concentrado da cadeia. Vizinhança: Moran local do QL (Alto-Alto = especializado cercado de especializados, com 95% de confiança). Só o núcleo produtivo, sem comércio e distribuição. Método completo na <a href="../metodologia.html#arranjo-produtivo">metodologia</a>.</p>
+
+## Pernambuco frente ao Nordeste e ao Brasil
+
+```{r}
+nc <- tryCatch(ler_base("nereus_cad", ""), error = function(e) NULL)
+nc <- if (!is.null(nc)) nc %>% filter(cadeia_id == CADEIA) else NULL
+if (NROW(nc)) htmltools::tagList(
+  htmltools::h4("Produção, encadeamento e vazamento (matriz NEREUS 2019)"),
+  htmltools::HTML(knitr::kable(nc %>% transmute(Elo = elo, `Setor da matriz` = grupo_nome,
+      `QL da produção PE/BR` = fmt_num(ql_producao, 2), `% da produção do Brasil` = fmt_pct(part_br_vp),
+      `Multiplicador` = fmt_num(mult_producao, 2), `Vaza para outras UFs` = fmt_pct(vazamento, 0),
+      `Insumos de outras UFs` = fmt_pct(insumos_outras_uf, 0), `Insumos importados` = fmt_pct(insumos_exterior, 0),
+      `Vendas para fora de PE` = fmt_pct(vendas_outras_uf + vendas_exterior, 0),
+      `Energia (mil tep)` = fmt_num(energia_mil_tep, 1)),
+    format = "html", table.attr = "class='table table-sm'")),
+  htmltools::p(class = "fonte", "Fonte: Haddad, Araújo, Rocha e Vale (2025), Matriz Interestadual de Insumo-Produto para o Brasil, 2019 (NEREUS/USP). Setores da matriz (68) ligados aos elos pela CNAE. O multiplicador soma o efeito em todo o Brasil de R$ 1 a mais de demanda pelo setor em PE; 'vaza' é a parte desse efeito que acontece em outros estados. O consumo de energia da matriz é estimado com a intensidade energética nacional de cada setor."))
+```
+
+
+```{r}
+rn <- cmp_ne$resumo %>% filter(cadeia_id == CADEIA)
+if (nrow(rn) == 1 && rn$emp_pe > 0) cartoes(list(
+  list(rotulo = "Posição de PE no Nordeste", valor = paste0(rn$posicao, "º de ", rn$n_estados),
+       nota = if (rn$posicao > 1) paste("Líder:", NOMES_UF[[rn$lider]] %||% rn$lider) else "PE lidera a região"),
+  list(rotulo = "Participação no emprego da cadeia no Nordeste", valor = fmt_pct(rn$part_ne)),
+  list(rotulo = "Especialização frente ao Nordeste (QL)", valor = fmt_num(rn$ql_ne, 2),
+       nota = "acima de 1: a cadeia pesa mais em PE que na região"),
+  list(rotulo = "Especialização frente ao Brasil (QL)", valor = fmt_num(rn$ql_br, 2))
+))
+```
+
+::: {.panel-tabset}
+
+### Estados do Nordeste
+
+```{r}
+pu <- cmp_ne$por_uf %>% filter(cadeia_id == CADEIA, ano == max(cmp_ne$por_uf$ano)) %>%
+  mutate(estado = unlist(NOMES_UF[sigla_uf]))
+grafico_barras_destaque(pu, "estado", "emprego", destaque = "Pernambuco", titulo_x = paste("Vínculos formais em", max(pu$ano)))
+```
+
+### Índice (`r ini` = 100)
+
+```{r}
+s <- serie_comp %>% filter(cadeia_id == CADEIA, ano >= ini) %>%
+  group_by(recorte) %>% arrange(ano, .by_group = TRUE) %>%
+  mutate(indice = 100 * div0(emprego, first(emprego))) %>% ungroup()
+grafico_linhas(s, "ano", "indice", "recorte", "Índice", formato = ",.1f")
+```
+
+### Participação de PE no Brasil
+
+```{r}
+grafico_linhas(s %>% filter(recorte == "Pernambuco") %>% mutate(part = 100 * part_brasil),
+               "ano", "part", titulo_y = "% do emprego formal da cadeia no Brasil", formato = ",.2f")
+```
+
+### Decomposição (shift-share)
+
+```{r}
+ss <- shift_share_cad %>% filter(atividade == CADEIA)
+if (nrow(ss) == 1) {
+  comp <- tibble::tibble(
+    componente = c("Crescimento nacional", "Composição da cadeia", "Desempenho próprio de PE"),
+    valor = c(ss$ef_nacional, ss$ef_estrutural, ss$ef_diferencial))
+  grafico_barras_h(comp, "componente", "valor", paste0("Vínculos, ", ss$ano_ini, "-", ss$ano_fim))
+}
+```
+
+Variação total de `r if (nrow(ss)==1) fmt_num(ss$variacao) else "-"` vínculos. O componente **desempenho próprio** mostra quanto PE cresceu acima (ou abaixo) do que cresceria se acompanhasse a mesma cadeia no Brasil.
+
+:::
+
+## Dinâmica recente (Novo CAGED)
+
+```{r}
+sinal_n <- function(x) paste0(ifelse(x > 0, "+", ""), fmt_num(x))
+if (nrow(cg) > 0) {
+  u <- cg %>% filter(data == max(data))
+  m12 <- cg %>% filter(data > seq(max(data), by = "-12 months", length.out = 2)[2])
+  itens_cg <- list(
+    list(rotulo = paste0("Saldo em 12 meses, até ", format(u$data, "%m/%Y")), valor = sinal_n(u$saldo_12m),
+         nota = if (tem_fora) "todos os elos da cadeia" else NULL),
+    if (tem_fora && "saldo_nucleo_12m" %in% names(u)) list(rotulo = "Saldo só do núcleo produtivo", valor = sinal_n(u$saldo_nucleo_12m), nota = paste("sem", fora_txt)),
+    list(rotulo = "Admissões em 12 meses", valor = fmt_num(sum(m12$admissoes)),
+         nota = if ("desligamentos" %in% names(m12)) paste("Desligamentos:", fmt_num(sum(m12$desligamentos))) else NULL),
+    if (nrow(es)) list(rotulo = paste0("Empregos com carteira em ", format(max(es$data), "%m/%Y")), valor = fmt_num(es$estoque[es$data == max(es$data)]),
+                       nota = "estimativa: RAIS mais saldos do CAGED"))
+  cartoes(Filter(Negate(is.null), itens_cg))
+}
+```
+
+::: {.panel-tabset}
+
+### Saldo mensal
+
+```{r}
+if (nrow(cg) > 0) {
+  grafico_saldo_caged(cg, nucleo = tem_fora)
+} else htmltools::p("Sem movimentação registrada no Novo CAGED para as classes da cadeia.")
+```
+
+### Por elo, em 12 meses
+
+```{r}
+if (nrow(ce) > 0) {
+  htmltools::tagList(
+    htmltools::HTML(knitr::kable(ce %>% transmute(Elo = elo, `Núcleo produtivo` = ifelse(nucleo, "sim", "não"), `Admissões` = fmt_num(admissoes),
+                                                   Desligamentos = fmt_num(desligamentos), Saldo = sinal_n(saldo),
+                                                   `Salário médio de admissão` = ifelse(is.finite(salario_admissao), paste0("R$ ", fmt_num(salario_admissao)), "–")),
+                                 format = "html", align = "llrrrr", table.attr = "class='table table-sm'")),
+    htmltools::p(class = "fonte", paste0("De ", format(ce$desde[1], "%m/%Y"), " a ", format(ce$ate[1], "%m/%Y"), ". Salário de admissão em valores correntes.")))
+} else htmltools::p("Sem o detalhe por elo nesta atualização.")
+```
+
+### Empregos com carteira, mês a mês
+
+```{r}
+if (nrow(es) > 0) {
+  htmltools::tagList(
+    grafico_estoque(es, nucleo = if (tem_fora) "estoque_nucleo" else NULL),
+    htmltools::p(class = "fonte", paste0(estoque_nota(estoque), ". Não é o estoque oficial do MTE.")))
+} else htmltools::p("Sem a estimativa de estoque nesta atualização.")
+```
+
+:::
+
+**O que entra nesta conta.** O Novo CAGED registra admissões e desligamentos de empregos com carteira assinada (CLT). Servidores estatutários, MEI, autônomos e informais ficam de fora. O saldo desta página soma os `r n_distinct(elos$elo)` elos da cadeia. `r if (length(elos_fora) == 1) paste0("O elo de ", fora_txt, " existe em quase todo município e não indica especialização; sem ele fica o saldo do núcleo produtivo. ") else if (tem_fora) paste0("Os elos de ", fora_txt, " existem em quase todo município e não indicam especialização; sem eles fica o saldo do núcleo produtivo. ") else ""`Os números são os declarados no prazo: o MTE ainda os ajusta com as declarações atrasadas, por isso podem diferir um pouco dos divulgados oficialmente.
+
+```{r}
+if (nrow(cg) > 0) rodape_fonte(paste0("Novo CAGED, até ", format(max(cg$data), "%m/%Y"), if (nrow(es)) paste0("; RAIS ", estoque$ano_base) else ""))
+```
+
+## Produção física (IBGE)
+
+```{r}
+if (nrow(sc) > 0) {
+  vp <- sc %>% filter(str_detect(variavel, regex("^Valor da produção|^Quantidade produzida|^Efetivo|^Produção", ignore_case = TRUE)))
+  var_principal <- names(sort(table(vp$variavel), decreasing = TRUE))[1]
+  serie_p <- vp %>% filter(variavel == var_principal) %>% group_by(ano, produto) %>%
+    summarise(valor = sum(valor, na.rm = TRUE), .groups = "drop")
+  htmltools::tagList(
+    htmltools::h4(paste0(var_principal, " (", vp$unidade[vp$variavel == var_principal][1], ")")),
+    grafico_linhas(serie_p, "ano", "valor", "produto", NULL)
+  )
+} else htmltools::p("Esta cadeia não tem produto acompanhado pelas pesquisas agropecuárias do IBGE.")
+```
+
+```{r}
+if (nrow(sc) > 0) {
+  u <- max(sc$ano)
+  # valor da produção quando existe; senão (rebanhos), o efetivo em cabeças
+  tem_valor <- any(str_detect(sc$variavel, regex("^Valor da produção", ignore_case = TRUE)))
+  padrao_top <- if (tem_valor) "^Valor da produção" else "^Efetivo"
+  rot_top <- if (tem_valor) "(valor da produção, mil R$)" else "(efetivo do rebanho, cabeças)"
+  top <- sc %>% filter(ano == u, str_detect(variavel, regex(padrao_top, ignore_case = TRUE))) %>%
+    group_by(id_municipio) %>% summarise(valor = sum(valor, na.rm = TRUE), .groups = "drop") %>%
+    filter(valor > 0) %>% arrange(desc(valor)) %>% head(15) %>% mutate(municipio = nome_mun(id_municipio))
+  if (nrow(top) > 0) htmltools::tagList(
+    htmltools::h4(paste("Maiores produtores em", u, rot_top)),
+    grafico_barras_h(top, "municipio", "valor"),
+    rodape_fonte(paste("IBGE, tabelas", paste(unique(sc$tabela), collapse = ", "))))
+}
+```
+
+## Indústria, comércio e serviços (IBGE)
+
+```{r}
+if (tem_pim_cad) {
+  an <- ps %>% mutate(ano = as.numeric(format(data, "%Y"))) %>% group_by(pesquisa, recorte, codigo, setor, ano) %>%
+    filter(n() == 12) %>% summarise(valor = mean(valor), .groups = "drop")
+  a_fim <- max(an$ano)
+  nome_p <- c(PIM = "Produção industrial (PIM-PF)", PMC = "Volume de vendas (PMC)", PMS = "Volume de serviços (PMS)")
+  ordem <- c("Pernambuco", "Nordeste", "Bahia", "Ceará", "Brasil")
+  blocos <- lapply(unique(ps$codigo), function(k) {
+    # início: 10 anos atrás ou o primeiro ano completo de PE, o que vier depois
+    a0 <- max(min(an$ano[an$codigo == k & an$recorte == "Pernambuco"]), a_fim - max(CORTES_PADRAO$janelas))
+    x <- an %>% filter(codigo == k, ano >= a0) %>% group_by(recorte) %>%
+      filter(any(ano == a0)) %>% mutate(indice = 100 * valor / valor[ano == a0]) %>% ungroup()
+    if (!nrow(x)) return(NULL)
+    x <- x %>% mutate(recorte = factor(recorte, intersect(ordem, unique(recorte))))
+    v <- x %>% filter(ano == a_fim) %>% arrange(recorte)
+    txt <- paste0(v$recorte, " ", sinal_pct(v$indice / 100 - 1), collapse = " · ")
+    htmltools::tagList(
+      htmltools::h4(paste0(nome_p[x$pesquisa[1]], ": ", x$setor[1])),
+      htmltools::p(paste0("Variação de ", a0, " a ", a_fim, " (média anual): ", txt, ".")),
+      grafico_linhas(x, "ano", "indice", "recorte", paste0("Índice (", a0, " = 100)"), formato = ",.1f"))
+  })
+  htmltools::tagList(blocos,
+    rodape_fonte("IBGE, PIM-PF Regional (tabela 8888), PMC (8881 e 8883) e PMS (8693 e 8694), índices de volume sem ajuste sazonal, média dos anos completos. As atividades das pesquisas são mais amplas que a cadeia e servem como termo de comparação. PMC e PMS não têm recorte Nordeste: a comparação é com a Bahia, o Ceará e o Brasil (quando divulgado)"))
+} else htmltools::p("O IBGE não divulga para Pernambuco uma atividade da indústria, do comércio ou dos serviços que corresponda a esta cadeia.")
+```
+
+## Comércio exterior
+
+```{r}
+if (nrow(cx) > 0) {
+  sx <- cx %>% group_by(ano, fluxo) %>% summarise(valor = sum(valor_fob) / 1e6, .groups = "drop")
+  ucx <- max(cx$ano)
+  dest <- cx %>% filter(ano == ucx, fluxo == "Exportação") %>% group_by(sigla, pais) %>%
+    summarise(valor = sum(valor_fob) / 1e6, .groups = "drop") %>% arrange(desc(valor)) %>% head(10)
+  htmltools::tagList(
+    grafico_linhas(sx, "ano", "valor", "fluxo", "US$ milhões FOB", formato = ",.1f"),
+    if (nrow(dest) > 0) htmltools::tagList(htmltools::h4(paste("Principais destinos em", ucx, "(US$ milhões)")),
+                                           grafico_barras_h(dest, "sigla", "valor", cor = PALETA$destaque, formato = ",.2f", hover = dest$pais)),
+    rodape_fonte("ComexStat (MDIC), por município de domicílio fiscal da empresa"))
+} else htmltools::p("A cadeia não tem posições SH4 associadas (serviços não aparecem no ComexStat).")
+```
+
+### Escoamento das exportações
+
+```{r}
+esc <- tryCatch(ler_base("escoamento_cad", ""), error = function(e) NULL)
+ev <- if (!is.null(esc) && NROW(esc$via)) esc$via %>% filter(cadeia_id == CADEIA, valor_fob > 0) else tibble()
+eu <- if (!is.null(esc) && NROW(esc$urf)) esc$urf %>% filter(cadeia_id == CADEIA, valor_fob > 0) else tibble()
+if (nrow(ev) > 0) {
+  ev <- ev %>% arrange(desc(valor_fob)); eu <- eu %>% head(8)
+  htmltools::tagList(
+    htmltools::p(paste0("Por onde saem os produtos da cadeia fabricados ou colhidos em Pernambuco, em ", ev$ano[1], ". ",
+      ev$via_nome[1], " responde por ", fmt_pct(ev$part[1]), " do valor exportado",
+      if (nrow(eu)) paste0(", e o principal ponto de saída é ", eu$nome[1], " (", fmt_pct(eu$part[1]), ")") else "", ".")),
+    htmltools::div(class = "rx-duas",
+      htmltools::div(htmltools::h4("Via de transporte (% do valor)"),
+        grafico_barras_h(ev %>% mutate(p = 100 * part), "via_nome", "p", cor = PALETA$principal, formato = ",.1f")),
+      if (nrow(eu)) htmltools::div(htmltools::h4("Ponto de saída (unidade da Receita, US$ milhões)"),
+        grafico_barras_h(eu %>% mutate(v = valor_fob / 1e6), "nome", "v", cor = PALETA$destaque, formato = ",.2f",
+                         hover = paste0(eu$nome, " · ", eu$via_nome, " · ", fmt_pct(eu$part))))),
+    rodape_fonte("ComexStat (MDIC), exportações por UF de produção da mercadoria, NCM, via e unidade da Receita de despacho, via Base dos Dados. O ponto de saída é onde a mercadoria foi despachada, que pode ficar fora de Pernambuco"))
+} else htmltools::p("Sem exportações registradas da cadeia com origem em Pernambuco no último ano completo.")
+```
+
+## Demanda das famílias em Pernambuco
+
+```{r}
+pof_d <- tryCatch(ler_base("pof_cad", ""), error = function(e) NULL)
+pc <- if (!is.null(pof_d) && NROW(pof_d$cadeia)) pof_d$cadeia %>% filter(cadeia_id == CADEIA) else tibble()
+if (nrow(pc) == 1) {
+  pr  <- pof_d$renda %>% filter(cadeia_id == CADEIA) %>% mutate(p = 100 * part_demanda)
+  pit <- pof_d$itens %>% filter(cadeia_id == CADEIA) %>% arrange(desc(despesa_mensal))
+  htmltools::tagList(
+    cartoes(list(
+      list(rotulo = "Gasto médio por família, por mês", valor = paste0("R$ ", fmt_num(pc$despesa_mensal, 2)),
+           nota = paste0("Brasil: R$ ", fmt_num(pc$despesa_mensal_br, 2))),
+      list(rotulo = "Gasto das famílias de PE em um ano", valor = paste0("R$ ", fmt_num(pc$despesa_anual / 1e6), " milhões")),
+      list(rotulo = "Peso no consumo das famílias", valor = fmt_pct(pc$part_consumo),
+           nota = paste0(fmt_num(pc$indice_br, 2), "x o peso no Brasil · ", fmt_num(pc$indice_ne, 2), "x no Nordeste")))),
+    htmltools::p(paste0("Itens da POF somados aqui: ", paste(pit$tipo, collapse = "; "), ".")),
+    if (nrow(pr)) htmltools::tagList(htmltools::h4("De onde vem o gasto, por renda mensal da família (% do total gasto pelas famílias de PE)"),
+      grafico_barras_h(pr, "classe", "p", cor = PALETA$principal, formato = ",.1f")),
+    rodape_fonte("POF 2017-2018 (IBGE), tabelas 6715, 6972 e 6977. Valores de janeiro de 2018, sem correção. É o gasto das famílias do estado com os produtos da cadeia, feitos aqui ou fora; não inclui as compras de empresas e do governo"))
+} else htmltools::p("A POF não tem um item de despesa das famílias que corresponda a esta cadeia: ela vende sobretudo para empresas, governo ou outros estados.")
+```
+
+## Formação: cursos ligados à cadeia
+
+```{r}
+cc <- tryCatch(ler_base("cursos_cad", ""), error = function(e) NULL)
+cc <- if (NROW(cc)) cc %>% filter(cadeia_id == CADEIA) else tibble()
+if (nrow(cc) > 0) {
+  porc <- cc %>% group_by(Curso = nome_curso) %>%
+    summarise(Municípios = n_distinct(id_municipio), Cursos = sum(cursos), Vagas = sum(vagas, na.rm = TRUE),
+              Matrículas = sum(matriculas, na.rm = TRUE), Concluintes = sum(concluintes, na.rm = TRUE),
+              `% pública` = fmt_pct(sum(matriculas[rede == "Pública"], na.rm = TRUE) / max(1, sum(matriculas, na.rm = TRUE))), .groups = "drop") %>%
+    arrange(desc(Matrículas))
+  porm <- cc %>% group_by(id_municipio, municipio) %>%
+    summarise(matriculas = sum(matriculas, na.rm = TRUE), concluintes = sum(concluintes, na.rm = TRUE), cursos = sum(cursos), .groups = "drop") %>%
+    arrange(desc(matriculas))
+  htmltools::tagList(
+    cartoes(list(
+      list(rotulo = paste("Matrículas em", cc$ano[1]), valor = fmt_num(sum(cc$matriculas, na.rm = TRUE)),
+           nota = "Ensino superior presencial, cursos ligados à cadeia"),
+      list(rotulo = "Concluintes no ano", valor = fmt_num(sum(cc$concluintes, na.rm = TRUE))),
+      list(rotulo = "Municípios com oferta", valor = fmt_num(nrow(porm))),
+      list(rotulo = "Cursos distintos", valor = fmt_num(nrow(porc))))),
+    htmltools::div(class = "rx-duas",
+      htmltools::div(htmltools::h4("Onde estão as matrículas"),
+        grafico_barras_h(porm %>% head(12), "municipio", "matriculas", cor = PALETA$principal)),
+      htmltools::div(htmltools::h4("Cursos"),
+        htmltools::HTML(knitr::kable(porc %>% head(15) %>% mutate(across(c(Vagas, Matrículas, Concluintes), fmt_num)),
+                                     format = "html", table.attr = "class='table table-sm'")))),
+    rodape_fonte("INEP, Censo da Educação Superior, cursos presenciais, via Base dos Dados. A ligação entre curso e cadeia é feita por palavras do nome do curso (config/cadeia_cursos.csv) e é aproximada: um mesmo curso pode servir a várias cadeias. Cursos técnicos de nível médio ainda não entram"))
+} else htmltools::p("Nenhum curso superior presencial em Pernambuco com nome ligado a esta cadeia.")
+```
+
+```{r}
+# cursos técnicos, a distância e novos (fora do Censo) ligados à cadeia, com o município e a RD
+fm <- tryCatch(ler_base("formacao", ""), error = function(e) NULL)
+fm <- if (NROW(fm)) fm %>% filter(vapply(strsplit(cadeias, ";"), function(k) CADEIA %in% k, logical(1)), tipo != "Superior presencial") else tibble()
+if (nrow(fm) > 0) {
+  htmltools::tagList(
+    htmltools::h4("Cursos técnicos, a distância e novos"),
+    htmltools::div(class = "voc-tab", htmltools::HTML(knitr::kable(fm %>% arrange(match(tipo, c("Novo (ainda fora do Censo)", "Técnico", "Superior a distância")), desc(matriculas)) %>%
+      transmute(Curso = curso, Tipo = recode(tipo, "Novo (ainda fora do Censo)" = "novo, ainda fora do Censo", "Técnico" = "técnico", "Superior a distância" = "a distância"),
+                `Município` = municipio, RD = rd, Rede = rede, `Matrículas` = ifelse(is.na(matriculas), "–", fmt_num(matriculas)),
+                Detalhe = coalesce(detalhe, "")),
+      format = "html", table.attr = "class='table table-sm'"))),
+    rodape_fonte("INEP: Censo Escolar (turmas de educação profissional) e Censo da Educação Superior (cursos a distância, pelos polos), via Base dos Dados; cursos novos em config/cursos_novos.csv, com a fonte de cada um"))
+}
+```
+
+## Cooperativas e associações ligadas à cadeia
+
+```{r}
+asc <- tryCatch(ler_base("associativas", ""), error = function(e) NULL)
+al <- if (!is.null(asc)) asc$lista %>% filter(vapply(strsplit(cadeias, ";"), function(k) CADEIA %in% k, logical(1))) else tibble()
+if (nrow(al) > 0) {
+  htmltools::tagList(
+    cartoes(list(
+      list(rotulo = "Cooperativas", valor = fmt_num(sum(al$tipo == "Cooperativa"))),
+      list(rotulo = "Associações", valor = fmt_num(sum(al$tipo == "Associação"))),
+      list(rotulo = "Entidades sindicais", valor = fmt_num(sum(al$tipo == "Entidade sindical"))),
+      list(rotulo = "Municípios", valor = fmt_num(n_distinct(al$id_municipio))))),
+    mapa_municipios(malha, al %>% count(id_municipio, name = "v"), "v", "Cooperativas e associações", municipios,
+                    formato = function(x) fmt_num(x, 0), paleta = "Greens", texto_na = "nenhuma"),
+    htmltools::p(class = "fonte", htmltools::HTML('Panorama do estado em <a href="../panorama.html#cooperativas">Panorama: cooperativas e associações</a>.')),
+    htmltools::div(class = "voc-tab", htmltools::HTML(knitr::kable(al %>% arrange(match(tipo, c("Cooperativa", "Associação", "Entidade sindical")), rd, municipio) %>%
+      transmute(Entidade = nome, Tipo = tipo, `Município` = municipio, RD = rd, `Atividade principal` = coalesce(atividade, "–"),
+                `Ligação` = ifelse(via == "nome", "pelo nome", "pela atividade")),
+      format = "html", table.attr = "class='table table-sm'"))),
+    rodape_fonte(paste0("CNPJ (Receita Federal), via Base dos Dados: estabelecimentos ativos com natureza jurídica de cooperativa, associação privada ou entidade sindical. ",
+                        "A ligação pelo nome usa palavras como produtores, apicultores ou artesãos (config/associativas_cadeias.csv) e é aproximada")))
+} else htmltools::p("Nenhuma cooperativa ou associação ativa ligada a esta cadeia pela atividade principal ou pelo nome.")
+```
+
+## Encadeamentos com o resto da economia
+
+```{r}
+mc <- if (!is.null(mip_cadeia)) mip_cadeia %>% filter(cadeia_id == CADEIA) else NULL
+if (is.null(mc) || nrow(mc) == 0) {
+  htmltools::div(class = "aviso", "Módulo de insumo-produto indisponível nesta atualização.")
+} else {
+  df <- mip$regional %>% filter(presenca == "Relevante") %>% mutate(na_cadeia = grupo %in% mc$grupo)
+  htmltools::tagList(
+    grafico_ligacoes(df),
+    htmltools::HTML(knitr::kable(mc %>% distinct(Elo = elo, `Setor da MIP` = grupo_nome,
+                                 `Para trás` = round(bl, 2), `Para frente` = round(fl, 2),
+                                 Classificação = classificacao, `QL do emprego` = round(slq, 2)), format = "html",
+                                 format.args = list(decimal.mark = ","),
+                                 table.attr = "class='table table-sm'")),
+    htmltools::div(class = "aviso", paste0(
+      "Estimativa: matriz insumo-produto nacional (IBGE, ", mip$ano_mip, ") regionalizada para Pernambuco pelo método FLQ (delta = ",
+      mip$delta, "). Em laranja, os setores onde estão os elos desta cadeia. Setores com QL do emprego abaixo de ",
+      fmt_num(mip$slq_minimo %||% 0.3, 1), " têm presença pequena em PE e ficam fora do gráfico. Veja a página Encadeamentos.")))
+}
+```
+
+## Regulação e instrumentos
+
+```{r}
+#| results: asis
+arq_reg <- file.path(Sys.getenv("PASTA_PROJETO"), "config", "regulacao_cadeias.csv")
+rg <- if (file.exists(arq_reg)) readr::read_csv(arq_reg, col_types = readr::cols(.default = "c"), show_col_types = FALSE) else tibble()
+rg <- if (nrow(rg)) rg %>% filter(cadeia_id == CADEIA) %>% arrange(match(tipo, c("Indicação Geográfica", "Sanitária", "Incentivo fiscal", "Crédito estadual", "Ambiental"))) else rg
+if (!nrow(rg)) {
+  cat('<p>Ainda não há normas ou instrumentos cadastrados para esta cadeia.</p>\n')
+} else {
+  tab <- rg %>% transmute(Instrumento = sprintf('<a href="%s" target="_blank">%s</a>', link, htmltools::htmlEscape(instrumento)), Tipo = tipo,
+                          `O que é` = htmltools::htmlEscape(descricao), Norma = htmltools::htmlEscape(norma))
+  cat(knitr::kable(tab, format = "html", escape = FALSE, table.attr = "class='table table-sm'"), "\n")
+  if (!any(rg$tipo == "Incentivo fiscal" & !grepl("SUDENE|PRODEPE|PROIND", rg$instrumento)))
+    cat('<p>Nenhum incentivo fiscal estadual próprio desta cadeia foi encontrado na consulta à legislação tributária de Pernambuco por assunto (SEFAZ-PE); valem os instrumentos gerais acima.</p>\n')
+  cat(paste0('<p class="fonte">Normas e instrumentos que valem para a cadeia, conferidos em ', max(rg$conferido_em), '. Não é orientação jurídica: confira sempre a versão vigente da norma.</p>\n'))
+}
+```
+
+## Resíduos e coprodutos
+
+```{r}
+#| results: asis
+arq_res <- file.path(Sys.getenv("PASTA_PROJETO"), "config", "residuos_cadeias.csv")
+rs <- if (file.exists(arq_res)) readr::read_csv(arq_res, col_types = readr::cols(.default = "c"), show_col_types = FALSE) else tibble()
+rs <- if (nrow(rs)) rs %>% filter(cadeia_id == CADEIA) else rs
+if (!nrow(rs)) {
+  cat('<p>Ainda não há resíduos ou coprodutos cadastrados para esta cadeia.</p>\n')
+} else {
+  tab <- rs %>% transmute(`Resíduo` = htmltools::htmlEscape(residuo), Origem = htmltools::htmlEscape(origem),
+                          Aproveitamento = htmltools::htmlEscape(aproveitamento),
+                          Fonte = sprintf('<a href="%s" target="_blank">%s</a>', link, htmltools::htmlEscape(fonte)))
+  cat(knitr::kable(tab, format = "html", escape = FALSE, table.attr = "class='table table-sm'"), "\n")
+  cat(paste0('<p class="fonte">Resíduos e coprodutos da cadeia e formas de aproveitamento descritas na fonte, conferidos em ', max(rs$conferido_em), '.</p>\n'))
+}
+```
+
+## Pesquisas sobre a cadeia
+
+```{r}
+#| results: asis
+arq_ref <- file.path(Sys.getenv("PASTA_PROJETO"), "config", "referencias_cadeias.csv")
+refs <- if (file.exists(arq_ref)) readr::read_csv(arq_ref, col_types = readr::cols(.default = "c"), show_col_types = FALSE) else tibble()
+refs <- if (nrow(refs)) refs %>% filter(cadeia_id == CADEIA) %>% arrange(desc(suppressWarnings(as.numeric(gsub("\\D", "", ano))))) else refs
+if (!nrow(refs)) {
+  cat('<p>Ainda não há pesquisas cadastradas para esta cadeia.</p>\n')
+} else {
+  itens <- sprintf('<li><b><a href="%s" target="_blank">%s</a></b><br/>%s (%s). %s. <span class="voc-cod">%s · %s</span><br/>%s</li>',
+                   refs$link, htmltools::htmlEscape(refs$titulo), htmltools::htmlEscape(refs$autores), refs$ano, htmltools::htmlEscape(refs$fonte),
+                   htmltools::htmlEscape(refs$tipo), htmltools::htmlEscape(refs$recorte), htmltools::htmlEscape(refs$resumo))
+  cat('<ul class="refs">\n', paste(itens, collapse = "\n"), '\n</ul>\n')
+  cat('<p class="fonte">Estudos, diagnósticos e artigos sobre a cadeia em Pernambuco e no Nordeste, com o recorte de cada um. Os mais antigos ajudam a entender a trajetória, mas não descrevem a situação atual.</p>\n')
+}
+```
+
+## O que os dados públicos não mostram
+
+```{r}
+lc_cad <- lacunas %>% filter(cadeia_id == CADEIA)
+if (nrow(lc_cad) > 0) {
+  # uma linha por tipo de lacuna; municípios listados juntos
+  itens <- lapply(split(lc_cad, lc_cad$tipo), function(x) {
+    corpo <- if (all(is.na(x$municipio))) {
+      paste(unique(x$detalhe), collapse = " ")
+    } else {
+      muns <- x$municipio[!is.na(x$municipio)]
+      paste0(length(muns), " município(s): ", paste(head(muns, 12), collapse = ", "),
+             if (length(muns) > 12) paste0(" e mais ", length(muns) - 12) else "",
+             ". Exemplo: ", x$detalhe[1])
+    }
+    htmltools::tags$li(htmltools::strong(x$tipo[1]), ": ", corpo, htmltools::tags$br(),
+                       htmltools::em("O que faltaria: ", x$falta[1]))
+  })
+  htmltools::tags$ul(class = "lacunas", itens)
+} else htmltools::p("Nenhuma lacuna específica detectada automaticamente. Veja as lacunas gerais.")
+```
+
+## O que falta para um diagnóstico setorial
+
+```{r}
+arq_dg <- file.path(Sys.getenv("PASTA_PROJETO"), "config", "diagnostico_cadeias.csv")
+dgc <- if (file.exists(arq_dg)) readr::read_csv(arq_dg, col_types = readr::cols(.default = "c"), show_col_types = FALSE) %>% filter(cadeia_id == CADEIA) else tibble()
+if (nrow(dgc) == 1) {
+  htmltools::tagList(
+    cartoes(list(list(rotulo = "Prioridade para completar o diagnóstico", valor = dgc$prioridade),
+                 list(rotulo = "Custo para resolver", valor = dgc$custo))),
+    htmltools::tags$ul(class = "lacunas",
+      htmltools::tags$li(htmltools::strong("O que falta: "), dgc$falta),
+      htmltools::tags$li(htmltools::strong("Fonte que resolveria: "), dgc$fonte),
+      htmltools::tags$li(htmltools::strong("O que muda na leitura: "), dgc$efeito)),
+    htmltools::p(htmltools::HTML('A lista priorizada de todas as cadeias e as lacunas que valem para todas estão em <a href="../lacunas.html#o-que-falta-para-um-diagnóstico-setorial">Lacunas de dados</a>.')))
+} else htmltools::p(htmltools::HTML('Veja <a href="../lacunas.html">Lacunas de dados</a>.'))
+```
+
+## Dados usados nesta página
+
+```{r}
+tabela_fontes(fontes_datas)
+```
+
+<p class="fonte">Consultado em `r fontes_datas$consultado_em[1]`. Dados para download na página [Lacunas de dados](../lacunas.qmd#dados-abertos).</p>

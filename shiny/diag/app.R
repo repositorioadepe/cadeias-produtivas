@@ -121,7 +121,7 @@ ui <- fluidPage(
                       div(style = "margin-top: 20px;",
                           h4("Sobre"),
                           tags$ul(
-                            tags$li(HTML('<strong>Instituição:</strong> Agência de Desenvolvimento Econômico de Pernambuco (Adepe), Gerência Geral de Fomento, Inovação e Arranjos Produtivos')),
+                            tags$li(HTML('<strong>Instituição:</strong> Agência de Desenvolvimento Econômico de Pernambuco (Adepe), Diretoria Geral de Fomento, Inovação e Arranjos Produtivos')),
                             tags$li(HTML('<strong>Autor:</strong> José Roberto Verçosa, economista')),
                             tags$li(HTML('<strong>Site:</strong> <a href="https://www.adepe.pe.gov.br" target="_blank">www.adepe.pe.gov.br</a>')),
                             tags$li(HTML('<strong>Código:</strong> <a href="https://github.com/repositorioadepe/cadeias-produtivas" target="_blank">github.com/repositorioadepe/cadeias-produtivas</a>'))

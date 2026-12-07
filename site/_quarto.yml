@@ -17,12 +17,12 @@ project:
     - "dados/*.json"
     - "dados/*.geojson"
     - "territorio.js"
-    - "historia.js"
+    - "imagens/adepe-a.png"
 
 lang: pt-BR
 
 website:
-  title: "Adepe · Cadeias Produtivas"
+  title: "Repositório Público da ADEPE"
   description: "Economia regional, cadeias produtivas e dados públicos de Pernambuco"
   site-url: "https://repositorioadepe.github.io/cadeias-produtivas"
   favicon: imagens/favicon.svg
@@ -31,7 +31,7 @@ website:
   image-alt: "Mapa de Pernambuco com a cadeia produtiva dominante em cada município"
   open-graph:
     locale: pt_BR
-    site-name: "Adepe · Cadeias Produtivas"
+    site-name: "Repositório Público da ADEPE"
   twitter-card:
     card-style: summary_large_image
   page-navigation: true
@@ -58,8 +58,6 @@ website:
             href: vocacoes-cadeias.qmd
           - text: "Vocações (todas as atividades)"
             href: vocacoes.qmd
-      - text: "História"
-        href: historia.qmd
       - text: "Sobre os dados"
         menu:
           - text: "Metodologia"
@@ -69,12 +67,12 @@ website:
           - text: "O que mudou"
             href: mudancas.qmd
     right:
-      - icon: globe
+      - text: '<img src="https://repositorioadepe.github.io/cadeias-produtivas/imagens/adepe-a.png" alt="Site da Adepe" style="height:22px;width:22px;border-radius:4px;vertical-align:middle">'
         href: https://www.adepe.pe.gov.br
       - icon: github
         href: https://github.com/repositorioadepe/cadeias-produtivas
   page-footer:
-    left: "Agência de Desenvolvimento Econômico de Pernambuco (Adepe) · Elaboração: José Roberto Verçosa, economista"
+    left: "Agência de Desenvolvimento Econômico de Pernambuco (Adepe) · Elaborado pela Diretoria Geral de Fomento, Inovação e Arranjos Produtivos"
     right: "Dados públicos: RAIS, CAGED, CNPJ, INEP, SICONFI, ComexStat, IBGE e Banco Central · via Base dos Dados, SIDRA e SGS"
 
 format:

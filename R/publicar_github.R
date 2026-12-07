@@ -14,9 +14,10 @@
 # commit e liga o GitHub Pages lendo a pasta docs/ do branch main.
 
 publicar_github <- function(repo = "cadeias-produtivas", descricao = "Adepe: cadeias produtivas, emprego e território de Pernambuco com dados públicos",
-                            privado = FALSE, mensagem = paste("Atualiza painel", format(Sys.Date(), "%d/%m/%Y"))) {
+                            privado = FALSE, mensagem = paste("Atualiza painel", format(Sys.Date(), "%d/%m/%Y")),
+                            copiar_site = TRUE) {
   for (p in c("httr2", "gitcreds", "jsonlite", "rstudioapi", "openssl")) if (!requireNamespace(p, quietly = TRUE)) install.packages(p)
-  stopifnot(file.exists("_targets.R"), dir.exists("site/_site"))
+  stopifnot(file.exists("_targets.R"), !copiar_site || dir.exists("site/_site"))
 
   # token: variável GITHUB_PAT da sessão (sem git instalado) ou gitcreds
   token <- Sys.getenv("GITHUB_PAT")
@@ -50,9 +51,12 @@ publicar_github <- function(repo = "cadeias-produtivas", descricao = "Adepe: cad
   message("Conta: ", dono)
 
   # 1. docs/ = site renderizado
-  unlink("docs", recursive = TRUE)
-  dir.create("docs")
-  file.copy(list.files("site/_site", full.names = TRUE, all.files = TRUE, no.. = TRUE), "docs", recursive = TRUE)
+  # copiar_site = FALSE: publica a pasta docs/ como está (primeira publicação)
+  if (copiar_site) {
+    unlink("docs", recursive = TRUE)
+    dir.create("docs")
+    file.copy(list.files("site/_site", full.names = TRUE, all.files = TRUE, no.. = TRUE), "docs", recursive = TRUE)
+  }
   file.create("docs/.nojekyll")
   message("docs/: ", length(list.files("docs", recursive = TRUE)), " arquivos")
 

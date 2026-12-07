@@ -1,6 +1,6 @@
-# Adepe · Cadeias Produtivas de Pernambuco
+# Repositório Público da ADEPE
 
-Painel da **Agência de Desenvolvimento Econômico de Pernambuco (Adepe)**, elaborado pela Gerência Geral de Fomento, Inovação e Arranjos Produtivos.
+Painel da **Agência de Desenvolvimento Econômico de Pernambuco (Adepe)**, elaborado pela Diretoria Geral de Fomento, Inovação e Arranjos Produtivos.
 Autor: José Roberto Verçosa, economista, mestre em Economia Regional (UFPE).
 
 Site: https://repositorioadepe.github.io/cadeias-produtivas

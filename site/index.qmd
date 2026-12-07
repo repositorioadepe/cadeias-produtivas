@@ -1,6 +1,6 @@
 ---
 title: ""
-pagetitle: "Adepe · Cadeias Produtivas"
+pagetitle: "Repositório Público da ADEPE"
 description: "Cadeias produtivas, emprego e território dos 185 municípios de Pernambuco, com dados públicos atualizados todo mês."
 page-layout: full
 toc: false
@@ -368,7 +368,7 @@ cap("territorio", "5", "Território",
 <section class="bol-contato">
   <div>
     <h2>Sobre este painel</h2>
-    <p>Painel da Agência de Desenvolvimento Econômico de Pernambuco (Adepe), elaborado pela Gerência Geral de Fomento, Inovação e Arranjos Produtivos. Autor: José Roberto Verçosa, economista, mestre em Economia Regional (UFPE).</p>
+    <p>Painel da Agência de Desenvolvimento Econômico de Pernambuco (Adepe), elaborado pela Diretoria Geral de Fomento, Inovação e Arranjos Produtivos. Autor: José Roberto Verçosa, economista, mestre em Economia Regional (UFPE).</p>
   </div>
   <p class="cortina-links"><a href="https://www.adepe.pe.gov.br">Site da Adepe ↗</a> <a href="https://github.com/repositorioadepe/cadeias-produtivas">Código aberto no GitHub ↗</a></p>
 </section>

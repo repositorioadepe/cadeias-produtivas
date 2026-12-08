@@ -29,15 +29,15 @@ extrair_7z <- function(arq, destino) {
 }
 
 # Lê um mês do MTE e agrega como extrair_caged_uf (município x subclasse)
-caged_mte_mes <- function(aaaamm, uf_codigo, municipios, pasta) {
-  arq_rds <- file.path(pasta, paste0(aaaamm, ".rds"))
+caged_mte_mes <- function(aaaamm, uf_codigo, municipios, pasta, tipo = "MOV") {
+  arq_rds <- file.path(pasta, paste0(if (tipo == "MOV") "" else tipo, aaaamm, ".rds"))
   if (file.exists(arq_rds)) return(readRDS(arq_rds))
-  url <- sprintf("%s/%s/%s/CAGEDMOV%s.7z", CAGED_FTP, substr(aaaamm, 1, 4), aaaamm, aaaamm)
+  url <- sprintf("%s/%s/%s/CAGED%s%s.7z", CAGED_FTP, substr(aaaamm, 1, 4), aaaamm, tipo, aaaamm)
   tmp <- tempfile(fileext = ".7z"); dir_x <- tempfile("caged_"); dir.create(dir_x)
   on.exit(unlink(c(tmp, dir_x), recursive = TRUE), add = TRUE)
   op <- options(timeout = max(900, getOption("timeout"))); on.exit(options(op), add = TRUE)
   ok <- tryCatch({ suppressWarnings(utils::download.file(url, tmp, mode = "wb", quiet = TRUE)) == 0 }, error = function(e) FALSE)
-  if (!ok || !file.exists(tmp) || file.size(tmp) < 1e5) return(NULL)   # mês ainda não publicado (ou FTP fora)
+  if (!ok || !file.exists(tmp) || file.size(tmp) < (if (tipo == "MOV") 1e5 else 1e3)) return(NULL)   # mês ainda não publicado (ou FTP fora)
   txt <- extrair_7z(tmp, dir_x)
   if (is.na(txt)) stop("o .7z de ", aaaamm, " não trouxe o .txt")
 
@@ -65,10 +65,10 @@ caged_mte_mes <- function(aaaamm, uf_codigo, municipios, pasta) {
               admissoes = sum(saldo > 0), desligamentos = sum(saldo < 0), saldo = sum(saldo), .groups = "drop") %>%
     mutate(salario_admissao = ifelse(is.nan(salario_admissao), NA_real_, salario_admissao)) %>%
     select(ano, mes, id_municipio, subclasse, saldo, admissoes, desligamentos, salario_admissao) %>% com_classe()
-  if (!nrow(out)) stop("o CAGED do MTE de ", aaaamm, " veio sem linhas para a UF ", uf_codigo)
+  if (!nrow(out) && tipo == "MOV") stop("o CAGED do MTE de ", aaaamm, " veio sem linhas para a UF ", uf_codigo)
   dir.create(pasta, recursive = TRUE, showWarnings = FALSE)
   saveRDS(out, arq_rds)
-  msg("Novo CAGED ", aaaamm, " lido do MTE: saldo ", sum(out$saldo), " em ", n_distinct(out$id_municipio), " municípios.")
+  msg("Novo CAGED ", tipo, " ", aaaamm, " lido do MTE: saldo ", sum(out$saldo), " em ", n_distinct(out$id_municipio), " municípios.")
   out
 }
 
@@ -94,4 +94,49 @@ completar_caged_mte <- function(bd, municipios, uf_codigo, pasta = caminho("dado
   msg("Novo CAGED: Base dos Dados até ", format(ult, "%m/%Y"), " e MTE até ",
       sprintf("%02d/%d", max(novos$mes[novos$ano == max(novos$ano)]), max(novos$ano)), ".")
   bind_rows(bd, novos %>% anti_join(bd %>% distinct(ano, mes), by = c("ano", "mes")))
+}
+
+
+# -----------------------------------------------------------------------------
+# Ajustes do MTE: declarações fora do prazo (CAGEDFOR) e exclusões (CAGEDEXC)
+#
+# O número que o MTE divulga (e que a imprensa e o site da Adepe repetem) é a
+# série COM AJUSTES: movimentações no prazo + declarações entregues depois,
+# lançadas no mês de competência, - movimentações excluídas. Sem isso o saldo
+# fica abaixo do oficial (em 2025, PE: 67.115 sem ajuste contra 72.565 do MTE).
+#
+# Cada arquivo mensal FOR/EXC traz movimentações de meses anteriores; a coluna
+# de competência da movimentação diz a qual mês cada uma pertence. Somando
+# todos os arquivos publicados até hoje chega-se à série com ajustes.
+# Os meses baixados ficam em dados/caged_mte/ (FORaaaamm.rds, EXCaaaamm.rds).
+# -----------------------------------------------------------------------------
+ajustar_caged_mte <- function(caged, municipios, uf_codigo, pasta = caminho("dados", "caged_mte")) {
+  if (!NROW(caged)) return(caged)
+  ini <- min(as.Date(sprintf("%d-%02d-01", as.integer(caged$ano), as.integer(caged$mes))))
+  lim <- as.Date(format(Sys.Date(), "%Y-%m-01"))
+  meses <- format(seq(ini, lim, by = "month"), "%Y%m")
+  pega <- function(tipo) bind_rows(lapply(meses, function(m) tryCatch(
+    caged_mte_mes(m, uf_codigo, municipios, pasta, tipo = tipo),
+    error = function(e) { msg("Novo CAGED ", tipo, " ", m, ": ", conditionMessage(e)); NULL })))
+  fora <- pega("FOR"); exc <- pega("EXC")
+  if (!NROW(fora) && !NROW(exc)) {
+    msg("Novo CAGED: ajustes do MTE indisponíveis (FTP fora?); série SEM ajustes.")
+    attr(caged, "ajustado") <- FALSE
+    return(caged)
+  }
+  # exclusões entram com o sinal trocado: tiram a movimentação que foi declarada
+  exc <- if (NROW(exc)) exc %>% mutate(saldo = -saldo, admissoes = -admissoes, desligamentos = -desligamentos, salario_admissao = NA_real_) else NULL
+  ajuste <- bind_rows(fora, exc) %>%
+    semi_join(caged %>% distinct(ano, mes), by = c("ano", "mes")) %>%
+    select(any_of(names(caged)))
+  msg("Novo CAGED: ajustes do MTE somam ", format(sum(ajuste$saldo), big.mark = "."), " no saldo (fora do prazo menos exclusões).")
+  chaves <- setdiff(intersect(names(caged), names(ajuste)), c("saldo", "admissoes", "desligamentos", "salario_admissao"))
+  out <- bind_rows(caged, ajuste) %>%
+    group_by(across(all_of(chaves))) %>%
+    summarise(salario_admissao = {
+                w <- pmax(admissoes, 0); ok <- !is.na(salario_admissao) & w > 0
+                if (any(ok)) sum(salario_admissao[ok] * w[ok]) / sum(w[ok]) else NA_real_ },
+              across(c(saldo, admissoes, desligamentos), ~ sum(.x, na.rm = TRUE)), .groups = "drop")
+  attr(out, "ajustado") <- TRUE
+  out
 }

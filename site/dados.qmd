@@ -32,7 +32,7 @@ cat_ <- cat_[file.exists(file.path(pasta, cat_$arquivo)), ]
 tam <- function(b) if (b >= 1e6) paste0(format(round(b / 1e6, 1), decimal.mark = ","), " MB") else paste0(round(b / 1e3), " kB")
 br <- function(n) format(n, big.mark = ".", decimal.mark = ",")
 zipb <- file.size(file.path(pasta, "indicadores_adepe.zip"))
-cat(sprintf('<div class="dd-zip"><div><h3>Baixar tudo</h3><p>%d arquivos, dicionário de dados e LEIA-ME num único pacote.</p></div><a href="dados/indicadores_adepe.zip" download>indicadores_adepe.zip · %s</a></div>\n', nrow(cat_), tam(zipb)))
+if (!is.na(zipb)) cat(sprintf('<div class="dd-zip"><div><h3>Baixar tudo</h3><p>%d arquivos, dicionário de dados e LEIA-ME num único pacote.</p></div><a href="dados/indicadores_adepe.zip" download>indicadores_adepe.zip · %s</a></div>\n', nrow(cat_), tam(zipb)))
 cat('<div class="dd-box"><b>Formato.</b> CSV em UTF-8, separador ponto e vírgula e decimal com vírgula, que abre direto no Excel em português. No R: <code>readr::read_csv2()</code>. No Python: <code>pandas.read_csv(arquivo, sep=";", decimal=",")</code>. O <a href="dados/dicionario_dados.csv" download>dicionário de dados</a> descreve cada coluna, e a <a href="metodologia.html">metodologia</a> explica como cada indicador é calculado.</div>\n')
 cat('<h2 class="anchored" id="arquivos">Arquivos</h2>\n')
 for (i in seq_len(nrow(cat_))) {

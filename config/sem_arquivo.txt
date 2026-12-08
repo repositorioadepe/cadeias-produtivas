@@ -1,0 +1,1 @@
+Arquivo vazio usado pelo pipeline quando um insumo opcional (ex.: matriz NEREUS em dados_externos/) não está presente.

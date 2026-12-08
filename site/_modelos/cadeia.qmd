@@ -396,7 +396,7 @@ if (nrow(es) > 0) {
 
 :::
 
-**O que entra nesta conta.** O Novo CAGED registra admissões e desligamentos de empregos com carteira assinada (CLT). Servidores estatutários, MEI, autônomos e informais ficam de fora. O saldo desta página soma os `r n_distinct(elos$elo)` elos da cadeia. `r if (length(elos_fora) == 1) paste0("O elo de ", fora_txt, " existe em quase todo município e não indica especialização; sem ele fica o saldo do núcleo produtivo. ") else if (tem_fora) paste0("Os elos de ", fora_txt, " existem em quase todo município e não indicam especialização; sem eles fica o saldo do núcleo produtivo. ") else ""`Os números são os declarados no prazo: o MTE ainda os ajusta com as declarações atrasadas, por isso podem diferir um pouco dos divulgados oficialmente.
+**O que entra nesta conta.** O Novo CAGED registra admissões e desligamentos de empregos com carteira assinada (CLT). Servidores estatutários, MEI, autônomos e informais ficam de fora. O saldo desta página soma os `r n_distinct(elos$elo)` elos da cadeia. `r if (length(elos_fora) == 1) paste0("O elo de ", fora_txt, " existe em quase todo município e não indica especialização; sem ele fica o saldo do núcleo produtivo. ") else if (tem_fora) paste0("Os elos de ", fora_txt, " existem em quase todo município e não indicam especialização; sem eles fica o saldo do núcleo produtivo. ") else ""`Os números seguem a série com ajustes do MTE (inclui declarações fora do prazo e desconta exclusões); os meses mais recentes ainda podem mudar um pouco.
 
 ```{r}
 if (nrow(cg) > 0) rodape_fonte(paste0("Novo CAGED, até ", format(max(cg$data), "%m/%Y"), if (nrow(es)) paste0("; RAIS ", estoque$ano_base) else ""))

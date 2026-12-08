@@ -15,8 +15,8 @@
 # de vínculos fora da administração pública (divisão 84 da CNAE), que é onde
 # estão quase todos os estatutários.
 #
-# É uma estimativa: o saldo do CAGED usado aqui é o declarado no prazo, sem o
-# ajuste que o MTE faz depois com as declarações atrasadas, e a RAIS e o CAGED
+# É uma estimativa: o saldo do CAGED usado aqui é a série com ajustes do MTE
+# (R/23_caged_mte.R), mas a RAIS e o CAGED
 # nem sempre fecham entre si. Não substitui o estoque oficial do MTE.
 # =============================================================================
 
@@ -106,7 +106,7 @@ estoque_nota <- function(est) {
   if (is.null(est)) return("")
   partida <- if (identical(est$metodo, "celetistas")) paste0("celetistas da RAIS em dezembro de ", est$ano_base)
              else paste0("vínculos da RAIS em dezembro de ", est$ano_base, ", sem a administração pública")
-  paste0("Estimativa: ", partida, ", mais os saldos mensais do Novo CAGED (declarados no prazo, sem ajuste)")
+  paste0("Estimativa: ", partida, ", mais os saldos mensais do Novo CAGED (com os ajustes do MTE)")
 }
 
 # Novo CAGED dos últimos 12 meses por elo de cada cadeia

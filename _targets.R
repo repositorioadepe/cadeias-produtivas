@@ -353,6 +353,7 @@ list(
                           comex_anos_completos, bq_sh4_nomes, sidra_bruto, locais_cadeia, sidra_cad,
                           comex_cad, cad$meta, krugman, ipca, locais_elo) %>% adicionar_ql_raiox(ql_mult, ql_vab) %>% adicionar_dominancia_raiox(dominancia)),
   tar_target(saida_raiox, exportar_raiox(raiox, malha, rd = rd), format = "file"),
+  tar_target(saida_pacote, montar_pacote_dados(c(saida_csv, saida_raiox)), format = "file"),
   tar_target(territorio,
              montar_territorio(bq_municipios, rd, bq_pib_pop, bq_pop, rais_secao, cad_mun, cad$meta, empresas,
                                empresas_maiores, qualificacao, educacao, icms, agro_familiar, credito_rural, infraestrutura,

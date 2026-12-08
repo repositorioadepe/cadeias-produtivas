@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Indicadores abertos para pesquisa: arquivos, dicionário e como citar.">
+
+<title>Baixar dados – Repositório Público da ADEPE</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./imagens/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-581aa0393333c03093758dea350a1919.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="Baixar dados – Repositório Público da ADEPE">
+<meta property="og:description" content="Indicadores abertos para pesquisa: arquivos, dicionário e como citar.">
+<meta property="og:image" content="https://repositorioadepe.github.io/cadeias-produtivas/imagens/og-portfolio.jpg">
+<meta property="og:site_name" content="Repositório Público da ADEPE">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image:alt" content="Mapa de Pernambuco com a cadeia produtiva dominante em cada município">
+<meta name="twitter:title" content="Baixar dados – Repositório Público da ADEPE">
+<meta name="twitter:description" content="Indicadores abertos para pesquisa: arquivos, dicionário e como citar.">
+<meta name="twitter:image" content="https://repositorioadepe.github.io/cadeias-produtivas/imagens/og-portfolio.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Mapa de Pernambuco com a cadeia produtiva dominante em cada município">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Repositório Público da ADEPE</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./panorama.html"> 
+<span class="menu-text">Panorama</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cadeias-e-nichos" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Cadeias e nichos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-cadeias-e-nichos">    
+        <li>
+    <a class="dropdown-item" href="./cadeias/index.html">
+ <span class="dropdown-text">Todas as cadeias e nichos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./encadeamentos.html">
+ <span class="dropdown-text">Encadeamentos (insumo-produto)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-território" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Território</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-território">    
+        <li>
+    <a class="dropdown-item" href="./municipios.html">
+ <span class="dropdown-text">Municípios</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./regioes.html">
+ <span class="dropdown-text">Regiões de Desenvolvimento</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./vocacoes-cadeias.html">
+ <span class="dropdown-text">Vocações por cadeia</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./vocacoes.html">
+ <span class="dropdown-text">Vocações (todas as atividades)</span></a>
+  </li>  
+    </ul>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sobre-os-dados" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sobre os dados</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sobre-os-dados">    
+        <li>
+    <a class="dropdown-item" href="./metodologia.html">
+ <span class="dropdown-text">Metodologia</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lacunas.html">
+ <span class="dropdown-text">Lacunas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./mudancas.html">
+ <span class="dropdown-text">O que mudou</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./dados.html"> 
+<span class="menu-text">Dados</span></a>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.adepe.pe.gov.br"> <img src="imagens/adepe-a.png" alt="Site da Adepe" style="height:22px;width:22px;border-radius:4px;vertical-align:middle"> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/repositorioadepe/cadeias-produtivas"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content">
+<header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">Baixar dados</h1></div>
+<div><div class="description">Indicadores abertos para pesquisa: arquivos, dicionário e como citar.</div></div></header>
+<style>
+.dd-zip{background:#023473;color:#fff;border-radius:10px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin:8px 0 26px}
+.dd-zip h3{color:#fff;margin:0 0 4px;font-size:20px} .dd-zip p{margin:0;color:#dce6f2;font-size:15px}
+.dd-zip a{background:#ECB105;color:#1b1b1b!important;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:6px;white-space:nowrap}
+.dd-item{border:1px solid #e3e6ea;border-radius:10px;padding:16px 18px;margin-bottom:14px;background:#fff}
+.dd-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.dd-item h3{font-size:17px;margin:0 0 4px;color:#023473} .dd-item p{margin:0;font-size:15px;color:#444}
+.dd-btn{border:1px solid #023473;color:#023473!important;text-decoration:none;font-weight:600;font-size:14px;padding:7px 14px;border-radius:6px;white-space:nowrap}
+.dd-btn:hover{background:#023473;color:#fff!important}
+.dd-meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:#666;margin-top:10px}
+.dd-item details{margin-top:8px;font-size:13px} .dd-item summary{cursor:pointer;color:#004398}
+.dd-cols code{font-size:12px}
+.dd-box{background:#F7F9FA;border-radius:8px;padding:14px 18px;margin:18px 0;font-size:15px}
+@media(max-width:640px){.dd-top{flex-direction:column}}
+</style>
+<p>Todos os indicadores usados neste site estão abertos para download, para pesquisadores, gestores e quem mais quiser usar. Os arquivos são atualizados todo mês junto com o site, a partir de bases públicas.</p>
+<div class="dd-zip"><div><h3>Baixar tudo</h3><p>17 arquivos, dicionário de dados e LEIA-ME num único pacote.</p></div><a href="dados/indicadores_adepe.zip" download>indicadores_adepe.zip · 6,9 MB</a></div>
+<div class="dd-box"><b>Formato.</b> CSV em UTF-8, separador ponto e vírgula e decimal com vírgula, que abre direto no Excel em português. No R: <code>readr::read_csv2()</code>. No Python: <code>pandas.read_csv(arquivo, sep=";", decimal=",")</code>. O <a href="dados/dicionario_dados.csv" download>dicionário de dados</a> descreve cada coluna, e a <a href="metodologia.html">metodologia</a> explica como cada indicador é calculado.</div>
+<h2 class="anchored" id="arquivos">Arquivos</h2>
+<div class="dd-item"><div class="dd-top"><div><h3>Emprego formal em Pernambuco (mensal)</h3><p>Admissões, desligamentos, saldo e estoque estimado de empregos com carteira no estado, com saldo e variação acumulados em 12 meses.</p></div>
+<a class="dd-btn" href="dados/estoque_emprego_pe.csv" download>CSV · 5 kB</a></div>
+<div class="dd-meta"><span><b>Recorte:</b> Estado x mês</span><span><b>Período:</b> 2020-01 a 2026-10</span><span><b>Linhas:</b> 82</span><span><b>Fonte:</b> Novo CAGED (MTE)</span></div>
+<details><summary>Colunas (7)</summary><p class="dd-cols"><code>data</code>, <code>saldo</code>, <code>admissoes</code>, <code>desligamentos</code>, <code>estoque</code>, <code>saldo_12m</code>, <code>var_12m</code></p></details></div><div class="dd-item"><div class="dd-top"><div><h3>Estoque de emprego por cadeia (mensal)</h3><p>Estoque estimado de empregos de cada cadeia produtiva, total e só do núcleo produtivo, com variação em 12 meses.</p></div>
+<a class="dd-btn" href="dados/estoque_emprego_cadeia.csv" download>CSV · 236 kB</a></div>
+<div class="dd-meta"><span><b>Recorte:</b> Cadeia x mês</span><span><b>Período:</b> 2020-01 a 2026-10</span><span><b>Linhas:</b> 3.034</span><span><b>Fonte:</b> RAIS e Novo CAGED (MTE)</span></div>
+<details><summary>Colunas (8)</summary><p class="dd-cols"><code>cadeia_id</code>, <code>data</code>, <code>estoque_nucleo</code>, <code>estoque</code>, <code>saldo_nucleo</code>, <code>saldo</code>, <code>var_12m</code>, <code>var_12m_nucleo</code></p></details></div><div class="dd-item"><div class="dd-top"><div><h3>Saldo do Novo CAGED por cadeia</h3><p>Admissões, desligamentos, saldo, salário médio de admissão e saldo acumulado em 12 meses de cada cadeia.</p></div>
+<a class="dd-btn" href="dados/caged_cadeia.csv" download>CSV · 212 kB</a></div>
+<div class="dd-meta"><span><b>Recorte:</b> Cadeia x mês</span><span><b>Período:</b> 2020 a 2026</span><span><b>Linhas:</b> 3.034</span><span><b>Fonte:</b> Novo CAGED (MTE)</span></div>
+<details><summary>Colunas (11)</summary><p class="dd-cols"><code>cadeia_id</code>, <code>data</code>, <code>salario_admissao</code>, <code>saldo_nucleo</code>, <code>saldo</code>, <code>admissoes</code>, <code>desligamentos</code>, <code>ano</code>, <code>mes</code>, <code>saldo_12m</code>, <code>saldo_nucleo_12m</code></p></details></div><div class="dd-item"><div class="dd-top"><div><h3>Saldo dos últimos 12 meses por elo</h3><p>Movimentação de emprego dos últimos 12 meses em cada elo das cadeias (insumos, produção, beneficiamento, comércio).</p></div>
+<a class="dd-btn" href="dados/caged_elos_12_meses.csv" download>CSV · 11 kB</a></div>
+<div class="dd-meta"><span><b>Recorte:</b> Cadeia x elo</span><span><b>Linhas:</b> 116</span><span><b>Fonte:</b> Novo CAGED (MTE)</span></div>
+<details><summary>Colunas (10)</summary><p class="dd-cols"><code>cadeia_id</code>, <code>elo_ordem</code>, <code>elo</code>, <code>nucleo</code>, <code>salario_admissao</code>, <code>admissoes</code>, <code>desligamentos</code>, <code>saldo</code>, <code>desde</code>, <code>ate</code></p></details></div><div class="dd-item"><div class="dd-top"><div><h3>Emprego formal por cadeia e município</h3><p>Emprego e estabelecimentos de cada cadeia em cada município, com QL, PR, PL e IHH modificado.</p></div>
+<a class="dd-btn" href="dados/emprego_cadeia_municipio.csv" download>CSV · 8,5 MB</a></div>
+<div class="dd-meta"><span><b>Recorte:</b> Município x cadeia x ano</span><span><b>Período:</b> 2006 a 2025</span><span><b>Linhas:</b> 56.797</span><span><b>Fonte:</b> RAIS (MTE)</span></div>
+<details><summary>Colunas (14)</summary><p class="dd-cols"><code>ano</code>, <code>id_municipio</code>, <code>atividade</code>, <code>emprego</code>, <code>estabelecimentos</code>, <code>emprego_total</code>, <code>emprego_estado</code>, <code>emprego_ativ_estado</code>, <code>pl</code>, <code>pr</code>, <code>ql</code>, <code>ihhm</code>, <code>municipio</code>, <code>sigla_uf</code></p></details></div><div class="dd-item"><div class="dd-top"><div><h3>Emprego formal por elo e município</h3><p>O mesmo da base anterior, aberto por elo de cada cadeia.</p></div>
+<a class="dd-btn" href="dados/emprego_elo_municipio.csv" download>CSV · 10,1 MB</a></div>
+<div class="dd-meta"><span><b>Recorte:</b> Município x cadeia x elo x ano</span><span><b>Período:</b> 2015 a 2025</span><span><b>Linhas:</b> 59.140</span><span><b>Fonte:</b> RAIS (MTE)</span></div>
+<details><summary>Colunas (15)</summary><p class="dd-cols"><code>ano</code>, <code>id_municipio</code>, <code>cadeia_id</code>, <code>elo</code>, <code>emprego</code>, <code>estabelecimentos</code>, <code>emprego_total</code>, <code>emprego_estado</code>, <code>emprego_ativ_estado</code>, <code>pl</code>, <code>pr</code>, <code>ql</code>, <code>ihhm</code>, <code>municipio</code>, <code>sigla_uf</code></p></details></div><div class="dd-item"><div class="dd-top"><div><h3>Arranjos produtivos: indicadores por município</h3><p>Classificação de cada município em cada cadeia (polo, parte de mancha etc.) com ICN, LISA, completude dos elos e pesos do índice.</p></div>
+<a class="dd-btn" href="dados/arranjo_municipios.csv" download>CSV · 483 kB</a></div>
+<div class="dd-meta"><span><b>Recorte:</b> Município x cadeia</span><span><b>Linhas:</b> 1.847</span><span><b>Fonte:</b> RAIS (MTE), elaboração Adepe</span></div>
+<details><summary>Colunas (21)</summary><p class="dd-cols"><code>cadeia_id</code>, <code>cadeia</code>, <code>id_municipio</code>, <code>municipio</code>, <code>rd</code>, <code>emprego</code>, <code>estabelecimentos</code>, <code>ql</code>, <code>pr</code>, <code>ihhm</code>, <code>icn</code>, <code>lisa</code>, <code>lisa_p</code>, <code>elos_presentes</code>, <code>elos_nucleo</code>, <code>completude</code>, <code>classe</code>, <code>mancha</code>, <code>peso_ql</code>, <code>peso_ihhm</code>, <code>peso_pr</code></p></details></div><div class="dd-item"><div class="dd-top"><div><h3>Arranjos produtivos: manchas</h3><p>Grupos contíguos de municípios especializados na mesma cadeia, com polos, emprego e completude.</p></div>
+<a class="dd-btn" href="dados/arranjo_manchas.csv" download>CSV · 11 kB</a></div>
+<div class="dd-meta"><span><b>Recorte:</b> Mancha x cadeia</span><span><b>Linhas:</b> 85</span><span><b>Fonte:</b> RAIS (MTE), elaboração Adepe</span></div>
+<details><summary>Colunas (11)</summary><p class="dd-cols"><code>cadeia_id</code>, <code>mancha</code>, <code>n_municipios</code>, <code>polos</code>, <code>municipios</code>, <code>rds</code>, <code>emprego</code>, <code>elos_nucleo</code>, <code>elos_presentes</code>, <code>completude</code>, <code>cadeia</code></p></details></div><div class="dd-item"><div class="dd-top"><div><h3>Vocações e maturidade das cadeias por RD</h3><p>Estágio (consolidada, emergente, potencial), tendência e índice de vocação de cada cadeia em cada Região de Desenvolvimento.</p></div>
+<a class="dd-btn" href="dados/vocacoes_cadeias_rd.csv" download>CSV · 24 kB</a></div>
+<div class="dd-meta"><span><b>Recorte:</b> RD x cadeia</span><span><b>Linhas:</b> 90</span><span><b>Fonte:</b> RAIS, CNPJ, ComexStat e IBGE, elaboração Adepe</span></div>
+<details><summary>Colunas (21)</summary><p class="dd-cols"><code>rd</code>, <code>cadeia_id</code>, <code>cadeia</code>, <code>grupo</code>, <code>setor</code>, <code>estagio</code>, <code>tendencia</code>, <code>indice</code>, <code>emprego_nucleo</code>, <code>variacao_10_anos</code>, <code>empresas</code>, <code>exportacoes_usd</code>, <code>producao_mil_reais</code>, <code>rebanho_cabecas</code>, <code>ql_emprego</code>, <code>ql_empresas</code>, <code>ql_exportacoes</code>, <code>ql_producao</code>, <code>part_na_cadeia_pe</code>, <code>base_local</code>, <code>principais_municipios</code></p></details></div><div class="dd-item"><div class="dd-top"><div><h3>Comércio exterior por cadeia</h3><p>Exportações e importações em US$ FOB e kg, por município, produto (SH4) e país.</p></div>
+<a class="dd-btn" href="dados/comex_cadeia.csv" download>CSV · 5,3 MB</a></div>
+<div class="dd-meta"><span><b>Recorte:</b> Município x SH4 x país x ano</span><span><b>Período:</b> 2010 a 2025</span><span><b>Linhas:</b> 62.787</span><span><b>Fonte:</b> ComexStat (MDIC)</span></div>
+<details><summary>Colunas (11)</summary><p class="dd-cols"><code>ano</code>, <code>id_municipio</code>, <code>sh4</code>, <code>id_pais</code>, <code>valor_fob</code>, <code>kg</code>, <code>fluxo</code>, <code>cadeia_id</code>, <code>origem</code>, <code>pais</code>, <code>sigla</code></p></details></div><div class="dd-item"><div class="dd-top"><div><h3>Produção agropecuária por cadeia</h3><p>Área, rebanho, quantidade e valor da produção dos produtos ligados a cada cadeia.</p></div>
+<a class="dd-btn" href="dados/producao_ibge_cadeia.csv" download>CSV · 12,0 MB</a></div>
+<div class="dd-meta"><span><b>Recorte:</b> Município x produto x ano</span><span><b>Período:</b> 2015 a 2025</span><span><b>Linhas:</b> 156.233</span><span><b>Fonte:</b> PAM, PPM e PEVS (IBGE)</span></div>
+<details><summary>Colunas (8)</summary><p class="dd-cols"><code>tabela</code>, <code>id_municipio</code>, <code>ano</code>, <code>variavel</code>, <code>unidade</code>, <code>produto</code>, <code>valor</code>, <code>cadeia_id</code></p></details></div><div class="dd-item"><div class="dd-top"><div><h3>Cooperativas e associações</h3><p>Cooperativas e associações ativas, com tipo, atividade e cadeias relacionadas.</p></div>
+<a class="dd-btn" href="dados/cooperativas_associacoes.csv" download>CSV · 1,4 MB</a></div>
+<div class="dd-meta"><span><b>Recorte:</b> Estabelecimento</span><span><b>Linhas:</b> 5.914</span><span><b>Fonte:</b> CNPJ (Receita Federal)</span></div>
+<details><summary>Colunas (11)</summary><p class="dd-cols"><code>id_municipio</code>, <code>municipio</code>, <code>rd</code>, <code>nome</code>, <code>razao_social</code>, <code>tipo</code>, <code>grupo</code>, <code>atividade</code>, <code>cadeias</code>, <code>via</code>, <code>abertura</code></p></details></div><div class="dd-item"><div class="dd-top"><div><h3>Oferta de formação ligada às cadeias</h3><p>Cursos técnicos e superiores, matrículas e concluintes por município, ligados às cadeias.</p></div>
+<a class="dd-btn" href="dados/formacao_cursos.csv" download>CSV · 1,3 MB</a></div>
+<div class="dd-meta"><span><b>Recorte:</b> Município x curso x ano</span><span><b>Período:</b> 2024 a 2025</span><span><b>Linhas:</b> 10.495</span><span><b>Fonte:</b> Censo Escolar e Censo da Educação Superior (INEP)</span></div>
+<details><summary>Colunas (13)</summary><p class="dd-cols"><code>ano</code>, <code>id_municipio</code>, <code>tipo</code>, <code>curso</code>, <code>detalhe</code>, <code>rede</code>, <code>oferta</code>, <code>matriculas</code>, <code>concluintes</code>, <code>fonte</code>, <code>cadeias</code>, <code>municipio</code>, <code>rd</code></p></details></div><div class="dd-item"><div class="dd-top"><div><h3>Demanda das famílias por cadeia</h3><p>Despesa das famílias com produtos de cada cadeia em PE, comparada a Brasil e Nordeste.</p></div>
+<a class="dd-btn" href="dados/demanda_familias_pof.csv" download>CSV · 4 kB</a></div>
+<div class="dd-meta"><span><b>Recorte:</b> Classe de renda x cadeia</span><span><b>Período:</b> 2018</span><span><b>Linhas:</b> 20</span><span><b>Fonte:</b> POF 2017-2018 (IBGE)</span></div>
+<details><summary>Colunas (17)</summary><p class="dd-cols"><code>local_id</code>, <code>local</code>, <code>classe_id</code>, <code>classe</code>, <code>cadeia_id</code>, <code>despesa_mensal</code>, <code>familias</code>, <code>consumo</code>, <code>despesa_anual</code>, <code>part_consumo</code>, <code>despesa_mensal_br</code>, <code>part_br</code>, <code>despesa_mensal_ne</code>, <code>part_ne</code>, <code>indice_br</code>, <code>indice_ne</code>, <code>ano</code></p></details></div><div class="dd-item"><div class="dd-top"><div><h3>Camada territorial dos municípios</h3><p>Semiárido, tipologia, acessibilidade, distância à metrópole, hierarquia urbana e segurança hídrica.</p></div>
+<a class="dd-btn" href="dados/camada_territorial.csv" download>CSV · 33 kB</a></div>
+<div class="dd-meta"><span><b>Recorte:</b> Município</span><span><b>Linhas:</b> 185</span><span><b>Fonte:</b> IBGE e ANA</span></div>
+<details><summary>Colunas (12)</summary><p class="dd-cols"><code>id_municipio</code>, <code>municipio</code>, <code>rd</code>, <code>semiarido</code>, <code>tipologia</code>, <code>acessibilidade</code>, <code>acessibilidade_classe</code>, <code>distancia_metropole</code>, <code>hierarquia</code>, <code>seguranca_hidrica</code>, <code>abastecimento</code>, <code>manancial</code></p></details></div><div class="dd-item"><div class="dd-top"><div><h3>Lacunas de dados detectadas</h3><p>Casos em que a cadeia existe mas os dados públicos não mostram um elo, um produto ou um município esperado.</p></div>
+<a class="dd-btn" href="dados/lacunas.csv" download>CSV · 38 kB</a></div>
+<div class="dd-meta"><span><b>Recorte:</b> Cadeia x município</span><span><b>Linhas:</b> 127</span><span><b>Fonte:</b> Elaboração Adepe</span></div>
+<details><summary>Colunas (7)</summary><p class="dd-cols"><code>tipo</code>, <code>cadeia_id</code>, <code>id_municipio</code>, <code>detalhe</code>, <code>falta</code>, <code>municipio</code>, <code>cadeia</code></p></details></div><div class="dd-item"><div class="dd-top"><div><h3>Malha municipal simplificada</h3><p>Contorno dos 184 municípios com a Região de Desenvolvimento de cada um, para mapas.</p></div>
+<a class="dd-btn" href="dados/malha_pe.geojson" download>GeoJSON · 454 kB</a></div>
+<div class="dd-meta"><span><b>Recorte:</b> Município</span><span><b>Linhas:</b> 184</span><span><b>Fonte:</b> IBGE (geobr)</span></div>
+<details><summary>Colunas (4)</summary><p class="dd-cols"><code>id_municipio</code>, <code>name_muni</code>, <code>rd</code>, <code>geometria</code></p></details></div>
+<h2 class="anchored" id="citar">Como citar</h2>
+<div class="dd-box">AGÊNCIA DE DESENVOLVIMENTO ECONÔMICO DE PERNAMBUCO (ADEPE). <i>Repositório Público da ADEPE: indicadores de cadeias produtivas de Pernambuco</i>. Recife: Adepe, 2026. Disponível em: https://repositorioadepe.github.io/cadeias-produtivas. Acesso em: (data).</div>
+<p>Os indicadores são derivados de bases públicas (RAIS, Novo CAGED, CNPJ, ComexStat, IBGE e INEP), que devem ser citadas também. Dúvidas, erros encontrados ou sugestões podem ser enviados pelas <a href="https://github.com/repositorioadepe/cadeias-produtivas/issues">issues do repositório no GitHub</a>.</p>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/repositorioadepe\.github\.io\/cadeias-produtivas");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Agência de Desenvolvimento Econômico de Pernambuco (Adepe) · Elaborado pela Diretoria Geral de Fomento, Inovação e Arranjos Produtivos</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Dados públicos: RAIS, CAGED, CNPJ, INEP, SICONFI, ComexStat, IBGE e Banco Central · via Base dos Dados, SIDRA e SGS</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

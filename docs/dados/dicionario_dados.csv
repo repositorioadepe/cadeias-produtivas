@@ -1,0 +1,198 @@
+﻿arquivo;coluna;descricao;tipo
+estoque_emprego_pe.csv;data;Mês de referência (AAAA-MM-01);str
+estoque_emprego_pe.csv;saldo;Admissões menos desligamentos;int64
+estoque_emprego_pe.csv;admissoes;Admissões;int64
+estoque_emprego_pe.csv;desligamentos;Desligamentos;int64
+estoque_emprego_pe.csv;estoque;Estoque estimado de empregos com carteira;int64
+estoque_emprego_pe.csv;saldo_12m;Saldo acumulado em 12 meses;float64
+estoque_emprego_pe.csv;var_12m;Variação do estoque em 12 meses (proporção);float64
+estoque_emprego_cadeia.csv;cadeia_id;Identificador da cadeia produtiva;str
+estoque_emprego_cadeia.csv;data;Mês de referência (AAAA-MM-01);str
+estoque_emprego_cadeia.csv;estoque_nucleo;Estoque estimado só do núcleo produtivo;int64
+estoque_emprego_cadeia.csv;estoque;Estoque estimado de empregos com carteira;int64
+estoque_emprego_cadeia.csv;saldo_nucleo;Saldo só do núcleo produtivo;int64
+estoque_emprego_cadeia.csv;saldo;Admissões menos desligamentos;int64
+estoque_emprego_cadeia.csv;var_12m;Variação do estoque em 12 meses (proporção);float64
+estoque_emprego_cadeia.csv;var_12m_nucleo;Variação do estoque do núcleo em 12 meses (proporção);float64
+caged_cadeia.csv;cadeia_id;Identificador da cadeia produtiva;str
+caged_cadeia.csv;data;Mês de referência (AAAA-MM-01);str
+caged_cadeia.csv;salario_admissao;Salário médio de admissão (R$);float64
+caged_cadeia.csv;saldo_nucleo;Saldo só do núcleo produtivo;int64
+caged_cadeia.csv;saldo;Admissões menos desligamentos;int64
+caged_cadeia.csv;admissoes;Admissões;int64
+caged_cadeia.csv;desligamentos;Desligamentos;int64
+caged_cadeia.csv;ano;Ano de referência;int64
+caged_cadeia.csv;mes;Mês (1 a 12);int64
+caged_cadeia.csv;saldo_12m;Saldo acumulado em 12 meses;float64
+caged_cadeia.csv;saldo_nucleo_12m;Saldo do núcleo acumulado em 12 meses;float64
+caged_elos_12_meses.csv;cadeia_id;Identificador da cadeia produtiva;str
+caged_elos_12_meses.csv;elo_ordem;Ordem do elo na cadeia;int64
+caged_elos_12_meses.csv;elo;Elo da cadeia;str
+caged_elos_12_meses.csv;nucleo;Elo faz parte do núcleo produtivo (sem comércio e distribuição);bool
+caged_elos_12_meses.csv;salario_admissao;Salário médio de admissão (R$);float64
+caged_elos_12_meses.csv;admissoes;Admissões;int64
+caged_elos_12_meses.csv;desligamentos;Desligamentos;int64
+caged_elos_12_meses.csv;saldo;Admissões menos desligamentos;int64
+caged_elos_12_meses.csv;desde;Início do período;str
+caged_elos_12_meses.csv;ate;Fim do período;str
+emprego_cadeia_municipio.csv;ano;Ano de referência;int64
+emprego_cadeia_municipio.csv;id_municipio;Código IBGE do município (7 dígitos);int64
+emprego_cadeia_municipio.csv;atividade;Atividade ou cadeia;str
+emprego_cadeia_municipio.csv;emprego;Vínculos formais ativos em 31/12;int64
+emprego_cadeia_municipio.csv;estabelecimentos;Estabelecimentos com vínculo;int64
+emprego_cadeia_municipio.csv;emprego_total;Emprego formal total do município;int64
+emprego_cadeia_municipio.csv;emprego_estado;Emprego formal total de PE;int64
+emprego_cadeia_municipio.csv;emprego_ativ_estado;Emprego da atividade em PE;int64
+emprego_cadeia_municipio.csv;pl;Participação da atividade no emprego do município;float64
+emprego_cadeia_municipio.csv;pr;Participação do município no emprego da atividade em PE;float64
+emprego_cadeia_municipio.csv;ql;"Quociente locacional (especialização; acima de 1 indica especialização)";float64
+emprego_cadeia_municipio.csv;ihhm;Índice Hirschman-Herfindahl modificado (Suzigan, 2006);float64
+emprego_cadeia_municipio.csv;municipio;Nome do município;str
+emprego_cadeia_municipio.csv;sigla_uf;Unidade da Federação;str
+emprego_elo_municipio.csv;ano;Ano de referência;int64
+emprego_elo_municipio.csv;id_municipio;Código IBGE do município (7 dígitos);int64
+emprego_elo_municipio.csv;cadeia_id;Identificador da cadeia produtiva;str
+emprego_elo_municipio.csv;elo;Elo da cadeia;str
+emprego_elo_municipio.csv;emprego;Vínculos formais ativos em 31/12;int64
+emprego_elo_municipio.csv;estabelecimentos;Estabelecimentos com vínculo;int64
+emprego_elo_municipio.csv;emprego_total;Emprego formal total do município;int64
+emprego_elo_municipio.csv;emprego_estado;Emprego formal total de PE;int64
+emprego_elo_municipio.csv;emprego_ativ_estado;Emprego da atividade em PE;int64
+emprego_elo_municipio.csv;pl;Participação da atividade no emprego do município;float64
+emprego_elo_municipio.csv;pr;Participação do município no emprego da atividade em PE;float64
+emprego_elo_municipio.csv;ql;"Quociente locacional (especialização; acima de 1 indica especialização)";float64
+emprego_elo_municipio.csv;ihhm;Índice Hirschman-Herfindahl modificado (Suzigan, 2006);float64
+emprego_elo_municipio.csv;municipio;Nome do município;str
+emprego_elo_municipio.csv;sigla_uf;Unidade da Federação;str
+arranjo_municipios.csv;cadeia_id;Identificador da cadeia produtiva;str
+arranjo_municipios.csv;cadeia;Nome da cadeia produtiva;str
+arranjo_municipios.csv;id_municipio;Código IBGE do município (7 dígitos);int64
+arranjo_municipios.csv;municipio;Nome do município;str
+arranjo_municipios.csv;rd;Região de Desenvolvimento de Pernambuco;str
+arranjo_municipios.csv;emprego;Vínculos formais ativos em 31/12;int64
+arranjo_municipios.csv;estabelecimentos;Estabelecimentos com vínculo;int64
+arranjo_municipios.csv;ql;"Quociente locacional (especialização; acima de 1 indica especialização)";float64
+arranjo_municipios.csv;pr;Participação do município no emprego da atividade em PE;float64
+arranjo_municipios.csv;ihhm;Índice Hirschman-Herfindahl modificado (Suzigan, 2006);float64
+arranjo_municipios.csv;icn;Índice de Concentração Normalizado (Crocco et al., 2006);float64
+arranjo_municipios.csv;lisa;Classe do Moran local do QL (Alto-Alto, Baixo-Baixo etc.);str
+arranjo_municipios.csv;lisa_p;p-valor do Moran local (999 permutações);float64
+arranjo_municipios.csv;elos_presentes;Elos com emprego formal;int64
+arranjo_municipios.csv;elos_nucleo;Elos do núcleo da cadeia;int64
+arranjo_municipios.csv;completude;Elos presentes sobre elos do núcleo;float64
+arranjo_municipios.csv;classe;Classe;str
+arranjo_municipios.csv;mancha;Identificador da mancha contígua;float64
+arranjo_municipios.csv;peso_ql;Peso do QL no ICN;float64
+arranjo_municipios.csv;peso_ihhm;Peso do IHHm no ICN;float64
+arranjo_municipios.csv;peso_pr;Peso da PR no ICN;float64
+arranjo_manchas.csv;cadeia_id;Identificador da cadeia produtiva;str
+arranjo_manchas.csv;mancha;Identificador da mancha contígua;int64
+arranjo_manchas.csv;n_municipios;Número de municípios na mancha;int64
+arranjo_manchas.csv;polos;Municípios polo;str
+arranjo_manchas.csv;municipios;Municípios;str
+arranjo_manchas.csv;rds;RDs abrangidas;str
+arranjo_manchas.csv;emprego;Vínculos formais ativos em 31/12;int64
+arranjo_manchas.csv;elos_nucleo;Elos do núcleo da cadeia;int64
+arranjo_manchas.csv;elos_presentes;Elos com emprego formal;int64
+arranjo_manchas.csv;completude;Elos presentes sobre elos do núcleo;float64
+arranjo_manchas.csv;cadeia;Nome da cadeia produtiva;str
+vocacoes_cadeias_rd.csv;rd;Região de Desenvolvimento de Pernambuco;str
+vocacoes_cadeias_rd.csv;cadeia_id;Identificador da cadeia produtiva;str
+vocacoes_cadeias_rd.csv;cadeia;Nome da cadeia produtiva;str
+vocacoes_cadeias_rd.csv;grupo;Grupo;str
+vocacoes_cadeias_rd.csv;setor;Macrossetor;str
+vocacoes_cadeias_rd.csv;estagio;Estágio de maturidade (Consolidada, Emergente, Potencial);str
+vocacoes_cadeias_rd.csv;tendencia;Tendência do emprego em 10 anos;str
+vocacoes_cadeias_rd.csv;indice;Índice de vocação (0 a 100);float64
+vocacoes_cadeias_rd.csv;emprego_nucleo;Emprego formal no núcleo produtivo;int64
+vocacoes_cadeias_rd.csv;variacao_10_anos;Variação do emprego em 10 anos (proporção);float64
+vocacoes_cadeias_rd.csv;empresas;Empresas ativas;int64
+vocacoes_cadeias_rd.csv;exportacoes_usd;Exportações (US$ FOB);int64
+vocacoes_cadeias_rd.csv;producao_mil_reais;Valor da produção (R$ mil);int64
+vocacoes_cadeias_rd.csv;rebanho_cabecas;Rebanho (cabeças);int64
+vocacoes_cadeias_rd.csv;ql_emprego;QL do emprego;float64
+vocacoes_cadeias_rd.csv;ql_empresas;QL das empresas;float64
+vocacoes_cadeias_rd.csv;ql_exportacoes;QL das exportações;float64
+vocacoes_cadeias_rd.csv;ql_producao;QL do valor da produção;float64
+vocacoes_cadeias_rd.csv;part_na_cadeia_pe;Participação da RD na cadeia em PE;float64
+vocacoes_cadeias_rd.csv;base_local;Vocação sustentada só por base local;bool
+vocacoes_cadeias_rd.csv;principais_municipios;Principais municípios;str
+comex_cadeia.csv;ano;Ano de referência;int64
+comex_cadeia.csv;id_municipio;Código IBGE do município (7 dígitos);int64
+comex_cadeia.csv;sh4;Posição do Sistema Harmonizado (4 dígitos);int64
+comex_cadeia.csv;id_pais;Código do país;int64
+comex_cadeia.csv;valor_fob;Valor FOB em US$;int64
+comex_cadeia.csv;kg;Peso líquido (kg);int64
+comex_cadeia.csv;fluxo;Exportação ou importação;str
+comex_cadeia.csv;cadeia_id;Identificador da cadeia produtiva;str
+comex_cadeia.csv;origem;Origem do registro;str
+comex_cadeia.csv;pais;País;str
+comex_cadeia.csv;sigla;Sigla do país;str
+producao_ibge_cadeia.csv;tabela;Tabela do SIDRA;int64
+producao_ibge_cadeia.csv;id_municipio;Código IBGE do município (7 dígitos);int64
+producao_ibge_cadeia.csv;ano;Ano de referência;int64
+producao_ibge_cadeia.csv;variavel;Variável do IBGE;str
+producao_ibge_cadeia.csv;unidade;Unidade de medida;str
+producao_ibge_cadeia.csv;produto;Produto;str
+producao_ibge_cadeia.csv;valor;Valor da variável;float64
+producao_ibge_cadeia.csv;cadeia_id;Identificador da cadeia produtiva;str
+cooperativas_associacoes.csv;id_municipio;Código IBGE do município (7 dígitos);int64
+cooperativas_associacoes.csv;municipio;Nome do município;str
+cooperativas_associacoes.csv;rd;Região de Desenvolvimento de Pernambuco;str
+cooperativas_associacoes.csv;nome;Nome fantasia;str
+cooperativas_associacoes.csv;razao_social;Razão social;str
+cooperativas_associacoes.csv;tipo;Tipo;str
+cooperativas_associacoes.csv;grupo;Grupo;str
+cooperativas_associacoes.csv;atividade;Atividade ou cadeia;str
+cooperativas_associacoes.csv;cadeias;Cadeias relacionadas;str
+cooperativas_associacoes.csv;via;Como a ligação com a cadeia foi identificada;str
+cooperativas_associacoes.csv;abertura;Data de abertura;int64
+formacao_cursos.csv;ano;Ano de referência;int64
+formacao_cursos.csv;id_municipio;Código IBGE do município (7 dígitos);int64
+formacao_cursos.csv;tipo;Tipo;str
+formacao_cursos.csv;curso;Curso;str
+formacao_cursos.csv;detalhe;Detalhe;str
+formacao_cursos.csv;rede;Rede de ensino;str
+formacao_cursos.csv;oferta;Forma de oferta;int64
+formacao_cursos.csv;matriculas;Matrículas;float64
+formacao_cursos.csv;concluintes;Concluintes;float64
+formacao_cursos.csv;fonte;Fonte;str
+formacao_cursos.csv;cadeias;Cadeias relacionadas;str
+formacao_cursos.csv;municipio;Nome do município;str
+formacao_cursos.csv;rd;Região de Desenvolvimento de Pernambuco;str
+demanda_familias_pof.csv;local_id;Código do recorte;int64
+demanda_familias_pof.csv;local;Recorte (PE, Nordeste, Brasil);str
+demanda_familias_pof.csv;classe_id;Código da classe de renda;int64
+demanda_familias_pof.csv;classe;Classe;str
+demanda_familias_pof.csv;cadeia_id;Identificador da cadeia produtiva;str
+demanda_familias_pof.csv;despesa_mensal;Despesa mensal média por família (R$);float64
+demanda_familias_pof.csv;familias;Número de famílias;int64
+demanda_familias_pof.csv;consumo;Consumo;float64
+demanda_familias_pof.csv;despesa_anual;Despesa anual total (R$);float64
+demanda_familias_pof.csv;part_consumo;Participação no consumo;float64
+demanda_familias_pof.csv;despesa_mensal_br;Despesa mensal no Brasil;float64
+demanda_familias_pof.csv;part_br;Participação no Brasil;float64
+demanda_familias_pof.csv;despesa_mensal_ne;Despesa mensal no Nordeste;float64
+demanda_familias_pof.csv;part_ne;Participação no Nordeste;float64
+demanda_familias_pof.csv;indice_br;Índice PE/Brasil;float64
+demanda_familias_pof.csv;indice_ne;Índice PE/Nordeste;float64
+demanda_familias_pof.csv;ano;Ano de referência;int64
+camada_territorial.csv;id_municipio;Código IBGE do município (7 dígitos);int64
+camada_territorial.csv;municipio;Nome do município;str
+camada_territorial.csv;rd;Região de Desenvolvimento de Pernambuco;str
+camada_territorial.csv;semiarido;Município do semiárido;bool
+camada_territorial.csv;tipologia;Tipologia rural-urbana (IBGE);str
+camada_territorial.csv;acessibilidade;Índice de acessibilidade;float64
+camada_territorial.csv;acessibilidade_classe;Classe de acessibilidade;str
+camada_territorial.csv;distancia_metropole;Distância ao Recife (km);int64
+camada_territorial.csv;hierarquia;Hierarquia urbana (REGIC);str
+camada_territorial.csv;seguranca_hidrica;Índice de segurança hídrica;str
+camada_territorial.csv;abastecimento;Situação do abastecimento;str
+camada_territorial.csv;manancial;Manancial;str
+lacunas.csv;tipo;Tipo;str
+lacunas.csv;cadeia_id;Identificador da cadeia produtiva;str
+lacunas.csv;id_municipio;Código IBGE do município (7 dígitos);float64
+lacunas.csv;detalhe;Detalhe;str
+lacunas.csv;falta;O que falta nos dados;str
+lacunas.csv;municipio;Nome do município;str
+lacunas.csv;cadeia;Nome da cadeia produtiva;str

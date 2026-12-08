@@ -1,0 +1,53 @@
+---
+title: "Baixar dados"
+description: "Indicadores abertos para pesquisa: arquivos, dicionário e como citar."
+toc: false
+---
+
+```{=html}
+<style>
+.dd-zip{background:#023473;color:#fff;border-radius:10px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin:8px 0 26px}
+.dd-zip h3{color:#fff;margin:0 0 4px;font-size:20px} .dd-zip p{margin:0;color:#dce6f2;font-size:15px}
+.dd-zip a{background:#ECB105;color:#1b1b1b!important;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:6px;white-space:nowrap}
+.dd-item{border:1px solid #e3e6ea;border-radius:10px;padding:16px 18px;margin-bottom:14px;background:#fff}
+.dd-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.dd-item h3{font-size:17px;margin:0 0 4px;color:#023473} .dd-item p{margin:0;font-size:15px;color:#444}
+.dd-btn{border:1px solid #023473;color:#023473!important;text-decoration:none;font-weight:600;font-size:14px;padding:7px 14px;border-radius:6px;white-space:nowrap}
+.dd-btn:hover{background:#023473;color:#fff!important}
+.dd-meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:#666;margin-top:10px}
+.dd-item details{margin-top:8px;font-size:13px} .dd-item summary{cursor:pointer;color:#004398}
+.dd-cols code{font-size:12px}
+.dd-box{background:#F7F9FA;border-radius:8px;padding:14px 18px;margin:18px 0;font-size:15px}
+@media(max-width:640px){.dd-top{flex-direction:column}}
+</style>
+```
+
+Todos os indicadores usados neste site estão abertos para download, para pesquisadores, gestores e quem mais quiser usar. Os arquivos são atualizados todo mês junto com o site, a partir de bases públicas.
+
+```{r}
+#| results: asis
+pasta <- "dados"
+cat_ <- readr::read_csv2("../config/catalogo_dados.csv", show_col_types = FALSE)
+cat_ <- cat_[file.exists(file.path(pasta, cat_$arquivo)), ]
+tam <- function(b) if (b >= 1e6) paste0(format(round(b / 1e6, 1), decimal.mark = ","), " MB") else paste0(round(b / 1e3), " kB")
+br <- function(n) format(n, big.mark = ".", decimal.mark = ",")
+zipb <- file.size(file.path(pasta, "indicadores_adepe.zip"))
+cat(sprintf('<div class="dd-zip"><div><h3>Baixar tudo</h3><p>%d arquivos, dicionário de dados e LEIA-ME num único pacote.</p></div><a href="dados/indicadores_adepe.zip" download>indicadores_adepe.zip · %s</a></div>\n', nrow(cat_), tam(zipb)))
+cat('<div class="dd-box"><b>Formato.</b> CSV em UTF-8, separador ponto e vírgula e decimal com vírgula, que abre direto no Excel em português. No R: <code>readr::read_csv2()</code>. No Python: <code>pandas.read_csv(arquivo, sep=";", decimal=",")</code>. O <a href="dados/dicionario_dados.csv" download>dicionário de dados</a> descreve cada coluna, e a <a href="metodologia.html">metodologia</a> explica como cada indicador é calculado.</div>\n')
+cat('<h2 class="anchored" id="arquivos">Arquivos</h2>\n')
+for (i in seq_len(nrow(cat_))) {
+  a <- cat_$arquivo[i]; p <- file.path(pasta, a); geo <- grepl("geojson$", a)
+  if (!geo) {
+    d <- readr::read_csv2(p, show_col_types = FALSE, progress = FALSE); n <- nrow(d); cols <- names(d)
+    col_per <- intersect(c("ano", "data"), cols)[1]
+    per <- if (is.na(col_per)) "" else { r <- substr(as.character(range(d[[col_per]], na.rm = TRUE)), 1, 7); if (r[1] == r[2]) r[1] else paste(r, collapse = " a ") }
+  } else { n <- 184; cols <- c("id_municipio", "name_muni", "rd", "geometria"); per <- "" }
+  cat(sprintf('<div class="dd-item"><div class="dd-top"><div><h3>%s</h3><p>%s</p></div><a class="dd-btn" href="dados/%s" download>%s · %s</a></div><div class="dd-meta"><span><b>Recorte:</b> %s</span>%s<span><b>Linhas:</b> %s</span><span><b>Fonte:</b> %s</span></div><details><summary>Colunas (%d)</summary><p class="dd-cols">%s</p></details></div>\n',
+    cat_$titulo[i], cat_$descricao[i], a, if (geo) "GeoJSON" else "CSV", tam(file.size(p)), cat_$recorte[i],
+    if (nzchar(per)) sprintf('<span><b>Período:</b> %s</span>', per) else "", br(n), cat_$fonte[i], length(cols),
+    paste0("<code>", cols, "</code>", collapse = ", ")))
+}
+cat(sprintf('<h2 class="anchored" id="citar">Como citar</h2>\n<div class="dd-box">AGÊNCIA DE DESENVOLVIMENTO ECONÔMICO DE PERNAMBUCO (ADEPE). <i>Repositório Público da ADEPE: indicadores de cadeias produtivas de Pernambuco</i>. Recife: Adepe, %s. Disponível em: https://repositorioadepe.github.io/cadeias-produtivas. Acesso em: (data).</div>\n', format(Sys.Date(), "%Y")))
+```
+
+Os indicadores são derivados de bases públicas (RAIS, Novo CAGED, CNPJ, ComexStat, IBGE e INEP), que devem ser citadas também. Dúvidas, erros encontrados ou sugestões podem ser enviados pelas [issues do repositório no GitHub](https://github.com/repositorioadepe/cadeias-produtivas/issues).

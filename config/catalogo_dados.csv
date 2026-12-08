@@ -1,0 +1,18 @@
+arquivo;titulo;descricao;recorte;fonte
+estoque_emprego_pe.csv;Emprego formal em Pernambuco (mensal);Admissões, desligamentos, saldo e estoque estimado de empregos com carteira no estado, com saldo e variação acumulados em 12 meses.;Estado x mês;Novo CAGED (MTE)
+estoque_emprego_cadeia.csv;Estoque de emprego por cadeia (mensal);Estoque estimado de empregos de cada cadeia produtiva, total e só do núcleo produtivo, com variação em 12 meses.;Cadeia x mês;RAIS e Novo CAGED (MTE)
+caged_cadeia.csv;Saldo do Novo CAGED por cadeia;Admissões, desligamentos, saldo, salário médio de admissão e saldo acumulado em 12 meses de cada cadeia.;Cadeia x mês;Novo CAGED (MTE)
+caged_elos_12_meses.csv;Saldo dos últimos 12 meses por elo;Movimentação de emprego dos últimos 12 meses em cada elo das cadeias (insumos, produção, beneficiamento, comércio).;Cadeia x elo;Novo CAGED (MTE)
+emprego_cadeia_municipio.csv;Emprego formal por cadeia e município;Emprego e estabelecimentos de cada cadeia em cada município, com QL, PR, PL e IHH modificado.;Município x cadeia x ano;RAIS (MTE)
+emprego_elo_municipio.csv;Emprego formal por elo e município;O mesmo da base anterior, aberto por elo de cada cadeia.;Município x cadeia x elo x ano;RAIS (MTE)
+arranjo_municipios.csv;Arranjos produtivos: indicadores por município;Classificação de cada município em cada cadeia (polo, parte de mancha etc.) com ICN, LISA, completude dos elos e pesos do índice.;Município x cadeia;RAIS (MTE), elaboração Adepe
+arranjo_manchas.csv;Arranjos produtivos: manchas;Grupos contíguos de municípios especializados na mesma cadeia, com polos, emprego e completude.;Mancha x cadeia;RAIS (MTE), elaboração Adepe
+vocacoes_cadeias_rd.csv;Vocações e maturidade das cadeias por RD;Estágio (consolidada, emergente, potencial), tendência e índice de vocação de cada cadeia em cada Região de Desenvolvimento.;RD x cadeia;RAIS, CNPJ, ComexStat e IBGE, elaboração Adepe
+comex_cadeia.csv;Comércio exterior por cadeia;Exportações e importações em US$ FOB e kg, por município, produto (SH4) e país.;Município x SH4 x país x ano;ComexStat (MDIC)
+producao_ibge_cadeia.csv;Produção agropecuária por cadeia;Área, rebanho, quantidade e valor da produção dos produtos ligados a cada cadeia.;Município x produto x ano;PAM, PPM e PEVS (IBGE)
+cooperativas_associacoes.csv;Cooperativas e associações;Cooperativas e associações ativas, com tipo, atividade e cadeias relacionadas.;Estabelecimento;CNPJ (Receita Federal)
+formacao_cursos.csv;Oferta de formação ligada às cadeias;Cursos técnicos e superiores, matrículas e concluintes por município, ligados às cadeias.;Município x curso x ano;Censo Escolar e Censo da Educação Superior (INEP)
+demanda_familias_pof.csv;Demanda das famílias por cadeia;Despesa das famílias com produtos de cada cadeia em PE, comparada a Brasil e Nordeste.;Classe de renda x cadeia;POF 2017-2018 (IBGE)
+camada_territorial.csv;Camada territorial dos municípios;Semiárido, tipologia, acessibilidade, distância à metrópole, hierarquia urbana e segurança hídrica.;Município;IBGE e ANA
+lacunas.csv;Lacunas de dados detectadas;Casos em que a cadeia existe mas os dados públicos não mostram um elo, um produto ou um município esperado.;Cadeia x município;Elaboração Adepe
+malha_pe.geojson;Malha municipal simplificada;Contorno dos 184 municípios com a Região de Desenvolvimento de cada um, para mapas.;Município;IBGE (geobr)

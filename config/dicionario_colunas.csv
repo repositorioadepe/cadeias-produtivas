@@ -1,0 +1,119 @@
+coluna;descricao
+ano;Ano de referência
+data;Mês de referência (AAAA-MM-01)
+mes;Mês (1 a 12)
+id_municipio;Código IBGE do município (7 dígitos)
+municipio;Nome do município
+sigla_uf;Unidade da Federação
+rd;Região de Desenvolvimento de Pernambuco
+cadeia_id;Identificador da cadeia produtiva
+cadeia;Nome da cadeia produtiva
+cadeias;Cadeias relacionadas
+atividade;Atividade ou cadeia
+elo;Elo da cadeia
+elo_ordem;Ordem do elo na cadeia
+nucleo;Elo faz parte do núcleo produtivo (sem comércio e distribuição)
+emprego;Vínculos formais ativos em 31/12
+estabelecimentos;Estabelecimentos com vínculo
+emprego_total;Emprego formal total do município
+emprego_estado;Emprego formal total de PE
+emprego_ativ_estado;Emprego da atividade em PE
+pl;Participação da atividade no emprego do município
+pr;Participação do município no emprego da atividade em PE
+ql;"Quociente locacional (especialização; acima de 1 indica especialização)"
+ihhm;Índice Hirschman-Herfindahl modificado (Suzigan, 2006)
+icn;Índice de Concentração Normalizado (Crocco et al., 2006)
+lisa;Classe do Moran local do QL (Alto-Alto, Baixo-Baixo etc.)
+lisa_p;p-valor do Moran local (999 permutações)
+elos_presentes;Elos com emprego formal
+elos_nucleo;Elos do núcleo da cadeia
+completude;Elos presentes sobre elos do núcleo
+classe;Classe
+mancha;Identificador da mancha contígua
+peso_ql;Peso do QL no ICN
+peso_ihhm;Peso do IHHm no ICN
+peso_pr;Peso da PR no ICN
+n_municipios;Número de municípios na mancha
+polos;Municípios polo
+municipios;Municípios
+rds;RDs abrangidas
+saldo;Admissões menos desligamentos
+admissoes;Admissões
+desligamentos;Desligamentos
+saldo_nucleo;Saldo só do núcleo produtivo
+saldo_12m;Saldo acumulado em 12 meses
+saldo_nucleo_12m;Saldo do núcleo acumulado em 12 meses
+salario_admissao;Salário médio de admissão (R$)
+estoque;Estoque estimado de empregos com carteira
+estoque_nucleo;Estoque estimado só do núcleo produtivo
+var_12m;Variação do estoque em 12 meses (proporção)
+var_12m_nucleo;Variação do estoque do núcleo em 12 meses (proporção)
+desde;Início do período
+ate;Fim do período
+sh4;Posição do Sistema Harmonizado (4 dígitos)
+id_pais;Código do país
+pais;País
+sigla;Sigla do país
+valor_fob;Valor FOB em US$
+kg;Peso líquido (kg)
+fluxo;Exportação ou importação
+origem;Origem do registro
+tabela;Tabela do SIDRA
+variavel;Variável do IBGE
+unidade;Unidade de medida
+produto;Produto
+valor;Valor da variável
+grupo;Grupo
+setor;Macrossetor
+estagio;Estágio de maturidade (Consolidada, Emergente, Potencial)
+tendencia;Tendência do emprego em 10 anos
+indice;Índice de vocação (0 a 100)
+emprego_nucleo;Emprego formal no núcleo produtivo
+variacao_10_anos;Variação do emprego em 10 anos (proporção)
+empresas;Empresas ativas
+exportacoes_usd;Exportações (US$ FOB)
+producao_mil_reais;Valor da produção (R$ mil)
+rebanho_cabecas;Rebanho (cabeças)
+ql_emprego;QL do emprego
+ql_empresas;QL das empresas
+ql_exportacoes;QL das exportações
+ql_producao;QL do valor da produção
+part_na_cadeia_pe;Participação da RD na cadeia em PE
+base_local;Vocação sustentada só por base local
+principais_municipios;Principais municípios
+nome;Nome fantasia
+razao_social;Razão social
+tipo;Tipo
+via;Como a ligação com a cadeia foi identificada
+abertura;Data de abertura
+curso;Curso
+detalhe;Detalhe
+rede;Rede de ensino
+oferta;Forma de oferta
+matriculas;Matrículas
+concluintes;Concluintes
+fonte;Fonte
+local_id;Código do recorte
+local;Recorte (PE, Nordeste, Brasil)
+classe_id;Código da classe de renda
+despesa_mensal;Despesa mensal média por família (R$)
+familias;Número de famílias
+consumo;Consumo
+despesa_anual;Despesa anual total (R$)
+part_consumo;Participação no consumo
+despesa_mensal_br;Despesa mensal no Brasil
+part_br;Participação no Brasil
+despesa_mensal_ne;Despesa mensal no Nordeste
+part_ne;Participação no Nordeste
+indice_br;Índice PE/Brasil
+indice_ne;Índice PE/Nordeste
+semiarido;Município do semiárido
+tipologia;Tipologia rural-urbana (IBGE)
+acessibilidade;Índice de acessibilidade
+acessibilidade_classe;Classe de acessibilidade
+distancia_metropole;Distância ao Recife (km)
+hierarquia;Hierarquia urbana (REGIC)
+seguranca_hidrica;Índice de segurança hídrica
+abastecimento;Situação do abastecimento
+manancial;Manancial
+falta;O que falta nos dados

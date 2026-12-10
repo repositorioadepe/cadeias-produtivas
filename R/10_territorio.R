@@ -137,6 +137,14 @@ montar_empresas <- function(fluxos, dic, dir_cnae) {
        secoes = secoes %>% distinct(secao, descricao_secao))
 }
 
+# Grande setor da atividade pela divisão CNAE (2 primeiros dígitos), como no IBGE:
+# indústria inclui extrativa, transformação e eletricidade, gás, água e resíduos.
+setor_cnae <- function(cnae) {
+  d <- suppressWarnings(as.integer(substr(gsub("\\D", "", cnae), 1, 2)))
+  dplyr::case_when(is.na(d) ~ NA_character_, d <= 3 ~ "Agropecuária", d <= 39 ~ "Indústria",
+                   d <= 43 ~ "Construção", d <= 47 ~ "Comércio", TRUE ~ "Serviços")
+}
+
 montar_maiores <- function(maiores, dic, dir_cnae) {
   if (!NROW(maiores)) return(tibble())
   porte_txt <- function(x) {
@@ -148,11 +156,12 @@ montar_maiores <- function(maiores, dic, dir_cnae) {
     uma_por_empresa() %>%
     mutate(atividade = dir_cnae$descricao_subclasse[match(cnae, dir_cnae$subclasse)],
            porte = porte_txt(porte),
+           setor = setor_cnae(cnae),
            matriz_filial = ifelse(matriz_filial %in% c("1", "01"), "Matriz", "Filial"),
            abertura = as.numeric(format(as.Date(data_inicio_atividade), "%Y")),
            razao_social = stringr::str_squish(razao_social),
            nome_fantasia = na_if(stringr::str_squish(nome_fantasia), "")) %>%
-    select(cadeia_id, id_municipio, cnpj, razao_social, nome_fantasia, cnae, atividade, porte, matriz_filial,
+    select(cadeia_id, id_municipio, cnpj, razao_social, nome_fantasia, cnae, atividade, setor, porte, matriz_filial,
            abertura, capital_social, n_unidades, n_unidades_uf, rk_mun, rk_uf)
 }
 

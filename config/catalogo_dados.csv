@@ -14,5 +14,4 @@ cooperativas_associacoes.csv;Cooperativas e associações;Cooperativas e associa
 formacao_cursos.csv;Oferta de formação ligada às cadeias;Cursos técnicos e superiores, matrículas e concluintes por município, ligados às cadeias.;Município x curso x ano;Censo Escolar e Censo da Educação Superior (INEP)
 demanda_familias_pof.csv;Demanda das famílias por cadeia;Despesa das famílias com produtos de cada cadeia em PE, comparada a Brasil e Nordeste.;Classe de renda x cadeia;POF 2017-2018 (IBGE)
 camada_territorial.csv;Camada territorial dos municípios;Semiárido, tipologia, acessibilidade, distância à metrópole, hierarquia urbana e segurança hídrica.;Município;IBGE e ANA
-lacunas.csv;Lacunas de dados detectadas;Casos em que a cadeia existe mas os dados públicos não mostram um elo, um produto ou um município esperado.;Cadeia x município;Elaboração Adepe
 malha_pe.geojson;Malha municipal simplificada;Contorno dos 184 municípios com a Região de Desenvolvimento de cada um, para mapas.;Município;IBGE (geobr)

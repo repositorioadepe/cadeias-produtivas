@@ -361,7 +361,7 @@ cap("territorio", "5", "Território",
       <li><b>Indicadores.</b> Quociente locacional, participação, concentração (IHH), índice de Krugman, shift-share e encadeamentos de Rasmussen-Hirschman, em janelas de 10, 5 e 2 anos.</li>
       <li><b>Reprodutibilidade.</b> Um pipeline em R (targets e Quarto) refaz tudo a partir das fontes. O código é aberto.</li>
     </ol>
-    <a class="bol-link" href="metodologia.html">Ler a metodologia →</a><a class="bol-link" href="lacunas.html">O que os dados não mostram →</a>
+    <a class="bol-link" href="metodologia.html">Ler a metodologia →</a>
   </div>
 </section>
 

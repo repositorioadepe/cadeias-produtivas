@@ -64,8 +64,6 @@ website:
         menu:
           - text: "Metodologia"
             href: metodologia.qmd
-          - text: "Lacunas"
-            href: lacunas.qmd
           - text: "O que mudou"
             href: mudancas.qmd
       - text: "Dados"

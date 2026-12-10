@@ -670,49 +670,10 @@ if (!nrow(refs)) {
 }
 ```
 
-## O que os dados públicos não mostram
-
-```{r}
-lc_cad <- lacunas %>% filter(cadeia_id == CADEIA)
-if (nrow(lc_cad) > 0) {
-  # uma linha por tipo de lacuna; municípios listados juntos
-  itens <- lapply(split(lc_cad, lc_cad$tipo), function(x) {
-    corpo <- if (all(is.na(x$municipio))) {
-      paste(unique(x$detalhe), collapse = " ")
-    } else {
-      muns <- x$municipio[!is.na(x$municipio)]
-      paste0(length(muns), " município(s): ", paste(head(muns, 12), collapse = ", "),
-             if (length(muns) > 12) paste0(" e mais ", length(muns) - 12) else "",
-             ". Exemplo: ", x$detalhe[1])
-    }
-    htmltools::tags$li(htmltools::strong(x$tipo[1]), ": ", corpo, htmltools::tags$br(),
-                       htmltools::em("O que faltaria: ", x$falta[1]))
-  })
-  htmltools::tags$ul(class = "lacunas", itens)
-} else htmltools::p("Nenhuma lacuna específica detectada automaticamente. Veja as lacunas gerais.")
-```
-
-## O que falta para um diagnóstico setorial
-
-```{r}
-arq_dg <- file.path(Sys.getenv("PASTA_PROJETO"), "config", "diagnostico_cadeias.csv")
-dgc <- if (file.exists(arq_dg)) readr::read_csv(arq_dg, col_types = readr::cols(.default = "c"), show_col_types = FALSE) %>% filter(cadeia_id == CADEIA) else tibble()
-if (nrow(dgc) == 1) {
-  htmltools::tagList(
-    cartoes(list(list(rotulo = "Prioridade para completar o diagnóstico", valor = dgc$prioridade),
-                 list(rotulo = "Custo para resolver", valor = dgc$custo))),
-    htmltools::tags$ul(class = "lacunas",
-      htmltools::tags$li(htmltools::strong("O que falta: "), dgc$falta),
-      htmltools::tags$li(htmltools::strong("Fonte que resolveria: "), dgc$fonte),
-      htmltools::tags$li(htmltools::strong("O que muda na leitura: "), dgc$efeito)),
-    htmltools::p(htmltools::HTML('A lista priorizada de todas as cadeias e as lacunas que valem para todas estão em <a href="../lacunas.html#o-que-falta-para-um-diagnóstico-setorial">Lacunas de dados</a>.')))
-} else htmltools::p(htmltools::HTML('Veja <a href="../lacunas.html">Lacunas de dados</a>.'))
-```
-
 ## Dados usados nesta página
 
 ```{r}
 tabela_fontes(fontes_datas)
 ```
 
-<p class="fonte">Consultado em `r fontes_datas$consultado_em[1]`. Dados para download na página [Lacunas de dados](../lacunas.qmd#dados-abertos).</p>
+<p class="fonte">Consultado em `r fontes_datas$consultado_em[1]`. Dados para download na página [Dados](../dados.qmd).</p>

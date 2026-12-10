@@ -35,7 +35,7 @@ knitr::kable(fontes_datas %>% transmute(Fonte = fonte, `Órgão` = orgao, `Perí
 
 ## Cadeias e elos
 
-Cada cadeia é definida por **classes ou subclasses da CNAE 2.0** agrupadas em **elos**, por **posições SH4** do comércio exterior e por **produtos** do IBGE. A subclasse é usada quando a classe mistura cadeias diferentes (por exemplo, a classe 1012-1 junta abate de aves e de suínos). As posições SH4 vêm da lista da cadeia e da correspondência oficial NCM x CNAE do IBGE. Todos os códigos são conferidos contra o diretório CNAE a cada atualização. A configuração completa e aberta está em `config/cadeias.yml`. Quando uma classe CNAE é mais ampla que a cadeia (por exemplo, a apicultura está dentro de "criação de outros animais"), isso é sinalizado na página da cadeia e na página de lacunas.
+Cada cadeia é definida por **classes ou subclasses da CNAE 2.0** agrupadas em **elos**, por **posições SH4** do comércio exterior e por **produtos** do IBGE. A subclasse é usada quando a classe mistura cadeias diferentes (por exemplo, a classe 1012-1 junta abate de aves e de suínos). As posições SH4 vêm da lista da cadeia e da correspondência oficial NCM x CNAE do IBGE. Todos os códigos são conferidos contra o diretório CNAE a cada atualização. A configuração completa e aberta está em `config/cadeias.yml`. Quando uma classe CNAE é mais ampla que a cadeia (por exemplo, a apicultura está dentro de "criação de outros animais"), isso é sinalizado na página da cadeia.
 
 ### Cadeias, nichos e núcleo produtivo
 
@@ -141,17 +141,6 @@ A segunda estimativa é a **Matriz Interestadual de Insumo-Produto para o Brasil
 - **QL da produção, do valor adicionado e das ocupações** de PE contra o Brasil.
 
 As contas de energia, água e emissões da matriz são estimadas com coeficientes nacionais por setor: servem para comparar o tamanho dos setores, não a eficiência de PE.
-
-## Detecção de lacunas
-
-As regras são simples e públicas (`R/05_lacunas_destaques.R`):
-
-1. **Produção sem emprego formal:** município com ao menos 1% do valor da produção estadual do produto e menos de 5 vínculos no elo primário.
-2. **Exportação sem base produtiva formal:** município com mais de US$ 100 mil exportados nas posições da cadeia e nenhum vínculo nos elos.
-3. **Elo ausente ou invisível:** elo com menos de 50 vínculos no estado.
-4. **Valores omitidos:** células do IBGE marcadas como sigilosas (X) ou não disponíveis (...).
-5. **Classificação ampla:** ressalvas declaradas na configuração da cadeia.
-6. **Defasagem:** diferença entre o ano corrente e o último ano publicado de cada fonte.
 
 ## Reprodutibilidade
 

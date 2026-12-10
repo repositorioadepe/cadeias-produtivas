@@ -178,6 +178,9 @@ ul.rx-emp { list-style: none; padding: 0; margin: 0; font-size: .84rem; }
 ul.rx-emp li { padding: 5px 0; border-bottom: 1px solid #E5EAF0; line-height: 1.25; }
 ul.rx-emp li b { font-weight: 600; color: #1E2B38; }
 ul.rx-emp li span { display: block; font-size: .72rem; color: #7F8C8D; margin-top: 2px; }
+ul.rx-emp li span.rx-setor { display: inline-block; font-size: .66rem; font-weight: 700; color: #fff; border-radius: 9px; padding: 1px 8px; margin: 0 0 0 6px; vertical-align: 1px; }
+.rx-setor-ind { background: #023473; } .rx-setor-com { background: #B85C00; } .rx-setor-ser { background: #4A7FC1; }
+.rx-setor-agr { background: #2E7D32; } .rx-setor-con { background: #6D4C41; } .rx-setor-out { background: #7F8C8D; }
 .rx-chips { display: flex; flex-wrap: wrap; gap: 6px; max-width: 520px; margin-top: .6rem; }
 .rx-chips a { font-size: .78rem; background: #EEF2F6; border-radius: 10px; padding: 2px 9px; text-decoration: none; color: #023473; }
 .rx-chips a:hover { background: #023473; color: #fff; }

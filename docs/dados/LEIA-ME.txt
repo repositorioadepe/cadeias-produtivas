@@ -1,7 +1,7 @@
 Repositório Público da ADEPE - Indicadores de cadeias produtivas de Pernambuco
 Agência de Desenvolvimento Econômico de Pernambuco (Adepe)
 Elaborado pela Diretoria Geral de Fomento, Inovação e Arranjos Produtivos
-Pacote gerado em 10/12/2026. Site: https://repositorioadepe.github.io/cadeias-produtivas/dados.html
+Pacote gerado em 11/12/2026. Site: https://repositorioadepe.github.io/cadeias-produtivas/dados.html
 
 Formato: CSV em UTF-8, separador ponto e vírgula (;) e decimal vírgula (,).
 Abre direto no Excel em português. No R: readr::read_csv2(). No Python: pandas.read_csv(sep=";", decimal=",").

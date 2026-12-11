@@ -36,7 +36,12 @@ montar_pacote_dados <- function(dependencias = NULL, pasta = caminho("site", "da
            "indicadores de cadeias produtivas de Pernambuco. Recife: Adepe, ", ano,
            ". Disponível em: https://repositorioadepe.github.io/cadeias-produtivas. Acesso em: (data)."),
     "",
-    "Os indicadores são derivados de bases públicas (RAIS, Novo CAGED, CNPJ, ComexStat, IBGE, INEP). Cite também a fonte original."
+    "Os indicadores são derivados de bases públicas (RAIS, Novo CAGED, CNPJ, ComexStat, IBGE, INEP). Cite também a fonte original.",
+    "",
+    "Licença: os dados deste pacote estão sob a licença Creative Commons Atribuição 4.0 Internacional (CC BY 4.0).",
+    "Podem ser copiados, adaptados e usados para qualquer fim, inclusive comercial, desde que a ADEPE seja citada como fonte.",
+    "Texto da licença: https://creativecommons.org/licenses/by/4.0/legalcode.pt",
+    "O código que gera os dados está sob a Licença MIT: https://github.com/repositorioadepe/cadeias-produtivas"
   )
   arq_leia <- file.path(pasta, "LEIA-ME.txt")
   writeLines(enc2utf8(leia), arq_leia, useBytes = TRUE)

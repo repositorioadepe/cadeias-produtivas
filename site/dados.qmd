@@ -47,6 +47,7 @@ for (i in seq_len(nrow(cat_))) {
     if (nzchar(per)) sprintf('<span><b>Período:</b> %s</span>', per) else "", br(n), cat_$fonte[i], length(cols),
     paste0("<code>", cols, "</code>", collapse = ", ")))
 }
+cat('<h2 class="anchored" id="licenca">Licença</h2>\n<div class="dd-box">Os dados, textos e gráficos do Repositório estão sob a licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)</a>: podem ser copiados, adaptados e usados para qualquer fim, inclusive comercial, desde que a ADEPE seja citada como fonte. O código-fonte está sob a <a href="https://github.com/repositorioadepe/cadeias-produtivas/blob/main/LICENSE">Licença MIT</a>. Detalhes em <a href="https://github.com/repositorioadepe/cadeias-produtivas/blob/main/LICENCA.md">LICENCA.md</a>.</div>\n')
 cat(sprintf('<h2 class="anchored" id="citar">Como citar</h2>\n<div class="dd-box">AGÊNCIA DE DESENVOLVIMENTO ECONÔMICO DE PERNAMBUCO (ADEPE). <i>Repositório Público da ADEPE: indicadores de cadeias produtivas de Pernambuco</i>. Recife: Adepe, %s. Disponível em: https://repositorioadepe.github.io/cadeias-produtivas. Acesso em: (data).</div>\n', format(Sys.Date(), "%Y")))
 ```
 

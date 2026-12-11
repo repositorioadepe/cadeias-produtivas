@@ -4,10 +4,12 @@
 P <- "C:/Users/jose.vercosa/OneDrive - adepe.pe.gov.br/\u00c1rea de Trabalho/01_Programas ADEPE/Resposit\u00f3rio ADEPE/cadeias-produtivas/cadeias-produtivas"
 if (!file.exists(file.path(P, "_targets.R"))) P <- tryCatch(dirname(rstudioapi::getSourceEditorContext()$path), error = function(e) "")
 setwd(P)
+# conta Google dona do projeto analisesadepe no BigQuery (na 1a vez abre o navegador para autorizar)
+if (!nzchar(Sys.getenv("GARGLE_EMAIL"))) Sys.setenv(GARGLE_EMAIL = "dgfiap@adepe.pe.gov.br")
 # páginas e arquivos que saíram do site
 unlink(file.path(P, c("site/lacunas.qmd", "docs/lacunas.html", "site/_site/lacunas.html", "site/dados/lacunas.csv", "docs/dados/lacunas.csv")))
 # mensagem do commit no GitHub: troque a cada atualização
-MENSAGEM <- "Setor das empresas, retirada das lacunas e resumo para o site da Adepe"   # sem acentos (vai pela linha de comando)
+MENSAGEM <- "Pipeline no projeto analisesadepe do BigQuery"   # sem acentos (vai pela linha de comando)
 if (!nzchar(Sys.getenv("GITHUB_PAT"))) Sys.setenv(GITHUB_PAT = rstudioapi::askForPassword("Token do GitHub da conta repositorioadepe"))
 # rodada completa (sem PORTFOLIO_ALVOS): entram a matriz NEREUS e os QLs de empresas, exportações e produção
 Sys.setenv(PORTFOLIO_PROJETO = normalizePath(P, winslash = "/"), PASTA_PROJETO = normalizePath(P, winslash = "/"), PORTFOLIO_ALVOS = "")

@@ -5,7 +5,7 @@ Autor: José Roberto Verçosa, economista, mestre em Economia Regional (UFPE).
 
 Site: https://repositorioadepe.github.io/cadeias-produtivas
 
-Site e painéis gerados automaticamente a partir de dados públicos (RAIS, Novo CAGED, IBGE, ComexStat), consultados no BigQuery pelo projeto `analises1`. Todo mês um robô no GitHub refaz as consultas, recalcula os indicadores, regenera as páginas e republica.
+Site e painéis gerados automaticamente a partir de dados públicos (RAIS, Novo CAGED, IBGE, ComexStat), consultados no BigQuery pelo projeto `analisesadepe` (conta Google dgfiap@adepe.pe.gov.br). Todo mês um robô no GitHub refaz as consultas, recalcula os indicadores, regenera as páginas e republica.
 
 ## O que o pipeline produz
 
@@ -59,7 +59,7 @@ tests/                 <- testes das funções de cálculo
    ```r
    targets::tar_make()
    ```
-   Na primeira vez o `bigrquery` abre o navegador para você autorizar com a conta Google que tem acesso ao `analises1`.
+   Na primeira vez o `bigrquery` abre o navegador para você autorizar com a conta Google dgfiap@adepe.pe.gov.br, dona do projeto `analisesadepe`.
 4. Veja o site:
    ```r
    quarto::quarto_preview("site")   # ou, no terminal: quarto preview site
@@ -83,11 +83,10 @@ Algumas coisas não puderam ser testadas contra as fontes reais, porque o ambien
 
 ### 2.2 Conta de serviço do Google Cloud (para o robô acessar o BigQuery)
 O ideal é uma conta só para o robô, para poder revogar sem afetar seus outros scripts:
-1. No console do Google Cloud, com o projeto **analises1** selecionado: **IAM e administrador > Contas de serviço > Criar conta de serviço** (nome: `adepe-cadeias-github`).
+1. No console do Google Cloud, com o projeto **analisesadepe** selecionado: **IAM e administrador > Contas de serviço > Criar conta de serviço** (nome: `adepe-cadeias-github`).
 2. Em **IAM**, dê a ela os papéis **Usuário de jobs do BigQuery** (`roles/bigquery.jobUser`) e **Leitor de dados do BigQuery** (`roles/bigquery.dataViewer`).
 3. Na conta criada: **Chaves > Adicionar chave > JSON**. O arquivo baixa no seu computador.
-   (Alternativa: usar a conta `analises1@analises1.iam.gserviceaccount.com` que já existe, criando uma chave nova para o GitHub.)
-4. No GitHub: **Settings > Secrets and variables > Actions > New repository secret**, nome `GCP_SA_KEY`, e cole o conteúdo inteiro do JSON.
+   4. No GitHub: **Settings > Secrets and variables > Actions > New repository secret**, nome `GCP_SA_KEY`, e cole o conteúdo inteiro do JSON.
 5. Apague o arquivo JSON do computador depois de colar. Nunca suba esse arquivo no repositório (o `.gitignore` já bloqueia `*.json`).
 
 ### 2.3 shinyapps.io (opcional, para os painéis se atualizarem junto)
@@ -102,4 +101,8 @@ Copie um bloco em `config/cadeias.yml`, ajuste nome, elos (classes CNAE de 5 dí
 
 ## Custos
 
-As consultas leem só as partições de PE (exceto a agregação Brasil por classe da RAIS estabelecimentos, que é leve). Uma execução completa deve ficar bem abaixo de 1 TB, a franquia mensal gratuita do BigQuery. Acompanhe em **BigQuery > Histórico de jobs** na primeira vez.
+As consultas leem só as partições de PE (exceto a agregação Brasil por classe da RAIS estabelecimentos, que é leve). Uma execução completa deve ficar bem abaixo de 1 TB, a franquia mensal gratuita do BigQuery. O projeto `analisesadepe` usa a conta de faturamento institucional da ADEPE, que cobre o que passar da franquia e permite a automação pelo GitHub Actions. Acompanhe o consumo em **Faturamento > Relatórios** e configure um alerta de orçamento em **Faturamento > Orçamentos e alertas**.
+
+## Licença
+
+Dados, textos e gráficos: [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br), citando a ADEPE como fonte. Código-fonte: [Licença MIT](LICENSE). Resumo em português em [LICENCA.md](LICENCA.md).

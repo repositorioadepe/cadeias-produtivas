@@ -1,5 +1,5 @@
 # =============================================================================
-# Extração via BigQuery (Base dos Dados), faturada no projeto `analises1`
+# Extração via BigQuery (Base dos Dados), faturada no projeto `analisesadepe` (conta dgfiap@adepe.pe.gov.br)
 # =============================================================================
 # Fontes:
 #   RAIS estabelecimentos  basedosdados.br_me_rais.microdados_estabelecimentos

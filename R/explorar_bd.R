@@ -4,7 +4,7 @@
 suppressPackageStartupMessages({ library(bigrquery); library(dplyr) })
 if (nzchar(Sys.getenv("GARGLE_EMAIL"))) options(gargle_oauth_email = Sys.getenv("GARGLE_EMAIL"))
 bq_auth()
-proj <- "analises1"
+proj <- "analisesadepe"
 dir.create("saidas", showWarnings = FALSE)
 q <- function(sql) tryCatch(bq_table_download(bq_project_query(proj, sql), bigint = "numeric"),
                             error = function(e) { message("ERRO: ", conditionMessage(e)); tibble(erro = conditionMessage(e)) })

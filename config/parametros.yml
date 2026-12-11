@@ -12,7 +12,7 @@ autor:
 
 bigquery:
   # Projeto de faturamento. No GitHub Actions vem da variável GCP_PROJECT.
-  projeto: "analises1"
+  projeto: "analisesadepe"
 
 territorio:
   uf_sigla: "PE"

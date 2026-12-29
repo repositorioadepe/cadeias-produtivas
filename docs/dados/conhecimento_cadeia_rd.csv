@@ -1,0 +1,88 @@
+rd;cadeia_id;cadeia;estagio;cursos;matriculas;municipios_com_oferta;principais_cursos;matriculas_pe;situacao
+Sertão do Araripe;apicultura;Apicultura;Potencial;1;73;1;Agronomia;2891;Com oferta na região
+Mata Norte;aquicultura;Aquicultura e pesca;Consolidada;0;0;0;;492;Oferta só em outra região
+Metropolitana;aquicultura;Aquicultura e pesca;Consolidada;4;399;1;Oceanografia, Engenharia de pesca, Aqüicultura;492;Com oferta na região
+Sertão de Itaparica;aquicultura;Aquicultura e pesca;Potencial;0;0;0;;492;Oferta só em outra região
+Agreste Central;audiovisual;Audiovisual;Consolidada;3;259;1;Comunicação social, Jornalismo, Comunicação social - publicidade e propaganda;3395;Com oferta na região
+Metropolitana;audiovisual;Audiovisual;Consolidada;11;3136;3;Rádio e televisão, Multimídia, Comunicação social - publicidade e propaganda;3395;Com oferta na região
+Mata Norte;automotivo;Automotivo;Consolidada;5;1079;2;Mecânica, Eletromecânica, Mecatrônica;16057;Com oferta na região
+Agreste Central;automotivo;Automotivo;Emergente;9;1873;4;Engenharia de produção, Engenharia mecânica, Mecatrônica;16057;Com oferta na região
+Agreste Central;avicultura;Avicultura;Consolidada;4;1325;3;Medicina veterinária, Zootecnia, Agropecuária;10812;Com oferta na região
+Agreste Meridional;avicultura;Avicultura;Consolidada;5;1685;1;Medicina veterinária, Zootecnia, Agropecuária;10812;Com oferta na região
+Agreste Setentrional;avicultura;Avicultura;Consolidada;0;0;0;;10812;Oferta só em outra região
+Mata Norte;avicultura;Avicultura;Consolidada;1;29;1;Agronomia;10812;Com oferta na região
+Sertão do Pajeú;avicultura;Avicultura;Consolidada;4;676;3;Medicina veterinária, Zootecnia, Agroindústria;10812;Com oferta na região
+Agreste Meridional;bebidas;Bebidas;Consolidada;1;248;1;Engenharia de alimentos;2510;Com oferta na região
+Mata Sul;bebidas;Bebidas;Consolidada;2;518;2;Alimentos, Agroindústria;2510;Com oferta na região
+Metropolitana;bebidas;Bebidas;Consolidada;3;869;2;Engenharia química, Alimentos, Engenharia de alimentos;2510;Com oferta na região
+Sertão do São Francisco;bebidas;Bebidas;Consolidada;3;335;1;Viticultura e enologia, Alimentos, Agroindústria;2510;Com oferta na região
+Mata Sul;bioeconomia_renovaveis;Bioeconomia e energias renováveis;Consolidada;2;278;1;Gestão ambiental, Eletrotécnica;9132;Com oferta na região
+Agreste Meridional;bioeconomia_renovaveis;Bioeconomia e energias renováveis;Emergente;4;810;2;Meio ambiente, Sistemas de energia renovável, Eletrotécnica;9132;Com oferta na região
+Mata Norte;bioeconomia_renovaveis;Bioeconomia e energias renováveis;Emergente;1;494;2;Eletrotécnica;9132;Com oferta na região
+Sertão do Moxotó;bioeconomia_renovaveis;Bioeconomia e energias renováveis;Emergente;2;0;1;Engenharia de energias renováveis, Engenharia de recursos hídricos e do meio ambiente;9132;Com oferta na região
+Agreste Central;bovinocultura;Bovinocultura de leite e corte;Consolidada;4;1325;3;Medicina veterinária, Zootecnia, Agropecuária;11546;Com oferta na região
+Agreste Meridional;bovinocultura;Bovinocultura de leite e corte;Consolidada;5;1685;1;Medicina veterinária, Zootecnia, Agropecuária;11546;Com oferta na região
+Agreste Setentrional;bovinocultura;Bovinocultura de leite e corte;Consolidada;0;0;0;;11546;Oferta só em outra região
+Mata Norte;bovinocultura;Bovinocultura de leite e corte;Consolidada;1;29;1;Agronomia;11546;Com oferta na região
+Mata Sul;bovinocultura;Bovinocultura de leite e corte;Emergente;7;1747;3;Medicina veterinária, Agropecuária, Alimentos;11546;Com oferta na região
+Mata Sul;cachaca;Cachaça e destilados;Consolidada;2;518;2;Alimentos, Agroindústria;2416;Com oferta na região
+Agreste Setentrional;cafeicultura;Cafeicultura;Potencial;0;0;0;;2294;Oferta só em outra região
+Agreste Meridional;cajucultura;Cajucultura;Potencial;1;345;1;Agronomia;2474;Com oferta na região
+Mata Norte;calcados;Calçados e artefatos de couro;Consolidada;0;0;0;;298;Oferta só em outra região
+Mata Norte;carcinicultura;Carcinicultura;Consolidada;0;0;0;;412;Oferta só em outra região
+Metropolitana;carcinicultura;Carcinicultura;Consolidada;3;319;1;Engenharia de pesca, Aqüicultura, Recursos pesqueiros;412;Com oferta na região
+Agreste Setentrional;ceramica_vermelha;Cerâmica vermelha;Consolidada;0;0;0;;303;Oferta só em outra região
+Mata Norte;ceramica_vermelha;Cerâmica vermelha;Consolidada;0;0;0;;303;Oferta só em outra região
+Sertão do São Francisco;ceramica_vermelha;Cerâmica vermelha;Consolidada;0;0;0;;303;Oferta só em outra região
+Sertão de Itaparica;coco;Coco-da-baía;Potencial;0;0;0;;2474;Oferta só em outra região
+Metropolitana;saude;Complexo da saúde;Consolidada;17;48791;7;Enfermagem, Medicina, Fisioterapia;86580;Com oferta na região
+Agreste Central;saude;Complexo da saúde;Emergente;13;9424;6;Enfermagem, Odontologia, Fisioterapia;86580;Com oferta na região
+Agreste Meridional;saude;Complexo da saúde;Emergente;11;4688;3;Enfermagem, Medicina, Fisioterapia;86580;Com oferta na região
+Mata Sul;saude;Complexo da saúde;Emergente;10;6179;3;Enfermagem, Fisioterapia, Nutrição;86580;Com oferta na região
+Sertão Central;saude;Complexo da saúde;Emergente;2;450;2;Enfermagem, Radiologia;86580;Com oferta na região
+Sertão do Araripe;saude;Complexo da saúde;Emergente;2;280;2;Medicina, Enfermagem;86580;Com oferta na região
+Sertão do Moxotó;saude;Complexo da saúde;Emergente;5;1100;2;Enfermagem, Medicina, Fisioterapia;86580;Com oferta na região
+Sertão do Pajeú;saude;Complexo da saúde;Emergente;11;3336;5;Enfermagem, Odontologia, Fisioterapia;86580;Com oferta na região
+Sertão do São Francisco;saude;Complexo da saúde;Emergente;10;6559;4;Enfermagem, Odontologia, Fisioterapia;86580;Com oferta na região
+Metropolitana;construcao_civil;Construção civil;Consolidada;5;6807;4;Engenharia civil, Edificações, Saneamento;11218;Com oferta na região
+Sertão Central;construcao_civil;Construção civil;Consolidada;2;210;1;Edificações, Engenharia civil;11218;Com oferta na região
+Agreste Central;construcao_civil;Construção civil;Emergente;3;1458;2;Engenharia civil, Edificações, Arquitetura e urbanismo;11218;Com oferta na região
+Agreste Meridional;construcao_civil;Construção civil;Emergente;2;216;1;Engenharia civil, Arquitetura e urbanismo;11218;Com oferta na região
+Sertão do Moxotó;construcao_civil;Construção civil;Emergente;1;69;1;Engenharia civil;11218;Com oferta na região
+Metropolitana;economia_criativa;Economia criativa;Consolidada;25;10403;3;Design, Artes visuais, Teatro;12537;Com oferta na região
+Sertão do São Francisco;economia_criativa;Economia criativa;Emergente;3;424;1;Música, Arquitetura e urbanismo, Programação de jogos digitais;12537;Com oferta na região
+Metropolitana;economia_do_mar;Economia do mar;Consolidada;5;496;1;Engenharia naval, Oceanografia, Engenharia de pesca;589;Com oferta na região
+Mata Norte;economia_do_mar;Economia do mar;Emergente;0;0;0;;589;Oferta só em outra região
+Sertão de Itaparica;fruticultura;Fruticultura irrigada;Consolidada;0;0;0;;3322;Oferta só em outra região
+Sertão do Moxotó;fruticultura;Fruticultura irrigada;Consolidada;0;0;0;;3322;Oferta só em outra região
+Sertão do São Francisco;fruticultura;Fruticultura irrigada;Consolidada;6;922;2;Agricultura, Viticultura e enologia, Fruticultura;3322;Com oferta na região
+Sertão do Araripe;gesso;Gesso (Polo Gesseiro do Araripe);Consolidada;0;0;0;;572;Oferta só em outra região
+Metropolitana;higiene_limpeza;Higiene, limpeza e cosméticos;Consolidada;6;8673;8;Estética e cosmética, Estética, Farmácia;14030;Com oferta na região
+Metropolitana;logistica;Logística;Consolidada;2;4536;9;Logística, Comércio exterior;6527;Com oferta na região
+Agreste Central;logistica;Logística;Emergente;1;96;2;Logística;6527;Com oferta na região
+Agreste Meridional;logistica;Logística;Emergente;1;311;1;Logística;6527;Com oferta na região
+Mata Norte;logistica;Logística;Emergente;1;246;2;Logística;6527;Com oferta na região
+Sertão de Itaparica;logistica;Logística;Emergente;0;0;0;;6527;Oferta só em outra região
+Sertão do Pajeú;logistica;Logística;Emergente;1;343;1;Logística;6527;Com oferta na região
+Agreste Meridional;mandiocultura;Mandiocultura;Potencial;3;658;1;Agropecuária, Engenharia de alimentos, Agronomia;6056;Com oferta na região
+Agreste Central;moveleiro;Moveleiro;Consolidada;1;0;1;Design de interiores;1532;Com oferta na região
+Agreste Setentrional;moveleiro;Moveleiro;Consolidada;0;0;0;;1532;Oferta só em outra região
+Mata Sul;moveleiro;Moveleiro;Consolidada;0;0;0;;1532;Oferta só em outra região
+Sertão do Pajeú;moveleiro;Moveleiro;Consolidada;0;0;0;;1532;Oferta só em outra região
+Sertão de Itaparica;ovinocaprinocultura;Ovinocaprinocultura;Potencial;1;282;1;Agropecuária;8163;Com oferta na região
+Sertão do Moxotó;ovinocaprinocultura;Ovinocaprinocultura;Potencial;1;206;1;Agropecuária;8163;Com oferta na região
+Sertão do São Francisco;ovinocaprinocultura;Ovinocaprinocultura;Potencial;4;913;3;Medicina veterinária, Agropecuária, Agronegócio;8163;Com oferta na região
+Agreste Central;petroquimica_plasticos;Petróleo, química e plásticos;Consolidada;2;447;2;Química, Engenharia química;3849;Com oferta na região
+Metropolitana;petroquimica_plasticos;Petróleo, química e plásticos;Consolidada;5;2445;4;Plásticos, Química, Química industrial;3849;Com oferta na região
+Mata Norte;petroquimica_plasticos;Petróleo, química e plásticos;Emergente;0;0;0;;3849;Oferta só em outra região
+Mata Sul;petroquimica_plasticos;Petróleo, química e plásticos;Emergente;1;187;2;Química;3849;Com oferta na região
+Sertão do Moxotó;petroquimica_plasticos;Petróleo, química e plásticos;Emergente;0;0;0;;3849;Oferta só em outra região
+Mata Norte;sucroenergetico;Sucroenergético;Consolidada;1;29;1;Agronomia;2398;Com oferta na região
+Mata Sul;sucroenergetico;Sucroenergético;Consolidada;1;172;1;Agronomia;2398;Com oferta na região
+Agreste Central;suinocultura;Suinocultura;Potencial;3;1203;3;Medicina veterinária, Zootecnia, Agropecuária;8163;Com oferta na região
+Agreste Meridional;suinocultura;Suinocultura;Potencial;3;1092;1;Medicina veterinária, Zootecnia, Agropecuária;8163;Com oferta na região
+Metropolitana;ti_software;Tecnologia da informação;Consolidada;18;20716;8;Análise e desenvolvimento de sistemas, Desenvolvimento de sistemas, Ciência da computação;32525;Com oferta na região
+Metropolitana;turismo;Turismo;Consolidada;7;2392;5;Gastronomia, Turismo, Eventos;2718;Com oferta na região
+Agreste Central;textil_confeccoes;Têxtil e confecções;Consolidada;2;79;1;Modelagem do vestuário, Design de moda;316;Com oferta na região
+Agreste Setentrional;textil_confeccoes;Têxtil e confecções;Consolidada;0;0;0;;316;Oferta só em outra região
+Sertão do São Francisco;vitivinicultura;Vitivinicultura;Consolidada;3;583;1;Viticultura e enologia, Fruticultura, Agronomia;1840;Com oferta na região

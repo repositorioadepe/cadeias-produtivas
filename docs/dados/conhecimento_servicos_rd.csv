@@ -1,0 +1,794 @@
+ano;rd;eixo;codigo;descricao;emprego;estabelecimentos
+2015;Agreste Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;4;3
+2015;Agreste Central;Ensaios e análises;71201;Testes e análises técnicas;14;3
+2015;Agreste Central;Ensino técnico e superior;85317;Educação superior: graduação;1476;6
+2015;Agreste Central;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;2;1
+2015;Agreste Central;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;4;4
+2015;Agreste Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;119;10
+2015;Agreste Central;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;21;2
+2015;Agreste Meridional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;1;1
+2015;Agreste Meridional;Ensino técnico e superior;85317;Educação superior: graduação;11;3
+2015;Agreste Meridional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;194;1
+2015;Agreste Meridional;Ensino técnico e superior;85414;Educação profissional de nível técnico;0;0
+2015;Agreste Meridional;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;1;1
+2015;Agreste Setentrional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2015;Agreste Setentrional;Ensino técnico e superior;85317;Educação superior: graduação;0;0
+2015;Agreste Setentrional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;123;2
+2015;Agreste Setentrional;Ensino técnico e superior;85414;Educação profissional de nível técnico;0;0
+2015;Mata Norte;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2015;Mata Norte;Ensaios e análises;71201;Testes e análises técnicas;20;1
+2015;Mata Norte;Ensino técnico e superior;85317;Educação superior: graduação;129;2
+2015;Mata Norte;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;10;1
+2015;Mata Norte;Ensino técnico e superior;85414;Educação profissional de nível técnico;55;6
+2015;Mata Norte;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;1;1
+2015;Mata Sul;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2015;Mata Sul;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2015;Mata Sul;Ensino técnico e superior;85317;Educação superior: graduação;395;3
+2015;Mata Sul;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;12;1
+2015;Mata Sul;Ensino técnico e superior;85414;Educação profissional de nível técnico;72;6
+2015;Metropolitana;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;1;1
+2015;Metropolitana;Ensaios e análises;71201;Testes e análises técnicas;807;26
+2015;Metropolitana;Ensino técnico e superior;85317;Educação superior: graduação;3288;33
+2015;Metropolitana;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;17316;25
+2015;Metropolitana;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;2843;8
+2015;Metropolitana;Ensino técnico e superior;85414;Educação profissional de nível técnico;1017;72
+2015;Metropolitana;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;2183;3
+2015;Metropolitana;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;194;4
+2015;Metropolitana;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;34;5
+2015;Sertão Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;53;2
+2015;Sertão Central;Ensino técnico e superior;85317;Educação superior: graduação;102;3
+2015;Sertão Central;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;13;1
+2015;Sertão de Itaparica;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2015;Sertão de Itaparica;Ensino técnico e superior;85317;Educação superior: graduação;15;1
+2015;Sertão do Araripe;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;7;2
+2015;Sertão do Araripe;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;0;0
+2015;Sertão do Araripe;Ensino técnico e superior;85414;Educação profissional de nível técnico;1;1
+2015;Sertão do Moxotó;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2015;Sertão do Moxotó;Ensino técnico e superior;85317;Educação superior: graduação;8;1
+2015;Sertão do Pajeú;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;52;1
+2015;Sertão do Pajeú;Ensino técnico e superior;85317;Educação superior: graduação;165;2
+2015;Sertão do Pajeú;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;134;1
+2015;Sertão do Pajeú;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2015;Sertão do Pajeú;Ensino técnico e superior;85414;Educação profissional de nível técnico;8;3
+2015;Sertão do São Francisco;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;4;2
+2015;Sertão do São Francisco;Ensaios e análises;71201;Testes e análises técnicas;4;1
+2015;Sertão do São Francisco;Ensino técnico e superior;85317;Educação superior: graduação;55;4
+2015;Sertão do São Francisco;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;913;4
+2015;Sertão do São Francisco;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;3;1
+2015;Sertão do São Francisco;Ensino técnico e superior;85414;Educação profissional de nível técnico;70;9
+2015;Sertão do São Francisco;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;894;1
+2015;Sertão do São Francisco;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;478;3
+2015;Sertão do São Francisco;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2016;Agreste Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;4;3
+2016;Agreste Central;Ensaios e análises;71201;Testes e análises técnicas;15;4
+2016;Agreste Central;Ensino técnico e superior;85317;Educação superior: graduação;1434;6
+2016;Agreste Central;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;14;2
+2016;Agreste Central;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;8;3
+2016;Agreste Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;120;12
+2016;Agreste Central;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;19;1
+2016;Agreste Meridional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;2;2
+2016;Agreste Meridional;Ensino técnico e superior;85317;Educação superior: graduação;12;2
+2016;Agreste Meridional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;198;1
+2016;Agreste Meridional;Ensino técnico e superior;85414;Educação profissional de nível técnico;0;0
+2016;Agreste Meridional;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;1;1
+2016;Agreste Setentrional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2016;Agreste Setentrional;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2016;Agreste Setentrional;Ensino técnico e superior;85317;Educação superior: graduação;75;1
+2016;Agreste Setentrional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;44;1
+2016;Agreste Setentrional;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;41;1
+2016;Agreste Setentrional;Ensino técnico e superior;85414;Educação profissional de nível técnico;1;1
+2016;Mata Norte;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2016;Mata Norte;Ensaios e análises;71201;Testes e análises técnicas;56;1
+2016;Mata Norte;Ensino técnico e superior;85317;Educação superior: graduação;130;2
+2016;Mata Norte;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;9;1
+2016;Mata Norte;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2016;Mata Norte;Ensino técnico e superior;85414;Educação profissional de nível técnico;58;6
+2016;Mata Norte;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;1;1
+2016;Mata Sul;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;1;1
+2016;Mata Sul;Ensino técnico e superior;85317;Educação superior: graduação;406;4
+2016;Mata Sul;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;7;1
+2016;Mata Sul;Ensino técnico e superior;85414;Educação profissional de nível técnico;73;7
+2016;Metropolitana;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;2;2
+2016;Metropolitana;Ensaios e análises;71201;Testes e análises técnicas;723;26
+2016;Metropolitana;Ensino técnico e superior;85317;Educação superior: graduação;5831;32
+2016;Metropolitana;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;14741;28
+2016;Metropolitana;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;2772;5
+2016;Metropolitana;Ensino técnico e superior;85414;Educação profissional de nível técnico;830;69
+2016;Metropolitana;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;2190;2
+2016;Metropolitana;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;275;4
+2016;Metropolitana;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;34;6
+2016;Sertão Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;31;1
+2016;Sertão Central;Ensino técnico e superior;85317;Educação superior: graduação;5;2
+2016;Sertão Central;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;22;1
+2016;Sertão de Itaparica;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2016;Sertão de Itaparica;Ensino técnico e superior;85317;Educação superior: graduação;99;2
+2016;Sertão de Itaparica;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2016;Sertão de Itaparica;Ensino técnico e superior;85414;Educação profissional de nível técnico;0;0
+2016;Sertão do Araripe;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;9;3
+2016;Sertão do Araripe;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;0;0
+2016;Sertão do Araripe;Ensino técnico e superior;85414;Educação profissional de nível técnico;2;1
+2016;Sertão do Araripe;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2016;Sertão do Moxotó;Ensino técnico e superior;85317;Educação superior: graduação;5;1
+2016;Sertão do Pajeú;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;37;1
+2016;Sertão do Pajeú;Ensino técnico e superior;85317;Educação superior: graduação;152;2
+2016;Sertão do Pajeú;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;150;1
+2016;Sertão do Pajeú;Ensino técnico e superior;85414;Educação profissional de nível técnico;26;3
+2016;Sertão do São Francisco;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;5;3
+2016;Sertão do São Francisco;Ensaios e análises;71201;Testes e análises técnicas;5;1
+2016;Sertão do São Francisco;Ensino técnico e superior;85317;Educação superior: graduação;64;4
+2016;Sertão do São Francisco;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;954;3
+2016;Sertão do São Francisco;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;1;1
+2016;Sertão do São Francisco;Ensino técnico e superior;85414;Educação profissional de nível técnico;67;9
+2016;Sertão do São Francisco;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;988;1
+2016;Sertão do São Francisco;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;797;4
+2016;Sertão do São Francisco;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2017;Agreste Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;4;3
+2017;Agreste Central;Ensaios e análises;71201;Testes e análises técnicas;13;4
+2017;Agreste Central;Ensino técnico e superior;85317;Educação superior: graduação;1417;6
+2017;Agreste Central;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;12;2
+2017;Agreste Central;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;2;2
+2017;Agreste Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;123;13
+2017;Agreste Central;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;24;1
+2017;Agreste Meridional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;2;2
+2017;Agreste Meridional;Ensino técnico e superior;85317;Educação superior: graduação;12;2
+2017;Agreste Meridional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;206;2
+2017;Agreste Meridional;Ensino técnico e superior;85414;Educação profissional de nível técnico;0;0
+2017;Agreste Meridional;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;1;1
+2017;Agreste Setentrional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2017;Agreste Setentrional;Ensino técnico e superior;85317;Educação superior: graduação;40;1
+2017;Agreste Setentrional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;40;1
+2017;Agreste Setentrional;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2017;Agreste Setentrional;Ensino técnico e superior;85414;Educação profissional de nível técnico;0;0
+2017;Mata Norte;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2017;Mata Norte;Ensaios e análises;71201;Testes e análises técnicas;241;2
+2017;Mata Norte;Ensino técnico e superior;85317;Educação superior: graduação;147;3
+2017;Mata Norte;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;8;1
+2017;Mata Norte;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;1;1
+2017;Mata Norte;Ensino técnico e superior;85414;Educação profissional de nível técnico;32;4
+2017;Mata Norte;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;1;1
+2017;Mata Norte;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2017;Mata Sul;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2017;Mata Sul;Ensino técnico e superior;85317;Educação superior: graduação;444;3
+2017;Mata Sul;Ensino técnico e superior;85414;Educação profissional de nível técnico;89;9
+2017;Metropolitana;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;4;2
+2017;Metropolitana;Ensaios e análises;71201;Testes e análises técnicas;567;28
+2017;Metropolitana;Ensino técnico e superior;85317;Educação superior: graduação;7123;35
+2017;Metropolitana;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;15280;36
+2017;Metropolitana;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;2835;5
+2017;Metropolitana;Ensino técnico e superior;85414;Educação profissional de nível técnico;751;70
+2017;Metropolitana;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;2300;2
+2017;Metropolitana;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;286;5
+2017;Metropolitana;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;43;6
+2017;Sertão Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;28;1
+2017;Sertão Central;Ensino técnico e superior;85317;Educação superior: graduação;69;2
+2017;Sertão Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;0;0
+2017;Sertão Central;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;0;0
+2017;Sertão Central;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;0;0
+2017;Sertão de Itaparica;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2017;Sertão de Itaparica;Ensino técnico e superior;85317;Educação superior: graduação;103;2
+2017;Sertão de Itaparica;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2017;Sertão de Itaparica;Ensino técnico e superior;85414;Educação profissional de nível técnico;1;1
+2017;Sertão do Araripe;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;9;2
+2017;Sertão do Araripe;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;0;0
+2017;Sertão do Araripe;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;148;1
+2017;Sertão do Araripe;Ensino técnico e superior;85414;Educação profissional de nível técnico;3;1
+2017;Sertão do Araripe;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2017;Sertão do Moxotó;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2017;Sertão do Moxotó;Ensino técnico e superior;85317;Educação superior: graduação;7;1
+2017;Sertão do Moxotó;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;2;1
+2017;Sertão do Pajeú;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;35;1
+2017;Sertão do Pajeú;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2017;Sertão do Pajeú;Ensino técnico e superior;85317;Educação superior: graduação;171;3
+2017;Sertão do Pajeú;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;175;1
+2017;Sertão do Pajeú;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2017;Sertão do Pajeú;Ensino técnico e superior;85414;Educação profissional de nível técnico;21;3
+2017;Sertão do Pajeú;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;0;0
+2017;Sertão do São Francisco;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;9;3
+2017;Sertão do São Francisco;Ensaios e análises;71201;Testes e análises técnicas;6;1
+2017;Sertão do São Francisco;Ensino técnico e superior;85317;Educação superior: graduação;192;8
+2017;Sertão do São Francisco;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;956;3
+2017;Sertão do São Francisco;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;1;1
+2017;Sertão do São Francisco;Ensino técnico e superior;85414;Educação profissional de nível técnico;82;10
+2017;Sertão do São Francisco;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;1027;1
+2017;Sertão do São Francisco;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;743;4
+2017;Sertão do São Francisco;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;1;1
+2018;Agreste Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;3;2
+2018;Agreste Central;Ensaios e análises;71201;Testes e análises técnicas;18;4
+2018;Agreste Central;Ensino técnico e superior;85317;Educação superior: graduação;938;5
+2018;Agreste Central;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;531;5
+2018;Agreste Central;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;3;2
+2018;Agreste Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;95;10
+2018;Agreste Central;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;29;1
+2018;Agreste Central;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2018;Agreste Meridional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;13;2
+2018;Agreste Meridional;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2018;Agreste Meridional;Ensino técnico e superior;85317;Educação superior: graduação;17;2
+2018;Agreste Meridional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;202;2
+2018;Agreste Meridional;Ensino técnico e superior;85414;Educação profissional de nível técnico;14;2
+2018;Agreste Meridional;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;1;1
+2018;Agreste Setentrional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2018;Agreste Setentrional;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2018;Agreste Setentrional;Ensino técnico e superior;85317;Educação superior: graduação;37;1
+2018;Agreste Setentrional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;33;1
+2018;Agreste Setentrional;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2018;Agreste Setentrional;Ensino técnico e superior;85414;Educação profissional de nível técnico;4;2
+2018;Mata Norte;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;4;1
+2018;Mata Norte;Ensaios e análises;71201;Testes e análises técnicas;210;2
+2018;Mata Norte;Ensino técnico e superior;85317;Educação superior: graduação;158;4
+2018;Mata Norte;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;17;2
+2018;Mata Norte;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;1;1
+2018;Mata Norte;Ensino técnico e superior;85414;Educação profissional de nível técnico;36;4
+2018;Mata Norte;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;1;1
+2018;Mata Norte;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2018;Mata Sul;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;7;1
+2018;Mata Sul;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2018;Mata Sul;Ensino técnico e superior;85317;Educação superior: graduação;431;3
+2018;Mata Sul;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;8;2
+2018;Mata Sul;Ensino técnico e superior;85414;Educação profissional de nível técnico;104;7
+2018;Metropolitana;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;4;2
+2018;Metropolitana;Ensaios e análises;71201;Testes e análises técnicas;466;31
+2018;Metropolitana;Ensino técnico e superior;85317;Educação superior: graduação;7098;38
+2018;Metropolitana;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;15213;28
+2018;Metropolitana;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;472;7
+2018;Metropolitana;Ensino técnico e superior;85414;Educação profissional de nível técnico;722;64
+2018;Metropolitana;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;2353;2
+2018;Metropolitana;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;283;5
+2018;Metropolitana;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;30;7
+2018;Sertão Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;28;1
+2018;Sertão Central;Ensino técnico e superior;85317;Educação superior: graduação;128;1
+2018;Sertão de Itaparica;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2018;Sertão de Itaparica;Ensino técnico e superior;85317;Educação superior: graduação;96;2
+2018;Sertão de Itaparica;Ensino técnico e superior;85414;Educação profissional de nível técnico;1;1
+2018;Sertão do Araripe;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;5;2
+2018;Sertão do Araripe;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;0;0
+2018;Sertão do Araripe;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2018;Sertão do Araripe;Ensino técnico e superior;85414;Educação profissional de nível técnico;3;1
+2018;Sertão do Moxotó;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2018;Sertão do Moxotó;Ensino técnico e superior;85317;Educação superior: graduação;17;1
+2018;Sertão do Moxotó;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;4;1
+2018;Sertão do Moxotó;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2018;Sertão do Pajeú;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;32;1
+2018;Sertão do Pajeú;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2018;Sertão do Pajeú;Ensino técnico e superior;85317;Educação superior: graduação;163;3
+2018;Sertão do Pajeú;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;198;2
+2018;Sertão do Pajeú;Ensino técnico e superior;85414;Educação profissional de nível técnico;19;3
+2018;Sertão do São Francisco;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;17;4
+2018;Sertão do São Francisco;Ensaios e análises;71201;Testes e análises técnicas;9;2
+2018;Sertão do São Francisco;Ensino técnico e superior;85317;Educação superior: graduação;159;7
+2018;Sertão do São Francisco;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;999;3
+2018;Sertão do São Francisco;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;5;3
+2018;Sertão do São Francisco;Ensino técnico e superior;85414;Educação profissional de nível técnico;1164;11
+2018;Sertão do São Francisco;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;694;3
+2018;Sertão do São Francisco;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;591;2
+2019;Agreste Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;2;2
+2019;Agreste Central;Ensaios e análises;71201;Testes e análises técnicas;21;5
+2019;Agreste Central;Ensino técnico e superior;85317;Educação superior: graduação;644;4
+2019;Agreste Central;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;847;7
+2019;Agreste Central;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;4;2
+2019;Agreste Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;123;13
+2019;Agreste Central;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;40;1
+2019;Agreste Central;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2019;Agreste Meridional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;4;3
+2019;Agreste Meridional;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2019;Agreste Meridional;Ensino técnico e superior;85317;Educação superior: graduação;31;2
+2019;Agreste Meridional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;219;2
+2019;Agreste Meridional;Ensino técnico e superior;85414;Educação profissional de nível técnico;22;2
+2019;Agreste Meridional;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;2;2
+2019;Agreste Setentrional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2019;Agreste Setentrional;Ensaios e análises;71201;Testes e análises técnicas;1;1
+2019;Agreste Setentrional;Ensino técnico e superior;85317;Educação superior: graduação;0;0
+2019;Agreste Setentrional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;31;2
+2019;Agreste Setentrional;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2019;Agreste Setentrional;Ensino técnico e superior;85414;Educação profissional de nível técnico;7;2
+2019;Mata Norte;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;4;1
+2019;Mata Norte;Ensaios e análises;71201;Testes e análises técnicas;146;3
+2019;Mata Norte;Ensino técnico e superior;85317;Educação superior: graduação;174;4
+2019;Mata Norte;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;39;3
+2019;Mata Norte;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;3;1
+2019;Mata Norte;Ensino técnico e superior;85414;Educação profissional de nível técnico;38;4
+2019;Mata Norte;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;0;0
+2019;Mata Norte;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2019;Mata Sul;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2019;Mata Sul;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2019;Mata Sul;Ensino técnico e superior;85317;Educação superior: graduação;432;5
+2019;Mata Sul;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;3;1
+2019;Mata Sul;Ensino técnico e superior;85414;Educação profissional de nível técnico;85;7
+2019;Metropolitana;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;6;3
+2019;Metropolitana;Ensaios e análises;71201;Testes e análises técnicas;482;35
+2019;Metropolitana;Ensino técnico e superior;85317;Educação superior: graduação;3660;35
+2019;Metropolitana;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;14722;33
+2019;Metropolitana;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;170;6
+2019;Metropolitana;Ensino técnico e superior;85414;Educação profissional de nível técnico;664;59
+2019;Metropolitana;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;2304;2
+2019;Metropolitana;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;36;3
+2019;Metropolitana;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;33;7
+2019;Sertão Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2019;Sertão Central;Ensino técnico e superior;85317;Educação superior: graduação;120;1
+2019;Sertão Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;6;1
+2019;Sertão Central;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;0;0
+2019;Sertão de Itaparica;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2019;Sertão de Itaparica;Ensino técnico e superior;85317;Educação superior: graduação;103;2
+2019;Sertão de Itaparica;Ensino técnico e superior;85414;Educação profissional de nível técnico;1;1
+2019;Sertão do Araripe;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;6;2
+2019;Sertão do Araripe;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;0;0
+2019;Sertão do Araripe;Ensino técnico e superior;85414;Educação profissional de nível técnico;4;2
+2019;Sertão do Araripe;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2019;Sertão do Moxotó;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2019;Sertão do Moxotó;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;7;2
+2019;Sertão do Moxotó;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2019;Sertão do Moxotó;Ensino técnico e superior;85414;Educação profissional de nível técnico;3;1
+2019;Sertão do Pajeú;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;5;2
+2019;Sertão do Pajeú;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2019;Sertão do Pajeú;Ensino técnico e superior;85317;Educação superior: graduação;121;3
+2019;Sertão do Pajeú;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;238;2
+2019;Sertão do Pajeú;Ensino técnico e superior;85414;Educação profissional de nível técnico;24;6
+2019;Sertão do São Francisco;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;18;5
+2019;Sertão do São Francisco;Ensaios e análises;71201;Testes e análises técnicas;9;2
+2019;Sertão do São Francisco;Ensino técnico e superior;85317;Educação superior: graduação;179;7
+2019;Sertão do São Francisco;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;1206;3
+2019;Sertão do São Francisco;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;14;4
+2019;Sertão do São Francisco;Ensino técnico e superior;85414;Educação profissional de nível técnico;142;9
+2019;Sertão do São Francisco;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;1029;1
+2019;Sertão do São Francisco;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;587;3
+2019;Sertão do São Francisco;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;573;1
+2020;Agreste Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;2;2
+2020;Agreste Central;Ensaios e análises;71201;Testes e análises técnicas;24;4
+2020;Agreste Central;Ensino técnico e superior;85317;Educação superior: graduação;590;5
+2020;Agreste Central;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;784;8
+2020;Agreste Central;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;2;2
+2020;Agreste Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;108;11
+2020;Agreste Central;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;43;1
+2020;Agreste Central;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2020;Agreste Meridional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;9;7
+2020;Agreste Meridional;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2020;Agreste Meridional;Ensino técnico e superior;85317;Educação superior: graduação;9;1
+2020;Agreste Meridional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;200;2
+2020;Agreste Meridional;Ensino técnico e superior;85414;Educação profissional de nível técnico;30;3
+2020;Agreste Meridional;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;1;1
+2020;Agreste Setentrional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2020;Agreste Setentrional;Ensaios e análises;71201;Testes e análises técnicas;1;1
+2020;Agreste Setentrional;Ensino técnico e superior;85317;Educação superior: graduação;0;0
+2020;Agreste Setentrional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;27;1
+2020;Agreste Setentrional;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2020;Agreste Setentrional;Ensino técnico e superior;85414;Educação profissional de nível técnico;8;2
+2020;Mata Norte;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2020;Mata Norte;Ensaios e análises;71201;Testes e análises técnicas;164;3
+2020;Mata Norte;Ensino técnico e superior;85317;Educação superior: graduação;194;5
+2020;Mata Norte;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;38;4
+2020;Mata Norte;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2020;Mata Norte;Ensino técnico e superior;85414;Educação profissional de nível técnico;53;5
+2020;Mata Norte;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;0;0
+2020;Mata Norte;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2020;Mata Sul;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;20;2
+2020;Mata Sul;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2020;Mata Sul;Ensino técnico e superior;85317;Educação superior: graduação;389;5
+2020;Mata Sul;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;9;1
+2020;Mata Sul;Ensino técnico e superior;85414;Educação profissional de nível técnico;79;6
+2020;Metropolitana;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;3;2
+2020;Metropolitana;Ensaios e análises;71201;Testes e análises técnicas;412;37
+2020;Metropolitana;Ensino técnico e superior;85317;Educação superior: graduação;3496;33
+2020;Metropolitana;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;18175;38
+2020;Metropolitana;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;375;7
+2020;Metropolitana;Ensino técnico e superior;85414;Educação profissional de nível técnico;589;50
+2020;Metropolitana;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;2348;2
+2020;Metropolitana;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;260;8
+2020;Metropolitana;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;34;7
+2020;Sertão Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2020;Sertão Central;Ensino técnico e superior;85317;Educação superior: graduação;54;1
+2020;Sertão Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;6;1
+2020;Sertão Central;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;0;0
+2020;Sertão de Itaparica;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2020;Sertão de Itaparica;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2020;Sertão de Itaparica;Ensino técnico e superior;85317;Educação superior: graduação;105;2
+2020;Sertão de Itaparica;Ensino técnico e superior;85414;Educação profissional de nível técnico;1;1
+2020;Sertão do Araripe;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;5;1
+2020;Sertão do Araripe;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;3;1
+2020;Sertão do Araripe;Ensino técnico e superior;85414;Educação profissional de nível técnico;6;3
+2020;Sertão do Araripe;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;0;0
+2020;Sertão do Araripe;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2020;Sertão do Moxotó;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2020;Sertão do Moxotó;Ensino técnico e superior;85317;Educação superior: graduação;0;0
+2020;Sertão do Moxotó;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;40;2
+2020;Sertão do Moxotó;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2020;Sertão do Moxotó;Ensino técnico e superior;85414;Educação profissional de nível técnico;3;1
+2020;Sertão do Pajeú;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;4;2
+2020;Sertão do Pajeú;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2020;Sertão do Pajeú;Ensino técnico e superior;85317;Educação superior: graduação;62;3
+2020;Sertão do Pajeú;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;243;3
+2020;Sertão do Pajeú;Ensino técnico e superior;85414;Educação profissional de nível técnico;33;7
+2020;Sertão do Pajeú;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;0;0
+2020;Sertão do São Francisco;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;21;7
+2020;Sertão do São Francisco;Ensaios e análises;71201;Testes e análises técnicas;13;2
+2020;Sertão do São Francisco;Ensino técnico e superior;85317;Educação superior: graduação;161;6
+2020;Sertão do São Francisco;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;209;4
+2020;Sertão do São Francisco;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;12;4
+2020;Sertão do São Francisco;Ensino técnico e superior;85414;Educação profissional de nível técnico;132;9
+2020;Sertão do São Francisco;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;625;3
+2020;Sertão do São Francisco;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;549;1
+2021;Agreste Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;1;1
+2021;Agreste Central;Ensaios e análises;71201;Testes e análises técnicas;18;4
+2021;Agreste Central;Ensino técnico e superior;85317;Educação superior: graduação;511;3
+2021;Agreste Central;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;685;8
+2021;Agreste Central;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;2;1
+2021;Agreste Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;106;11
+2021;Agreste Central;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;49;1
+2021;Agreste Central;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2021;Agreste Meridional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;12;7
+2021;Agreste Meridional;Ensino técnico e superior;85317;Educação superior: graduação;221;3
+2021;Agreste Meridional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;78;2
+2021;Agreste Meridional;Ensino técnico e superior;85414;Educação profissional de nível técnico;39;4
+2021;Agreste Meridional;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;0;0
+2021;Agreste Meridional;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;1;1
+2021;Agreste Setentrional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2021;Agreste Setentrional;Ensaios e análises;71201;Testes e análises técnicas;1;1
+2021;Agreste Setentrional;Ensino técnico e superior;85317;Educação superior: graduação;0;0
+2021;Agreste Setentrional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;27;1
+2021;Agreste Setentrional;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2021;Agreste Setentrional;Ensino técnico e superior;85414;Educação profissional de nível técnico;6;2
+2021;Mata Norte;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;3;3
+2021;Mata Norte;Ensaios e análises;71201;Testes e análises técnicas;230;3
+2021;Mata Norte;Ensino técnico e superior;85317;Educação superior: graduação;197;5
+2021;Mata Norte;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;56;4
+2021;Mata Norte;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;15;1
+2021;Mata Norte;Ensino técnico e superior;85414;Educação profissional de nível técnico;64;7
+2021;Mata Norte;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;2;1
+2021;Mata Norte;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2021;Mata Sul;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;22;2
+2021;Mata Sul;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2021;Mata Sul;Ensino técnico e superior;85317;Educação superior: graduação;397;3
+2021;Mata Sul;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;17;1
+2021;Mata Sul;Ensino técnico e superior;85414;Educação profissional de nível técnico;63;4
+2021;Metropolitana;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;5;3
+2021;Metropolitana;Ensaios e análises;71201;Testes e análises técnicas;570;44
+2021;Metropolitana;Ensino técnico e superior;85317;Educação superior: graduação;3428;30
+2021;Metropolitana;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;19929;41
+2021;Metropolitana;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;394;9
+2021;Metropolitana;Ensino técnico e superior;85414;Educação profissional de nível técnico;2910;41
+2021;Metropolitana;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;29;1
+2021;Metropolitana;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;322;10
+2021;Metropolitana;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;23;5
+2021;Sertão Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2021;Sertão Central;Ensino técnico e superior;85317;Educação superior: graduação;56;1
+2021;Sertão Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;5;1
+2021;Sertão de Itaparica;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2021;Sertão de Itaparica;Ensino técnico e superior;85317;Educação superior: graduação;101;2
+2021;Sertão de Itaparica;Ensino técnico e superior;85414;Educação profissional de nível técnico;0;0
+2021;Sertão do Araripe;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;8;2
+2021;Sertão do Araripe;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;18;2
+2021;Sertão do Araripe;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;1;1
+2021;Sertão do Araripe;Ensino técnico e superior;85414;Educação profissional de nível técnico;6;4
+2021;Sertão do Araripe;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;0;0
+2021;Sertão do Araripe;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2021;Sertão do Moxotó;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;1;1
+2021;Sertão do Moxotó;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2021;Sertão do Moxotó;Ensino técnico e superior;85317;Educação superior: graduação;0;0
+2021;Sertão do Moxotó;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;53;2
+2021;Sertão do Moxotó;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2021;Sertão do Moxotó;Ensino técnico e superior;85414;Educação profissional de nível técnico;2;1
+2021;Sertão do Pajeú;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;5;1
+2021;Sertão do Pajeú;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2021;Sertão do Pajeú;Ensino técnico e superior;85317;Educação superior: graduação;112;3
+2021;Sertão do Pajeú;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;244;3
+2021;Sertão do Pajeú;Ensino técnico e superior;85414;Educação profissional de nível técnico;35;7
+2021;Sertão do Pajeú;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;0;0
+2021;Sertão do São Francisco;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;30;9
+2021;Sertão do São Francisco;Ensaios e análises;71201;Testes e análises técnicas;18;3
+2021;Sertão do São Francisco;Ensino técnico e superior;85317;Educação superior: graduação;143;8
+2021;Sertão do São Francisco;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;221;4
+2021;Sertão do São Francisco;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;6;2
+2021;Sertão do São Francisco;Ensino técnico e superior;85414;Educação profissional de nível técnico;118;9
+2021;Sertão do São Francisco;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;5;1
+2021;Sertão do São Francisco;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;781;4
+2021;Sertão do São Francisco;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;31;1
+2022;Agreste Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;1;1
+2022;Agreste Central;Ensaios e análises;71201;Testes e análises técnicas;18;4
+2022;Agreste Central;Ensino técnico e superior;85317;Educação superior: graduação;157;5
+2022;Agreste Central;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;1129;12
+2022;Agreste Central;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;14;2
+2022;Agreste Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;109;13
+2022;Agreste Central;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;63;1
+2022;Agreste Central;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2022;Agreste Meridional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;12;8
+2022;Agreste Meridional;Ensino técnico e superior;85317;Educação superior: graduação;217;3
+2022;Agreste Meridional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;402;4
+2022;Agreste Meridional;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2022;Agreste Meridional;Ensino técnico e superior;85414;Educação profissional de nível técnico;38;3
+2022;Agreste Meridional;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;1;1
+2022;Agreste Setentrional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2022;Agreste Setentrional;Ensaios e análises;71201;Testes e análises técnicas;1;1
+2022;Agreste Setentrional;Ensino técnico e superior;85317;Educação superior: graduação;33;1
+2022;Agreste Setentrional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;19;2
+2022;Agreste Setentrional;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2022;Agreste Setentrional;Ensino técnico e superior;85414;Educação profissional de nível técnico;9;3
+2022;Agreste Setentrional;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;10;1
+2022;Mata Norte;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;9;3
+2022;Mata Norte;Ensaios e análises;71201;Testes e análises técnicas;287;2
+2022;Mata Norte;Ensino técnico e superior;85317;Educação superior: graduação;198;5
+2022;Mata Norte;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;102;4
+2022;Mata Norte;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;4;1
+2022;Mata Norte;Ensino técnico e superior;85414;Educação profissional de nível técnico;70;7
+2022;Mata Norte;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;2;1
+2022;Mata Norte;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2022;Mata Sul;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;35;5
+2022;Mata Sul;Ensaios e análises;71201;Testes e análises técnicas;1;1
+2022;Mata Sul;Ensino técnico e superior;85317;Educação superior: graduação;370;4
+2022;Mata Sul;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;115;2
+2022;Mata Sul;Ensino técnico e superior;85414;Educação profissional de nível técnico;78;6
+2022;Mata Sul;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;0;0
+2022;Metropolitana;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;825;5
+2022;Metropolitana;Ensaios e análises;71201;Testes e análises técnicas;589;47
+2022;Metropolitana;Ensino técnico e superior;85317;Educação superior: graduação;4502;33
+2022;Metropolitana;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;13938;44
+2022;Metropolitana;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;416;13
+2022;Metropolitana;Ensino técnico e superior;85414;Educação profissional de nível técnico;645;54
+2022;Metropolitana;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;59;1
+2022;Metropolitana;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;374;11
+2022;Metropolitana;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;32;7
+2022;Sertão Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2022;Sertão Central;Ensino técnico e superior;85317;Educação superior: graduação;0;0
+2022;Sertão Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;5;1
+2022;Sertão de Itaparica;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;2;2
+2022;Sertão de Itaparica;Ensino técnico e superior;85317;Educação superior: graduação;97;2
+2022;Sertão de Itaparica;Ensino técnico e superior;85414;Educação profissional de nível técnico;1;1
+2022;Sertão do Araripe;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;3;2
+2022;Sertão do Araripe;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;45;2
+2022;Sertão do Araripe;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;1;1
+2022;Sertão do Araripe;Ensino técnico e superior;85414;Educação profissional de nível técnico;15;6
+2022;Sertão do Araripe;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2022;Sertão do Moxotó;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;79;2
+2022;Sertão do Moxotó;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2022;Sertão do Moxotó;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;76;2
+2022;Sertão do Moxotó;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2022;Sertão do Moxotó;Ensino técnico e superior;85414;Educação profissional de nível técnico;17;3
+2022;Sertão do Pajeú;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;7;5
+2022;Sertão do Pajeú;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2022;Sertão do Pajeú;Ensino técnico e superior;85317;Educação superior: graduação;127;3
+2022;Sertão do Pajeú;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;325;5
+2022;Sertão do Pajeú;Ensino técnico e superior;85414;Educação profissional de nível técnico;39;7
+2022;Sertão do Pajeú;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;0;0
+2022;Sertão do São Francisco;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;37;14
+2022;Sertão do São Francisco;Ensaios e análises;71201;Testes e análises técnicas;22;3
+2022;Sertão do São Francisco;Ensino técnico e superior;85317;Educação superior: graduação;145;7
+2022;Sertão do São Francisco;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;1292;6
+2022;Sertão do São Francisco;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;7;2
+2022;Sertão do São Francisco;Ensino técnico e superior;85414;Educação profissional de nível técnico;1186;10
+2022;Sertão do São Francisco;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;894;4
+2022;Sertão do São Francisco;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2023;Agreste Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;1;1
+2023;Agreste Central;Ensaios e análises;71201;Testes e análises técnicas;20;5
+2023;Agreste Central;Ensino técnico e superior;85317;Educação superior: graduação;154;5
+2023;Agreste Central;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;1127;15
+2023;Agreste Central;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;17;1
+2023;Agreste Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;108;10
+2023;Agreste Central;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;44;1
+2023;Agreste Central;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2023;Agreste Meridional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;12;7
+2023;Agreste Meridional;Ensino técnico e superior;85317;Educação superior: graduação;233;3
+2023;Agreste Meridional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;750;4
+2023;Agreste Meridional;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2023;Agreste Meridional;Ensino técnico e superior;85414;Educação profissional de nível técnico;40;3
+2023;Agreste Meridional;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;0;0
+2023;Agreste Meridional;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2023;Agreste Setentrional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2023;Agreste Setentrional;Ensaios e análises;71201;Testes e análises técnicas;1;1
+2023;Agreste Setentrional;Ensino técnico e superior;85317;Educação superior: graduação;38;1
+2023;Agreste Setentrional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;17;2
+2023;Agreste Setentrional;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2023;Agreste Setentrional;Ensino técnico e superior;85414;Educação profissional de nível técnico;10;3
+2023;Agreste Setentrional;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;10;1
+2023;Mata Norte;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;3;2
+2023;Mata Norte;Ensaios e análises;71201;Testes e análises técnicas;346;3
+2023;Mata Norte;Ensino técnico e superior;85317;Educação superior: graduação;217;5
+2023;Mata Norte;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;137;4
+2023;Mata Norte;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;10;1
+2023;Mata Norte;Ensino técnico e superior;85414;Educação profissional de nível técnico;76;8
+2023;Mata Norte;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;2;1
+2023;Mata Norte;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2023;Mata Sul;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;40;5
+2023;Mata Sul;Ensaios e análises;71201;Testes e análises técnicas;4;1
+2023;Mata Sul;Ensino técnico e superior;85317;Educação superior: graduação;412;4
+2023;Mata Sul;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;120;2
+2023;Mata Sul;Ensino técnico e superior;85414;Educação profissional de nível técnico;84;7
+2023;Mata Sul;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;1;1
+2023;Metropolitana;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;942;6
+2023;Metropolitana;Ensaios e análises;71201;Testes e análises técnicas;636;51
+2023;Metropolitana;Ensino técnico e superior;85317;Educação superior: graduação;4318;32
+2023;Metropolitana;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;13816;44
+2023;Metropolitana;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;380;13
+2023;Metropolitana;Ensino técnico e superior;85414;Educação profissional de nível técnico;627;57
+2023;Metropolitana;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;88;3
+2023;Metropolitana;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;567;14
+2023;Metropolitana;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;34;7
+2023;Sertão Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2023;Sertão Central;Ensino técnico e superior;85317;Educação superior: graduação;0;0
+2023;Sertão Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;5;1
+2023;Sertão Central;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2023;Sertão de Itaparica;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;102;3
+2023;Sertão de Itaparica;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2023;Sertão de Itaparica;Ensino técnico e superior;85317;Educação superior: graduação;89;2
+2023;Sertão de Itaparica;Ensino técnico e superior;85414;Educação profissional de nível técnico;4;2
+2023;Sertão do Araripe;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;23;3
+2023;Sertão do Araripe;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2023;Sertão do Araripe;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;44;3
+2023;Sertão do Araripe;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2023;Sertão do Araripe;Ensino técnico e superior;85414;Educação profissional de nível técnico;14;6
+2023;Sertão do Araripe;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2023;Sertão do Moxotó;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;58;1
+2023;Sertão do Moxotó;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2023;Sertão do Moxotó;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;79;2
+2023;Sertão do Moxotó;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2023;Sertão do Moxotó;Ensino técnico e superior;85414;Educação profissional de nível técnico;21;3
+2023;Sertão do Pajeú;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;9;5
+2023;Sertão do Pajeú;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2023;Sertão do Pajeú;Ensino técnico e superior;85317;Educação superior: graduação;124;3
+2023;Sertão do Pajeú;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;339;6
+2023;Sertão do Pajeú;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2023;Sertão do Pajeú;Ensino técnico e superior;85414;Educação profissional de nível técnico;36;7
+2023;Sertão do São Francisco;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;45;13
+2023;Sertão do São Francisco;Ensaios e análises;71201;Testes e análises técnicas;24;2
+2023;Sertão do São Francisco;Ensino técnico e superior;85317;Educação superior: graduação;119;6
+2023;Sertão do São Francisco;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;1367;9
+2023;Sertão do São Francisco;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;15;4
+2023;Sertão do São Francisco;Ensino técnico e superior;85414;Educação profissional de nível técnico;1267;8
+2023;Sertão do São Francisco;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;966;5
+2023;Sertão do São Francisco;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2024;Agreste Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;3;2
+2024;Agreste Central;Ensaios e análises;71201;Testes e análises técnicas;26;5
+2024;Agreste Central;Ensino técnico e superior;85317;Educação superior: graduação;152;5
+2024;Agreste Central;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;1180;16
+2024;Agreste Central;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;18;1
+2024;Agreste Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;113;11
+2024;Agreste Central;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;45;1
+2024;Agreste Central;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;3;1
+2024;Agreste Meridional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;9;5
+2024;Agreste Meridional;Ensino técnico e superior;85317;Educação superior: graduação;233;3
+2024;Agreste Meridional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;564;4
+2024;Agreste Meridional;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2024;Agreste Meridional;Ensino técnico e superior;85414;Educação profissional de nível técnico;42;3
+2024;Agreste Meridional;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;0;0
+2024;Agreste Meridional;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2024;Agreste Setentrional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;1;1
+2024;Agreste Setentrional;Ensaios e análises;71201;Testes e análises técnicas;2;1
+2024;Agreste Setentrional;Ensino técnico e superior;85317;Educação superior: graduação;29;1
+2024;Agreste Setentrional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;17;2
+2024;Agreste Setentrional;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2024;Agreste Setentrional;Ensino técnico e superior;85414;Educação profissional de nível técnico;18;4
+2024;Agreste Setentrional;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;16;1
+2024;Agreste Setentrional;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;9;1
+2024;Mata Norte;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;9;5
+2024;Mata Norte;Ensaios e análises;71201;Testes e análises técnicas;486;3
+2024;Mata Norte;Ensino técnico e superior;85317;Educação superior: graduação;202;6
+2024;Mata Norte;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;101;3
+2024;Mata Norte;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;8;1
+2024;Mata Norte;Ensino técnico e superior;85414;Educação profissional de nível técnico;85;9
+2024;Mata Norte;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;5;2
+2024;Mata Norte;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2024;Mata Sul;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;44;4
+2024;Mata Sul;Ensaios e análises;71201;Testes e análises técnicas;9;2
+2024;Mata Sul;Ensino técnico e superior;85317;Educação superior: graduação;394;4
+2024;Mata Sul;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;114;2
+2024;Mata Sul;Ensino técnico e superior;85414;Educação profissional de nível técnico;93;9
+2024;Mata Sul;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;2;1
+2024;Mata Sul;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2024;Metropolitana;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;954;7
+2024;Metropolitana;Ensaios e análises;71201;Testes e análises técnicas;754;52
+2024;Metropolitana;Ensino técnico e superior;85317;Educação superior: graduação;4264;29
+2024;Metropolitana;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;14103;44
+2024;Metropolitana;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;390;14
+2024;Metropolitana;Ensino técnico e superior;85414;Educação profissional de nível técnico;599;54
+2024;Metropolitana;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;106;3
+2024;Metropolitana;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;1558;14
+2024;Metropolitana;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;38;8
+2024;Sertão Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;1;1
+2024;Sertão Central;Ensino técnico e superior;85317;Educação superior: graduação;0;0
+2024;Sertão Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;5;1
+2024;Sertão Central;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2024;Sertão de Itaparica;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;23;3
+2024;Sertão de Itaparica;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2024;Sertão de Itaparica;Ensino técnico e superior;85317;Educação superior: graduação;89;2
+2024;Sertão de Itaparica;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;1;1
+2024;Sertão de Itaparica;Ensino técnico e superior;85414;Educação profissional de nível técnico;4;2
+2024;Sertão do Araripe;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;20;3
+2024;Sertão do Araripe;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2024;Sertão do Araripe;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;66;4
+2024;Sertão do Araripe;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2024;Sertão do Araripe;Ensino técnico e superior;85414;Educação profissional de nível técnico;17;6
+2024;Sertão do Araripe;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2024;Sertão do Moxotó;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;80;2
+2024;Sertão do Moxotó;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2024;Sertão do Moxotó;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;88;2
+2024;Sertão do Moxotó;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2024;Sertão do Moxotó;Ensino técnico e superior;85414;Educação profissional de nível técnico;30;3
+2024;Sertão do Pajeú;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;9;4
+2024;Sertão do Pajeú;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2024;Sertão do Pajeú;Ensino técnico e superior;85317;Educação superior: graduação;121;3
+2024;Sertão do Pajeú;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;398;6
+2024;Sertão do Pajeú;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;1;1
+2024;Sertão do Pajeú;Ensino técnico e superior;85414;Educação profissional de nível técnico;42;8
+2024;Sertão do São Francisco;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;43;11
+2024;Sertão do São Francisco;Ensaios e análises;71201;Testes e análises técnicas;23;3
+2024;Sertão do São Francisco;Ensino técnico e superior;85317;Educação superior: graduação;125;6
+2024;Sertão do São Francisco;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;1437;10
+2024;Sertão do São Francisco;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;13;3
+2024;Sertão do São Francisco;Ensino técnico e superior;85414;Educação profissional de nível técnico;1246;7
+2024;Sertão do São Francisco;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;1056;5
+2024;Sertão do São Francisco;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2025;Agreste Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;5;4
+2025;Agreste Central;Ensaios e análises;71201;Testes e análises técnicas;38;6
+2025;Agreste Central;Ensino técnico e superior;85317;Educação superior: graduação;151;5
+2025;Agreste Central;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;1202;13
+2025;Agreste Central;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;35;1
+2025;Agreste Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;107;11
+2025;Agreste Central;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;50;1
+2025;Agreste Central;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;3;1
+2025;Agreste Meridional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;8;5
+2025;Agreste Meridional;Ensino técnico e superior;85317;Educação superior: graduação;294;3
+2025;Agreste Meridional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;639;6
+2025;Agreste Meridional;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2025;Agreste Meridional;Ensino técnico e superior;85414;Educação profissional de nível técnico;36;3
+2025;Agreste Meridional;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2025;Agreste Setentrional;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;4;2
+2025;Agreste Setentrional;Ensaios e análises;71201;Testes e análises técnicas;1;1
+2025;Agreste Setentrional;Ensino técnico e superior;85317;Educação superior: graduação;85;1
+2025;Agreste Setentrional;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;17;2
+2025;Agreste Setentrional;Ensino técnico e superior;85414;Educação profissional de nível técnico;18;4
+2025;Agreste Setentrional;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;11;1
+2025;Agreste Setentrional;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;11;1
+2025;Mata Norte;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;5;4
+2025;Mata Norte;Ensaios e análises;71201;Testes e análises técnicas;494;3
+2025;Mata Norte;Ensino técnico e superior;85317;Educação superior: graduação;194;6
+2025;Mata Norte;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;132;3
+2025;Mata Norte;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;4;1
+2025;Mata Norte;Ensino técnico e superior;85414;Educação profissional de nível técnico;78;8
+2025;Mata Norte;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;0;0
+2025;Mata Norte;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;4;2
+2025;Mata Norte;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2025;Mata Sul;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;45;5
+2025;Mata Sul;Ensaios e análises;71201;Testes e análises técnicas;10;2
+2025;Mata Sul;Ensino técnico e superior;85317;Educação superior: graduação;479;4
+2025;Mata Sul;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;123;2
+2025;Mata Sul;Ensino técnico e superior;85414;Educação profissional de nível técnico;93;10
+2025;Mata Sul;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;2;1
+2025;Mata Sul;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2025;Metropolitana;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;702;7
+2025;Metropolitana;Ensaios e análises;71201;Testes e análises técnicas;791;54
+2025;Metropolitana;Ensino técnico e superior;85317;Educação superior: graduação;4411;27
+2025;Metropolitana;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;14037;43
+2025;Metropolitana;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;370;12
+2025;Metropolitana;Ensino técnico e superior;85414;Educação profissional de nível técnico;544;55
+2025;Metropolitana;Ensino técnico e superior;85422;Educação profissional de nível tecnológico;118;3
+2025;Metropolitana;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;1701;13
+2025;Metropolitana;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;35;6
+2025;Sertão Central;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;0;0
+2025;Sertão Central;Ensino técnico e superior;85317;Educação superior: graduação;0;0
+2025;Sertão Central;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;1;1
+2025;Sertão Central;Ensino técnico e superior;85414;Educação profissional de nível técnico;4;1
+2025;Sertão de Itaparica;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;27;3
+2025;Sertão de Itaparica;Ensino técnico e superior;85317;Educação superior: graduação;86;2
+2025;Sertão de Itaparica;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;2;1
+2025;Sertão de Itaparica;Ensino técnico e superior;85414;Educação profissional de nível técnico;0;0
+2025;Sertão do Araripe;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;16;3
+2025;Sertão do Araripe;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2025;Sertão do Araripe;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;97;4
+2025;Sertão do Araripe;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2025;Sertão do Araripe;Ensino técnico e superior;85414;Educação profissional de nível técnico;21;6
+2025;Sertão do Araripe;Pesquisa e desenvolvimento;72207;P&D em ciências sociais e humanas;0;0
+2025;Sertão do Moxotó;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;113;2
+2025;Sertão do Moxotó;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2025;Sertão do Moxotó;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;95;1
+2025;Sertão do Moxotó;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;0;0
+2025;Sertão do Moxotó;Ensino técnico e superior;85414;Educação profissional de nível técnico;29;4
+2025;Sertão do Moxotó;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;0;0
+2025;Sertão do Pajeú;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;13;5
+2025;Sertão do Pajeú;Ensaios e análises;71201;Testes e análises técnicas;0;0
+2025;Sertão do Pajeú;Ensino técnico e superior;85317;Educação superior: graduação;123;2
+2025;Sertão do Pajeú;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;421;8
+2025;Sertão do Pajeú;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;1;1
+2025;Sertão do Pajeú;Ensino técnico e superior;85414;Educação profissional de nível técnico;49;10
+2025;Sertão do São Francisco;Assistência técnica;7490103;Serviços de agronomia e de consultoria às atividades agrícolas e pecuárias;48;14
+2025;Sertão do São Francisco;Ensaios e análises;71201;Testes e análises técnicas;18;2
+2025;Sertão do São Francisco;Ensino técnico e superior;85317;Educação superior: graduação;121;6
+2025;Sertão do São Francisco;Ensino técnico e superior;85325;Educação superior: graduação e pós-graduação;1469;10
+2025;Sertão do São Francisco;Ensino técnico e superior;85333;Educação superior: pós-graduação e extensão;16;3
+2025;Sertão do São Francisco;Ensino técnico e superior;85414;Educação profissional de nível técnico;1228;7
+2025;Sertão do São Francisco;Pesquisa e desenvolvimento;72100;P&D em ciências físicas e naturais;1384;7

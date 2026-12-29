@@ -49,7 +49,7 @@ A diferença é de tamanho e de função, não de importância.
 
 Na prática, **não some nichos com cadeias**: parte do emprego entraria duas vezes. Em `r ult`, as cadeias reúnem `r soma("cadeia")` empregos formais e os nichos, `r soma("nicho")`, e os dois números se sobrepõem. Na página de cada cadeia ou nicho, um aviso logo abaixo dos números diz com quem ela divide códigos.
 
-**Núcleo produtivo.** `r if (nrow(fora)) paste0("Em ", n_distinct(fora$cadeia_id), " cadeias e nichos há elos de comércio, varejo, distribuição, ração ou alimentação. ") else ""`Esses elos mostram o tamanho do mercado, mas existem em quase todo município: uma loja de roupas não faz de uma cidade um polo de confecções. Por isso as [vocações por cadeia](../vocacoes-cadeias.qmd), o saldo do CAGED "só do núcleo produtivo" e o estoque de emprego do núcleo deixam esses elos de fora. Os totais da cadeia continuam mostrando todos os elos.
+**Núcleo produtivo.** `r if (nrow(fora)) paste0("Em ", n_distinct(fora$cadeia_id), " cadeias e nichos há elos de comércio, varejo, distribuição, ração ou alimentação, ou com um código mais amplo que a cadeia. ") else ""`Esses elos existem em quase todo município ou misturam outras atividades: uma loja de roupas não faz de uma cidade um polo de confecções. Por isso as [vocações por cadeia](../vocacoes-cadeias.qmd), o saldo do CAGED "só do núcleo produtivo" e o estoque de emprego do núcleo deixam esses elos de fora. Os totais da cadeia continuam mostrando todos os elos.
 
 ::: {.callout-note collapse="true"}
 ## Tabela com todas as cadeias e nichos

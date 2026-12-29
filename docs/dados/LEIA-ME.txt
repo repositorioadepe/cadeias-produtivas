@@ -1,7 +1,7 @@
 Repositório Público da ADEPE - Indicadores de cadeias produtivas de Pernambuco
 Agência de Desenvolvimento Econômico de Pernambuco (Adepe)
 Elaborado pela Diretoria Geral de Fomento, Inovação e Arranjos Produtivos
-Pacote gerado em 11/12/2026. Site: https://repositorioadepe.github.io/cadeias-produtivas/dados.html
+Pacote gerado em 29/12/2026. Site: https://repositorioadepe.github.io/cadeias-produtivas/dados.html
 
 Formato: CSV em UTF-8, separador ponto e vírgula (;) e decimal vírgula (,).
 Abre direto no Excel em português. No R: readr::read_csv2(). No Python: pandas.read_csv(sep=";", decimal=",").
@@ -11,3 +11,8 @@ Metodologia: https://repositorioadepe.github.io/cadeias-produtivas/metodologia.h
 Como citar: AGÊNCIA DE DESENVOLVIMENTO ECONÔMICO DE PERNAMBUCO (ADEPE). Repositório Público da ADEPE: indicadores de cadeias produtivas de Pernambuco. Recife: Adepe, 2026. Disponível em: https://repositorioadepe.github.io/cadeias-produtivas. Acesso em: (data).
 
 Os indicadores são derivados de bases públicas (RAIS, Novo CAGED, CNPJ, ComexStat, IBGE, INEP). Cite também a fonte original.
+
+Licença: os dados deste pacote estão sob a licença Creative Commons Atribuição 4.0 Internacional (CC BY 4.0).
+Podem ser copiados, adaptados e usados para qualquer fim, inclusive comercial, desde que a ADEPE seja citada como fonte.
+Texto da licença: https://creativecommons.org/licenses/by/4.0/legalcode.pt
+O código que gera os dados está sob a Licença MIT: https://github.com/repositorioadepe/cadeias-produtivas

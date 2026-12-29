@@ -9,8 +9,19 @@ if (!nzchar(Sys.getenv("GARGLE_EMAIL"))) Sys.setenv(GARGLE_EMAIL = "dgfiap@adepe
 # páginas e arquivos que saíram do site
 unlink(file.path(P, c("site/lacunas.qmd", "docs/lacunas.html", "site/_site/lacunas.html", "site/dados/lacunas.csv", "docs/dados/lacunas.csv")))
 # mensagem do commit no GitHub: troque a cada atualização
-MENSAGEM <- "Pipeline no projeto analisesadepe do BigQuery"   # sem acentos (vai pela linha de comando)
+MENSAGEM <- "Elo conhecimento e nucleo da apicultura e da suinocultura"   # sem acentos (vai pela linha de comando)
 if (!nzchar(Sys.getenv("GITHUB_PAT"))) Sys.setenv(GITHUB_PAT = rstudioapi::askForPassword("Token do GitHub da conta repositorioadepe"))
+# confere a conta do token antes de começar: só a repositorioadepe pode publicar
+local({
+  r <- httr2::request("https://api.github.com/user") |> httr2::req_auth_bearer_token(Sys.getenv("GITHUB_PAT")) |>
+    httr2::req_error(is_error = function(resp) FALSE) |> httr2::req_perform()
+  dono <- if (httr2::resp_status(r) == 200) httr2::resp_body_json(r)$login else ""
+  if (!identical(tolower(dono), "repositorioadepe")) {
+    Sys.unsetenv("GITHUB_PAT")
+    stop(if (nzchar(dono)) paste0("Este token é da conta ", dono, ". Rode de novo e use o da conta repositorioadepe.")
+         else "O GitHub não aceitou o token (vencido ou incompleto). Rode de novo com um token válido da conta repositorioadepe.", call. = FALSE)
+  }
+})
 # rodada completa (sem PORTFOLIO_ALVOS): entram a matriz NEREUS e os QLs de empresas, exportações e produção
 Sys.setenv(PORTFOLIO_PROJETO = normalizePath(P, winslash = "/"), PASTA_PROJETO = normalizePath(P, winslash = "/"), PORTFOLIO_ALVOS = "")
 # refaz sempre as saídas em arquivo (páginas das cadeias, bases e JSON do site): são rápidas e

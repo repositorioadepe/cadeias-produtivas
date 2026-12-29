@@ -133,6 +133,11 @@ list(
   tar_target(arq_cursos_novos, "config/cursos_novos.csv", format = "file"),
   tar_target(formacao,        montar_formacao(bq_cursos_nome, bq_tecnico_cursos, nomes_tec, ler_cursos_novos(arq_cursos_novos),
                                               ler_cadeia_cursos(arq_cadeia_cursos), bq_dic, bq_municipios, rd)),
+  # elo conhecimento: cursos por cadeia nas RDs com vocação e emprego em P&D, ensaios, assistência técnica e ensino
+  tar_target(arq_conhecimento, "config/elo_conhecimento.csv", format = "file"),
+  tar_target(conhecimento, list(
+    cadeia_rd = conhecimento_cadeia_rd(formacao, vocacao_tabela(vocacao_cad), ler_cadeia_cursos(arq_cadeia_cursos)),
+    servicos  = conhecimento_servicos_rd(bq_rais_pe, ler_elo_conhecimento(arq_conhecimento), rd))),
   # cooperativas e associações (CNPJ)
   tar_target(bq_associativas, { bq_esquema; tentar("CNPJ cooperativas e associações", extrair_cnpj_associativas(projeto, uf)) }),
   tar_target(arq_assoc_cad,   "config/associativas_cadeias.csv", format = "file"),
@@ -322,7 +327,7 @@ list(
                  cursos_cad = cursos_cad, escoamento_cad = escoamento_cad,
                  nereus = nereus, nereus_cad = nereus_cad, ql_mult = ql_mult, ql_vab = ql_vab,
                  caged_elo = caged_elo, estoque = estoque, vocacao_cad = vocacao_cad, historico = historico,
-                 formacao = formacao, associativas = associativas, vigia = vigia, arranjo = arranjo, camada_territorial = camada_territorial,
+                 formacao = formacao, conhecimento = conhecimento, associativas = associativas, vigia = vigia, arranjo = arranjo, camada_territorial = camada_territorial,
                  pof_cad = pof_cad,
                  atualizado_em = Sys.time())
     unname(imap_chr(objs, salvar_base))
@@ -337,6 +342,8 @@ list(
     estoque_emprego_cadeia   = if (is.null(estoque)) tibble::tibble() else estoque$cadeia,
     vocacoes_cadeias_rd      = vocacao_tabela(vocacao_cad),
     formacao_cursos          = if (NROW(formacao)) formacao else tibble::tibble(),
+    conhecimento_cadeia_rd   = conhecimento$cadeia_rd,
+    conhecimento_servicos_rd = conhecimento$servicos,
     cooperativas_associacoes = if (is.null(associativas)) tibble::tibble() else associativas$lista,
     arranjo_municipios       = if (is.null(arranjo)) tibble::tibble() else arranjo$municipio %>% filter(!is.na(classe) | emprego > 0),
     arranjo_manchas          = if (is.null(arranjo)) tibble::tibble() else arranjo$manchas,

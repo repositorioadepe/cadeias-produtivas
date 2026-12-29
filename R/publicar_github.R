@@ -15,7 +15,7 @@
 
 publicar_github <- function(repo = "cadeias-produtivas", descricao = "Adepe: cadeias produtivas, emprego e território de Pernambuco com dados públicos",
                             privado = FALSE, mensagem = paste("Atualiza painel", format(Sys.Date(), "%d/%m/%Y")),
-                            copiar_site = TRUE) {
+                            copiar_site = TRUE, conta = "repositorioadepe") {
   for (p in c("httr2", "gitcreds", "jsonlite", "rstudioapi", "openssl")) if (!requireNamespace(p, quietly = TRUE)) install.packages(p)
   stopifnot(file.exists("_targets.R"), !copiar_site || dir.exists("site/_site"))
 
@@ -49,6 +49,9 @@ publicar_github <- function(repo = "cadeias-produtivas", descricao = "Adepe: cad
 
   dono <- api("/user")$login
   message("Conta: ", dono)
+  # trava: o token diz em qual conta publicar; fora da conta institucional, nada é enviado
+  if (!identical(tolower(dono), tolower(conta)))
+    stop("PUBLICACAO CANCELADA: o token e da conta ", dono, ", e o painel so pode ir para ", conta, ". Nada foi enviado ao GitHub.")
 
   # 1. docs/ = site renderizado
   # copiar_site = FALSE: publica a pasta docs/ como está (primeira publicação)

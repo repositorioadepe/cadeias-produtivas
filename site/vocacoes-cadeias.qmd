@@ -128,7 +128,7 @@ if (!is.null(v)) {
 - **Emergente:** ainda não consolidada, mas o emprego cresceu em dez anos pelo menos 15 pontos acima do emprego total do estado e 10 pontos acima da própria cadeia no estado.
 - **Potencial:** há produção, exportação ou empresas acima da média do estado, sem o emprego formal correspondente, e a atividade não está em queda. É onde há base para política de adensamento.
 - **Índice de vocação (0 a 100):** especialização (40%), peso na cadeia do estado (20%), porte (20%) e crescimento (20%).
-- **Núcleo produtivo:** o emprego não conta os elos de comércio e distribuição, que existem em todo lugar e escondem a especialização.
+- **Núcleo produtivo:** o emprego não conta os elos de comércio e distribuição, que existem em todo lugar e escondem a especialização. Também não conta o beneficiamento da apicultura e os produtos de carne da suinocultura, cujos códigos da CNAE são muito mais amplos que a cadeia.
 
 Os critérios completos estão na [metodologia](metodologia.qmd#vocações-por-cadeia).
 

@@ -1,6 +1,4 @@
 cadeia_id;mancha;n_municipios;polos;municipios;rds;emprego;elos_nucleo;elos_presentes;completude;cadeia
-apicultura;1;1;Belo Jardim;Belo Jardim;Agreste Central;392;2;1;0,500000000000000;Apicultura
-apicultura;2;1;Santa Cruz da Baixa Verde;Santa Cruz da Baixa Verde;Sertão do Pajeú;144;2;1;0,500000000000000;Apicultura
 aquicultura;1;1;Jaboatão dos Guararapes;Jaboatão dos Guararapes;Metropolitana;440;3;2;0,666666666666667;Aquicultura e pesca
 aquicultura;2;3;;Goiana, Igarassu, Itapissuma;Mata Norte, Metropolitana;319;3;1;0,333333333333333;Aquicultura e pesca
 aquicultura;3;2;;Petrolândia, Jatobá;Sertão de Itaparica;160;3;1;0,333333333333333;Aquicultura e pesca
@@ -75,7 +73,6 @@ saude;5;1;Serrita;Serrita;Sertão Central;284;3;3;1,000000000000000;Complexo da 
 sucroenergetico;1;14;Rio Formoso, Sirinhaém;Rio Formoso, Sirinhaém, Primavera, Ipojuca, Cabo de Santo Agostinho, Ribeirão, Joaquim Nabuco, Água Preta, Escada, Gameleira, Cortês, Amaraji, Palmares, Tamandaré;Mata Sul, Metropolitana;21048;3;3;1,000000000000000;Sucroenergético
 sucroenergetico;2;13;Camutanga;Camutanga, Aliança, Vicência, Timbaúba, Itambé, Goiana, Ferreiros, Condado, Tracunhaém, Nazaré da Mata, Buenos Aires, Itaquitinga, Macaparana;Mata Norte;10413;3;3;1,000000000000000;Sucroenergético
 sucroenergetico;3;1;Lagoa de Itaenga;Lagoa de Itaenga;Mata Norte;5214;3;2;0,666666666666667;Sucroenergético
-suinocultura;1;2;Vitória de Santo Antão;Vitória de Santo Antão, São Lourenço da Mata;Mata Sul, Metropolitana;1516;3;2;0,666666666666667;Suinocultura
 textil_confeccoes;1;12;Caruaru, Santa Cruz do Capibaribe, Toritama;Caruaru, Santa Cruz do Capibaribe, Toritama, Taquaritinga do Norte, São Caitano, Brejo da Madre de Deus, Riacho das Almas, Altinho, Vertentes, Agrestina, Jataúba, Panelas;Agreste Central, Agreste Setentrional;13754;3;3;1,000000000000000;Têxtil e confecções
 ti_software;1;5;Recife;Recife, Olinda, Jaboatão dos Guararapes, Paulista, Camaragibe;Metropolitana;15519;2;2;1,000000000000000;Tecnologia da informação
 turismo;1;3;Ipojuca;Ipojuca, Cabo de Santo Agostinho, Sirinhaém;Mata Sul, Metropolitana;7354;2;2;1,000000000000000;Turismo

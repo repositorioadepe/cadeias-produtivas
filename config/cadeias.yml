@@ -132,14 +132,16 @@ cadeias:
         cnae: ["0159801"]
       - nome: Beneficiamento
         cnae: ["1099699"]
+        nucleo: false   # código genérico de alimentos: 99,6% do emprego da cadeia em 2025, quase nada de mel
     sh4: ["0409", "1521"]
     sh4_auto: false
     sidra:
       - {tabela: 74, padrao: "^Mel"}
     nota: >
       O beneficiamento do mel não tem código próprio: está na subclasse
-      1099-6/99 (outros produtos alimentícios), que é um teto. A produção
-      primária (0159-8/01) é quase toda informal.
+      1099-6/99 (outros produtos alimentícios), que é um teto e por isso fica
+      fora do núcleo produtivo. A produção primária (0159-8/01) é quase toda
+      informal: a melhor medida da cadeia é a produção de mel do IBGE.
 
   - id: aquicultura
     nome: Aquicultura e pesca
@@ -389,13 +391,15 @@ cadeias:
         cnae: ["1012103", "1012104"]
       - nome: Produtos de carne
         cnae: ["10139"]
+        nucleo: false   # código genérico de produtos de carne: 98,7% do emprego da cadeia em 2025, inclui boi e aves
     sh4: ["0103", "0203", "0209", "0210"]
     sh4_auto: false
     sidra:
       - {tabela: 3939, padrao: "^Suíno - total"}
     nota: >
       A classe 1013-9 (produtos de carne) também processa carne bovina e de
-      aves.
+      aves e por isso fica fora do núcleo produtivo. A melhor medida da cadeia
+      é o rebanho do IBGE.
 
   - id: mandiocultura
     nome: Mandiocultura

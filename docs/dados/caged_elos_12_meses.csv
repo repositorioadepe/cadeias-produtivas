@@ -1,6 +1,6 @@
 cadeia_id;elo_ordem;elo;nucleo;salario_admissao;admissoes;desligamentos;saldo;desde;ate
 apicultura;1;Produção primária;TRUE;1569,50000000000;2;4;-2;2025-11-01;2026-10-01
-apicultura;2;Beneficiamento;TRUE;1858,31544747082;771;746;25;2025-11-01;2026-10-01
+apicultura;2;Beneficiamento;FALSE;1858,31544747082;771;746;25;2025-11-01;2026-10-01
 aquicultura;1;Insumos (ração);FALSE;2020,80101075269;930;926;4;2025-11-01;2026-10-01
 aquicultura;2;Cultivo (piscicultura e carcinicultura);TRUE;1863,69310204082;245;252;-7;2025-11-01;2026-10-01
 aquicultura;3;Pesca;TRUE;1749,56203389830;59;55;4;2025-11-01;2026-10-01
@@ -103,7 +103,7 @@ sucroenergetico;2;Açúcar;TRUE;1790,89745494370;14335;16447;-2112;2025-11-01;20
 sucroenergetico;3;Etanol e biocombustíveis;TRUE;1631,26232495512;2228;2403;-175;2025-11-01;2026-10-01
 suinocultura;1;Produção primária;TRUE;2099,53333333333;15;17;-2;2025-11-01;2026-10-01
 suinocultura;2;Abate e frigoríficos;TRUE;;0;0;0;2025-11-01;2026-10-01
-suinocultura;3;Produtos de carne;TRUE;1792,47896000000;625;610;15;2025-11-01;2026-10-01
+suinocultura;3;Produtos de carne;FALSE;1792,47896000000;625;610;15;2025-11-01;2026-10-01
 textil_confeccoes;1;Têxtil (tecelagem e artefatos);TRUE;1878,55880177515;676;697;-21;2025-11-01;2026-10-01
 textil_confeccoes;2;Lavanderias e acabamento;TRUE;1896,70195488722;133;123;10;2025-11-01;2026-10-01
 textil_confeccoes;3;Confecção e facção;TRUE;1788,01316669757;7522;7255;267;2025-11-01;2026-10-01

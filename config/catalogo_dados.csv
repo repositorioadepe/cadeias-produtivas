@@ -15,3 +15,5 @@ formacao_cursos.csv;Oferta de formação ligada às cadeias;Cursos técnicos e s
 demanda_familias_pof.csv;Demanda das famílias por cadeia;Despesa das famílias com produtos de cada cadeia em PE, comparada a Brasil e Nordeste.;Classe de renda x cadeia;POF 2017-2018 (IBGE)
 camada_territorial.csv;Camada territorial dos municípios;Semiárido, tipologia, acessibilidade, distância à metrópole, hierarquia urbana e segurança hídrica.;Município;IBGE e ANA
 malha_pe.geojson;Malha municipal simplificada;Contorno dos 184 municípios com a Região de Desenvolvimento de cada um, para mapas.;Município;IBGE (geobr)
+conhecimento_cadeia_rd.csv;Elo conhecimento por cadeia e RD;Cursos presenciais e técnicos ligados à cadeia em cada Região de Desenvolvimento onde ela tem vocação, e onde falta oferta.;RD x cadeia;Censo Escolar e Censo da Educação Superior (INEP), elaboração Adepe
+conhecimento_servicos_rd.csv;Serviços de conhecimento por RD;Emprego formal em pesquisa e desenvolvimento, ensaios, assistência técnica e ensino técnico e superior.;RD x atividade x ano;RAIS (MTE)

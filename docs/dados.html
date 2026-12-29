@@ -244,7 +244,7 @@ ul.task-list li input[type="checkbox"] {
 Baixar tudo
 </h3>
 <p>
-16 arquivos, dicionário de dados e LEIA-ME num único pacote.
+18 arquivos, dicionário de dados e LEIA-ME num único pacote.
 </p>
 </div>
 <a href="dados/indicadores_adepe.zip" download="">indicadores_adepe.zip · 6,8 MB</a>
@@ -289,7 +289,7 @@ Estoque de emprego por cadeia (mensal)
 Estoque estimado de empregos de cada cadeia produtiva, total e só do núcleo produtivo, com variação em 12 meses.
 </p>
 </div>
-<a class="dd-btn" href="dados/estoque_emprego_cadeia.csv" download="">CSV · 236 kB</a>
+<a class="dd-btn" href="dados/estoque_emprego_cadeia.csv" download="">CSV · 235 kB</a>
 </div>
 <div class="dd-meta">
 <span><b>Recorte:</b> Cadeia x mês</span><span><b>Período:</b> 2020-01 a 2026-10</span><span><b>Linhas:</b> 3.034</span><span><b>Fonte:</b> RAIS e Novo CAGED (MTE)</span>
@@ -409,10 +409,10 @@ Arranjos produtivos: indicadores por município
 Classificação de cada município em cada cadeia (polo, parte de mancha etc.) com ICN, LISA, completude dos elos e pesos do índice.
 </p>
 </div>
-<a class="dd-btn" href="dados/arranjo_municipios.csv" download="">CSV · 483 kB</a>
+<a class="dd-btn" href="dados/arranjo_municipios.csv" download="">CSV · 468 kB</a>
 </div>
 <div class="dd-meta">
-<span><b>Recorte:</b> Município x cadeia</span><span><b>Linhas:</b> 1.847</span><span><b>Fonte:</b> RAIS (MTE), elaboração Adepe</span>
+<span><b>Recorte:</b> Município x cadeia</span><span><b>Linhas:</b> 1.788</span><span><b>Fonte:</b> RAIS (MTE), elaboração Adepe</span>
 </div>
 <details>
 <summary>
@@ -436,7 +436,7 @@ Grupos contíguos de municípios especializados na mesma cadeia, com polos, empr
 <a class="dd-btn" href="dados/arranjo_manchas.csv" download="">CSV · 11 kB</a>
 </div>
 <div class="dd-meta">
-<span><b>Recorte:</b> Mancha x cadeia</span><span><b>Linhas:</b> 85</span><span><b>Fonte:</b> RAIS (MTE), elaboração Adepe</span>
+<span><b>Recorte:</b> Mancha x cadeia</span><span><b>Linhas:</b> 82</span><span><b>Fonte:</b> RAIS (MTE), elaboração Adepe</span>
 </div>
 <details>
 <summary>
@@ -457,10 +457,10 @@ Vocações e maturidade das cadeias por RD
 Estágio (consolidada, emergente, potencial), tendência e índice de vocação de cada cadeia em cada Região de Desenvolvimento.
 </p>
 </div>
-<a class="dd-btn" href="dados/vocacoes_cadeias_rd.csv" download="">CSV · 24 kB</a>
+<a class="dd-btn" href="dados/vocacoes_cadeias_rd.csv" download="">CSV · 22 kB</a>
 </div>
 <div class="dd-meta">
-<span><b>Recorte:</b> RD x cadeia</span><span><b>Linhas:</b> 90</span><span><b>Fonte:</b> RAIS, CNPJ, ComexStat e IBGE, elaboração Adepe</span>
+<span><b>Recorte:</b> RD x cadeia</span><span><b>Linhas:</b> 87</span><span><b>Fonte:</b> RAIS, CNPJ, ComexStat e IBGE, elaboração Adepe</span>
 </div>
 <details>
 <summary>
@@ -636,6 +636,54 @@ Colunas (4)
 </summary>
 <p class="dd-cols">
 <code>id_municipio</code>, <code>name_muni</code>, <code>rd</code>, <code>geometria</code>
+</p>
+</details>
+</div>
+<div class="dd-item">
+<div class="dd-top">
+<div>
+<h3 class="anchored">
+Elo conhecimento por cadeia e RD
+</h3>
+<p>
+Cursos presenciais e técnicos ligados à cadeia em cada Região de Desenvolvimento onde ela tem vocação, e onde falta oferta.
+</p>
+</div>
+<a class="dd-btn" href="dados/conhecimento_cadeia_rd.csv" download="">CSV · 11 kB</a>
+</div>
+<div class="dd-meta">
+<span><b>Recorte:</b> RD x cadeia</span><span><b>Linhas:</b> 87</span><span><b>Fonte:</b> Censo Escolar e Censo da Educação Superior (INEP), elaboração Adepe</span>
+</div>
+<details>
+<summary>
+Colunas (10)
+</summary>
+<p class="dd-cols">
+<code>rd</code>, <code>cadeia_id</code>, <code>cadeia</code>, <code>estagio</code>, <code>cursos</code>, <code>matriculas</code>, <code>municipios_com_oferta</code>, <code>principais_cursos</code>, <code>matriculas_pe</code>, <code>situacao</code>
+</p>
+</details>
+</div>
+<div class="dd-item">
+<div class="dd-top">
+<div>
+<h3 class="anchored">
+Serviços de conhecimento por RD
+</h3>
+<p>
+Emprego formal em pesquisa e desenvolvimento, ensaios, assistência técnica e ensino técnico e superior.
+</p>
+</div>
+<a class="dd-btn" href="dados/conhecimento_servicos_rd.csv" download="">CSV · 84 kB</a>
+</div>
+<div class="dd-meta">
+<span><b>Recorte:</b> RD x atividade x ano</span><span><b>Período:</b> 2015 a 2025</span><span><b>Linhas:</b> 793</span><span><b>Fonte:</b> RAIS (MTE)</span>
+</div>
+<details>
+<summary>
+Colunas (7)
+</summary>
+<p class="dd-cols">
+<code>ano</code>, <code>rd</code>, <code>eixo</code>, <code>codigo</code>, <code>descricao</code>, <code>emprego</code>, <code>estabelecimentos</code>
 </p>
 </details>
 </div>

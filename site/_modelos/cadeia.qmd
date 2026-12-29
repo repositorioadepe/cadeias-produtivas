@@ -396,7 +396,7 @@ if (nrow(es) > 0) {
 
 :::
 
-**O que entra nesta conta.** O Novo CAGED registra admissões e desligamentos de empregos com carteira assinada (CLT). Servidores estatutários, MEI, autônomos e informais ficam de fora. O saldo desta página soma os `r n_distinct(elos$elo)` elos da cadeia. `r if (length(elos_fora) == 1) paste0("O elo de ", fora_txt, " existe em quase todo município e não indica especialização; sem ele fica o saldo do núcleo produtivo. ") else if (tem_fora) paste0("Os elos de ", fora_txt, " existem em quase todo município e não indicam especialização; sem eles fica o saldo do núcleo produtivo. ") else ""`Os números seguem a série com ajustes do MTE (inclui declarações fora do prazo e desconta exclusões); os meses mais recentes ainda podem mudar um pouco.
+**O que entra nesta conta.** O Novo CAGED registra admissões e desligamentos de empregos com carteira assinada (CLT). Servidores estatutários, MEI, autônomos e informais ficam de fora. O saldo desta página soma os `r n_distinct(elos$elo)` elos da cadeia. `r if (length(elos_fora) == 1) paste0("O elo de ", fora_txt, " existe em quase todo município ou usa um código mais amplo que a cadeia, e não indica especialização; sem ele fica o saldo do núcleo produtivo. ") else if (tem_fora) paste0("Os elos de ", fora_txt, " existem em quase todo município ou usam um código mais amplo que a cadeia, e não indicam especialização; sem eles fica o saldo do núcleo produtivo. ") else ""`Os números seguem a série com ajustes do MTE (inclui declarações fora do prazo e desconta exclusões); os meses mais recentes ainda podem mudar um pouco.
 
 ```{r}
 if (nrow(cg) > 0) rodape_fonte(paste0("Novo CAGED, até ", format(max(cg$data), "%m/%Y"), if (nrow(es)) paste0("; RAIS ", estoque$ano_base) else ""))
@@ -520,6 +520,31 @@ if (nrow(pc) == 1) {
       grafico_barras_h(pr, "classe", "p", cor = PALETA$principal, formato = ",.1f")),
     rodape_fonte("POF 2017-2018 (IBGE), tabelas 6715, 6972 e 6977. Valores de janeiro de 2018, sem correção. É o gasto das famílias do estado com os produtos da cadeia, feitos aqui ou fora; não inclui as compras de empresas e do governo"))
 } else htmltools::p("A POF não tem um item de despesa das famílias que corresponda a esta cadeia: ela vende sobretudo para empresas, governo ou outros estados.")
+```
+
+## Elo conhecimento
+
+```{r}
+con <- tryCatch(ler_base("conhecimento", ""), error = function(e) NULL)
+ck <- if (is.null(con)) tibble() else con$cadeia_rd %>% filter(cadeia_id == CADEIA)
+if (nrow(ck) > 0) {
+  sv <- con$servicos %>% filter(ano == max(ano), rd %in% ck$rd)
+  fortes <- ck %>% filter(estagio %in% c("Consolidada", "Emergente"))
+  if (!nrow(fortes)) fortes <- ck
+  htmltools::tagList(
+    htmltools::p("O elo conhecimento reúne ensino, pesquisa, ensaios e assistência técnica. Uma mesma escola ou laboratório atende várias cadeias; por isso ele é mostrado à parte e não entra no emprego da cadeia."),
+    cartoes(list(
+      list(rotulo = "Regiões com vocação e curso ligado à cadeia", valor = paste0(sum(fortes$cursos > 0), " de ", nrow(fortes))),
+      list(rotulo = "Matrículas nas regiões com vocação", valor = fmt_num(sum(ck$matriculas)), nota = "Superior presencial e técnico"),
+      list(rotulo = "Matrículas no estado", valor = fmt_num(max(ck$matriculas_pe)), nota = "Cursos ligados à cadeia"))),
+    htmltools::div(class = "voc-tab", htmltools::HTML(knitr::kable(ck %>%
+      left_join(sv %>% group_by(rd) %>% summarise(ped = sum(emprego[eixo != "Ensino técnico e superior"]), .groups = "drop"), by = "rd") %>%
+      transmute(RD = rd, `Estágio da cadeia` = estagio, `Situação` = situacao, `Matrículas` = fmt_num(matriculas),
+                `Cursos mais específicos` = ifelse(nzchar(principais_cursos), principais_cursos, "–"),
+                `Emprego em P&D, ensaios e assistência técnica na região` = fmt_num(coalesce(ped, 0))),
+      format = "html", table.attr = "class='table table-sm'"))),
+    rodape_fonte("INEP (Censo da Educação Superior e Censo Escolar) e RAIS (MTE), via Base dos Dados. Os cursos são ligados à cadeia pelo nome (config/cadeia_cursos.csv), de forma aproximada. O emprego em P&D, ensaios e assistência técnica é o total da região, não só o da cadeia"))
+} else htmltools::p("Esta cadeia não tem vocação identificada em nenhuma região; os cursos ligados a ela, se houver, estão na seção seguinte.")
 ```
 
 ## Formação: cursos ligados à cadeia

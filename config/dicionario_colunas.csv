@@ -117,3 +117,10 @@ seguranca_hidrica;Índice de segurança hídrica
 abastecimento;Situação do abastecimento
 manancial;Manancial
 falta;O que falta nos dados
+cursos;Número de cursos distintos
+municipios_com_oferta;Municípios da região com curso ligado à cadeia
+principais_cursos;Cursos ligados à cadeia, dos mais específicos para os mais gerais
+matriculas_pe;Matrículas no estado em cursos ligados à cadeia
+situacao;Situação da oferta de cursos na região
+eixo;Eixo do elo conhecimento
+codigo;Código CNAE 2.0 (classe ou subclasse)

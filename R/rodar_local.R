@@ -27,12 +27,57 @@ executar_local <- function() {
   # conta do BigQuery: a do GARGLE_EMAIL ou, sem ele, o único token já autorizado
   options(gargle_oauth_email = if (nzchar(Sys.getenv("GARGLE_EMAIL"))) Sys.getenv("GARGLE_EMAIL") else TRUE)
 
+  # início agendado: espera pelo relógio (se o computador suspender, começa quando ele voltar)
+  inicio <- suppressWarnings(as.numeric(Sys.getenv("PUBLICAR_INICIO")))
+  if (!is.na(inicio) && as.numeric(Sys.time()) < inicio) {
+    passo("agendado para", format(as.POSIXct(inicio, origin = "1970-01-01"), "%d/%m %H:%M")); flush(stdout())
+    while (as.numeric(Sys.time()) < inicio) Sys.sleep(min(30, max(1, inicio - as.numeric(Sys.time()))))
+  }
+
+  # consultas que falharam numa rodada anterior ficam guardadas vazias: refaz só essas
+  vazio <- function(x) tryCatch(NROW(targets::tar_read_raw(x)) == 0, error = function(e) FALSE)
+  CONSULTAS <- c("bq_cnpj_cadeias", "bq_cnpj_maiores", "bq_cnpj_fluxos", "bq_associativas", "bq_cursos_nome", "bq_tecnico_cursos",
+                 "bq_rais_pe", "bq_caged_pe", "bq_comex_pe", "bq_comex_mensal")
+  # repete só as consultas pedidas, até 4 vezes: a conexão pode cair no meio do download
+  buscar <- function(nomes) {
+    for (k in 1:4) {
+      if (k > 1) { passo("sem resposta, nova tentativa", k, "de 4 em", 20 * (k - 1), "s:", paste(nomes, collapse = ", ")); Sys.sleep(20 * (k - 1)) }
+      targets::tar_invalidate(tidyselect::any_of(nomes))
+      targets::tar_make(names = tidyselect::any_of(nomes), shortcut = TRUE, reporter = "timestamp")
+      nomes <- nomes[vapply(nomes, vazio, logical(1))]
+      if (!length(nomes)) break
+    }
+    nomes
+  }
+  cancelar <- function(nomes) stop("PUBLICACAO CANCELADA: sem dados em ", paste(nomes, collapse = ", "), ". Veja 'falhou' no log.", call. = FALSE)
+  if (dir.exists("_targets/meta")) {
+    refazer <- CONSULTAS[vapply(CONSULTAS, vazio, logical(1))]
+    if (length(refazer) && !nzchar(Sys.getenv("PORTFOLIO_ALVOS"))) {
+      passo("refazendo consultas vazias:", paste(refazer, collapse = ", "))
+      faltam <- buscar(refazer)
+      if (length(faltam)) cancelar(faltam)   # para já, sem esperar o resto
+    }
+  }
+
   passo("1/3 pipeline (targets)")
   alvos <- strsplit(Sys.getenv("PORTFOLIO_ALVOS"), ",")[[1]]
   if (length(alvos)) {
     # só os alvos pedidos, sem reconferir os de cima (útil quando uma API externa está fora do ar)
     targets::tar_make(names = tidyselect::any_of(alvos), shortcut = TRUE, reporter = "timestamp")
   } else targets::tar_make(reporter = "timestamp")
+
+  # sem todas as fontes, para aqui: não gera nem publica um site incompleto
+  if (!length(alvos)) {
+    sem_dados <- function(x) tryCatch(NROW(targets::tar_read_raw(x)) == 0, error = function(e) TRUE)
+    faltam <- CONSULTAS[vapply(CONSULTAS, sem_dados, logical(1))]
+    if (length(faltam)) {
+      faltam <- buscar(faltam)
+      if (length(faltam)) cancelar(faltam)
+      targets::tar_make(reporter = "timestamp")   # refaz o que depende das consultas recuperadas
+      faltam <- CONSULTAS[vapply(CONSULTAS, sem_dados, logical(1))]
+      if (length(faltam)) cancelar(faltam)
+    }
+  }
 
   passo("2/3 renderização fora do OneDrive")
   base <- file.path(Sys.getenv("LOCALAPPDATA", tempdir()), "portfolio_render")

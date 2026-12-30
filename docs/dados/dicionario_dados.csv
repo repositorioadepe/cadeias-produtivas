@@ -111,7 +111,7 @@
 "vocacoes_cadeias_rd.csv";"producao_mil_reais";"Valor da produção (R$ mil)";"numeric"
 "vocacoes_cadeias_rd.csv";"rebanho_cabecas";"Rebanho (cabeças)";"numeric"
 "vocacoes_cadeias_rd.csv";"ql_emprego";"QL do emprego";"numeric"
-"vocacoes_cadeias_rd.csv";"ql_empresas";"QL das empresas";"logical"
+"vocacoes_cadeias_rd.csv";"ql_empresas";"QL das empresas";"numeric"
 "vocacoes_cadeias_rd.csv";"ql_exportacoes";"QL das exportações";"numeric"
 "vocacoes_cadeias_rd.csv";"ql_producao";"QL do valor da produção";"numeric"
 "vocacoes_cadeias_rd.csv";"part_na_cadeia_pe";"Participação da RD na cadeia em PE";"numeric"

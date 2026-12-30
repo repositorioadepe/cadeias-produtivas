@@ -12,6 +12,10 @@
 
 library(targets)
 
+# conta do BigQuery: o tar_make() abre outro processo do R, que não herda options();
+# sem isto, com duas contas autorizadas no computador, o R pode usar a conta errada
+if (nzchar(Sys.getenv("GARGLE_EMAIL"))) options(gargle_oauth_email = Sys.getenv("GARGLE_EMAIL"))
+
 tar_option_set(
   packages = c("dplyr", "tidyr", "purrr", "stringr", "yaml", "bigrquery", "glue",
                "readr", "readxl", "jsonlite", "sf", "geobr"),
